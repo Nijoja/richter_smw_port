@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "sotn-richter",
+  "version": "18.0.0",
+  "build": "S18-EMBER-P0+HURTBOX 2026-11-24",
+  "capabilities": [
+    "whip",
+    "slide",
+    "bladeDash",
+    "backflip",
+    "highJump",
+    "subweapons",
+    "crash"
+  ],
+  "anchors": {
+    "feetDy": 24,
+    "poseOrigin": {
+      "x": 32,
+      "y": 40
+    },
+    "poseCanvas": {
+      "w": 80,
+      "h": 80
+    },
+    "spriteScale": 1,
+    "hitboxScale": 1
+  },
+  "data": {
+    "anims": "data/anims.json",
+    "hitboxes": "data/hitboxes.json",
+    "subweapons": "data/subweapons.json",
+    "blueprints": "data/blueprints.json",
+    "whip": "data/whip.json",
+    "assets": "data/assets.json",
+    "blink": "data/blink.json",
+    "afterimage": "data/afterimage.json",
+    "spriteframes": "data/spriteframes.json",
+    "gte_trig": "data/gte_trig.json"
+  },
+  "binary": {
+    "effectPages": "assets/effect_pages.bin",
+    "effectPagesBytes": 270336,
+    "playerSprites": "assets/player_sprites.bin",
+    "playerSpritesBytes": 115518,
+    "whipFireSprites": "assets/whip_fire/whip-fire.bin",
+    "whipFireSpritesBytes": 1432
+  }
+}

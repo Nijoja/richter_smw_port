@@ -1,0 +1,46 @@
+RICHTER SMW KIT v1.1.1 - START HERE
+====================================
+Source-only Windows + Linux kit: it builds the game from YOUR OWN copies.
+Nothing to play ships in the zip - setup generates everything, then you play.
+
+YOU NEED
+  Common:
+    - Python 3.11+   (one-time: python3 -m pip install -r requirements.txt)
+    - Node.js 20+    (no extra npm packages needed)
+    - Your own SotN (USA) Track 1 .bin  and  SMW (USA) .sfc/.smc
+
+  Windows 10/11 (64-bit):
+    - Compiler (TCC) and SDL2 are already bundled. No other installs.
+    - One-time:  py -m pip install -r requirements.txt
+
+  Linux (x86_64):
+    - A C compiler (gcc or clang)
+      Debian/Ubuntu: sudo apt install build-essential pkg-config libsdl2-dev
+      Fedora:        sudo dnf install gcc pkgconf-pkg-config SDL2-devel
+      Arch:          sudo pacman -S base-devel pkgconf sdl2
+    - SDL2 development files >= 2.0.14, with pkg-config or sdl2-config
+    - One-time:  python3 -m pip install -r requirements.txt
+      (use a venv if your distro blocks system pip installs)
+
+SETUP (a few minutes)
+  1. Copy your SotN Track 1 .bin and your SMW .sfc/.smc into the inputs/ folder.
+  2. Run setup:
+       Windows:  double-click setup.cmd
+       Linux:    ./setup.sh      (or: sh setup.sh)
+  3. Run play:
+       Windows:  double-click play.cmd
+       Linux:    ./play.sh       (or: sh play.sh)   ... and play!
+
+NOT WORKING?  Run doctor.cmd (Windows) or ./doctor.sh (Linux) for a checklist,
+or read docs/TROUBLESHOOTING.md. Setup logs land in logs/setup-<date>/.
+
+ANTIVIRUS WARNING (Windows)
+  This kit contains a compiler (tcc.exe) and builds an unsigned smw.exe on
+  your PC. Some antivirus tools may quarantine them. If files disappear
+  after unzipping, allowlist this folder in your antivirus, restore the
+  files, and unzip again.
+
+LEGAL SHORT VERSION
+  AGPL-3.0-or-later; see LICENSE and docs/LEGAL_BOUNDARY.md. No Nintendo or
+  Konami game data is included - do not share your inputs/, work/ or run/
+  folders. Not affiliated with Nintendo or Konami.

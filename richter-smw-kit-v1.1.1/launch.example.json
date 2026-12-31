@@ -1,0 +1,14 @@
+{
+  "companions": [
+    {
+      "name": "example-disabled",
+      "enabled": false,
+      "phase": "with",
+      "command": ["{python}", "-c", "print('hello from a companion')"],
+      "cwd": "{game_dir}",
+      "env": { "EXAMPLE_COMPANION": "1" },
+      "required": false,
+      "grace": 2
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "source": "Context/sotn-decomp-master/src/ric/d_1859C.c:16-20 (tables) + src/ric/pl_utils.c Init 6-59 Draw 62-114 Disable 204-226 func_8015CC28 228-233 via SESSION14_AFTERIMAGE_SPEC.md section 1a",
+  "constants": {
+    "MaxAfterImages": 6,
+    "MaxAfterImageIndex": 10,
+    "E_AFTERIMAGE_1": 1,
+    "E_AFTERIMAGE_2": 2,
+    "E_AFTERIMAGE_3": 3,
+    "NO_AFTERIMAGE": 134217728,
+    "NO_AFTERIMAGE_HEX": "0x8000000",
+    "captureRgb": 128,
+    "captureRgbHex": "0x80",
+    "effectiveLifeFrames": 58
+  },
+  "tables": {
+    "D_801545B0": [10, 8, 8, 6, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 255, 255, 0, 0],
+    "D_801545B0_verbatimC": [10, 8, 8, 6, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, -1, -1, 0, 0],
+    "D_801545B0_effective": [10, 8, 8, 6, 6, 4, 4, 4, 4, 4],
+    "D_801545C4": [4, 4, 4, 4, 6, 6, 6, 6, 8, 8, 16, 16, 16, 16, 16, 16],
+    "D_801545D4": [8, 12, 16, 20, 24, 28, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]
+  },
+  "capture": {
+    "rgb": 128,
+    "rgbHex": "0x80",
+    "poseCountdown": 2,
+    "captureEveryNthCall": 3,
+    "roundRobinModulo": 6,
+    "fields": ["posX", "posY", "animCurFrame", "facingLeft", "palette", "rgb 0x80"]
+  },
+  "fade": {
+    "rDecrementTable": "D_801545C4",
+    "rFloorTable": "D_801545D4",
+    "rFormula": "if (prim->r0 > var_s3) prim->r0 -= var_s5",
+    "blueChase": "if (prim->r0 < 112 && prim->b0 < 240) prim->b0 += 6",
+    "blueChaseRThreshold": 112,
+    "blueChaseBCap": 240,
+    "blueChaseIncrement": 6,
+    "blendThreshold": 88,
+    "blendModeFaint": 16,
+    "blendModeNormal": 0,
+    "deadWhenRLteFloor": true,
+    "ghostTint": "r=g=r0, b=b0, enableColorBlend=true",
+    "parity": "publish prim i only if (i ^ g_Timer) & 1",
+    "ghostIndex": "i/2 + 1 (E_AFTERIMAGE_1..3)",
+    "drawIndex": "g_PlayerDraw[1 + i/2]",
+    "zPriorityOffset": -2
+  },
+  "pool": {
+    "primSlots": 6,
+    "ghostEntities": 3,
+    "mapping": "prim i -> entity i/2 + E_AFTERIMAGE_1 (one prim per ghost per frame)"
+  },
+  "callSites": {
+    "enable_func_8015CC28": [
+      { "where": "RicSetHighJump PL_S_HIGHJUMP", "file": "pl_setstep.c:151", "call": "func_8015CC28()" },
+      { "where": "RicDoCrash SUBWPN_AXE PL_S_STAND_IN_AIR", "file": "pl_setstep.c:379", "call": "func_8015CC28()" },
+      { "where": "RicDoCrash SUBWPN_CROSS PL_S_STAND_IN_AIR", "file": "pl_setstep.c:421", "call": "func_8015CC28()" },
+      { "where": "RicSetSlide PL_S_SLIDE", "file": "pl_setstep.c:439", "call": "func_8015CC28()" },
+      { "where": "RicSetSlideKick PL_S_SLIDE_KICK", "file": "pl_setstep.c:451", "call": "func_8015CC28()" },
+      { "where": "RicSetBladeDash PL_S_BLADEDASH", "file": "pl_setstep.c:466", "call": "func_8015CC28()" },
+      { "where": "timer loop expiry PL_T_AFTERIMAGE_DISABLE", "file": "pl_main.c:495", "call": "func_8015CC28()" }
+    ],
+    "disable_DisableAfterImage": [
+      { "where": "RicStepStand step_s 64/65/66 whip brandish", "file": "pl_steps.c:71,95,103", "call": "DisableAfterImage(1,1)" },
+      { "where": "RicStepJump air whip", "file": "pl_steps.c:214,256,264", "call": "DisableAfterImage(1,1)" },
+      { "where": "RicStepCrouch whip", "file": "pl_steps.c:407,431", "call": "DisableAfterImage(1,1)" },
+      { "where": "timer loop active PL_T_AFTERIMAGE_DISABLE", "file": "pl_main.c:463", "call": "DisableAfterImage(0,0)" },
+      { "where": "status NO_AFTERIMAGE master kill", "file": "pl_main.c:742", "call": "DisableAfterImage(1,4)" }
+    ],
+    "perFrame": [
+      { "where": "player update capture", "file": "pl_main.c:772", "call": "InitRicAfterImage()" },
+      { "where": "player update fade/publish", "file": "pl_main.c:811", "call": "DrawRicAfterImage()" }
+    ],
+    "notes": [
+      "run/sprint does NOT call func_8015CC28 (pl_setstep.c RicSetRun); trail relies on 4-frame expiry re-enable",
+      "No afterimage calls in pl_blueprints.c / pl_collision.c"
+    ]
+  },
+  "lifecycle": "armed via func_8015CC28 (disableFlag=resetFlag=index=timer=0) -> Init each frame (capture every 3rd call, index walks D_801545B0, 58f life) + Draw each frame (r0/b0 fade, blend flag, 3 ghosts) -> DisableAfterImage(1,*) on motion end (resetFlag, frames zeroed, disableFlag=1, index=10, 4f PL_T_AFTERIMAGE_DISABLE lockout) -> func_8015CC28 on expiry",
+  "notes": [
+    "D_801545B0 tail -1,-1,0,0 is dead (only index 0..9 reached); stored as 255,255,0,0 (u8 wrap) with verbatim -1 preserved in D_801545B0_verbatimC.",
+    "Effective life 10+8+8+6+6+4+4+4+4+4=58 frames if never restarted.",
+    "D_801545C4 is r0 decrement per frame (var_s5); D_801545D4 is r0 floor (var_s3).",
+    "Byte-identical to DRA g_afterImageTimerTable etc. (alu_anim.c); DRA-only anim index=10 special case absent in RIC; doppleganger R/B swap not RIC."
+  ]
+}

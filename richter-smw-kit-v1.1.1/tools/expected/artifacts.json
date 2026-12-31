@@ -1,0 +1,23 @@
+{
+  "sotn_disc": {
+    "bytes": 538655040,
+    "sha256": "ce01203a9df93e001b88ef4c350889c19f11ffba89d20f214bdd8dec0b2d8d7c"
+  },
+  "smw_rom_unheadered": {
+    "bytes": 524288,
+    "sha1": "6b47bb75d16514b6a476aa0c73a683a2a4c18765",
+    "md5": "cdd3c8c37322978ca8669b34bc89c804"
+  },
+  "smw_assets_dat": {
+    "bytes": 880156,
+    "sha256": "86274eb42561664d68710b8912294dd6d3cc84c4e4a7cbe9d26a8ca6256cc6b6"
+  },
+  "smw_exe_batch33": {
+    "bytes": 2506240,
+    "sha256": "7ba32d748955091a6cf27c78b2437cbdb954a1c354a387a5ac744022efb0ccf1"
+  },
+  "smw_ini": {
+    "bytes": 3514,
+    "sha256": "12afa63c8325f7b953f9b741a74cc41c2228da8fc93ffb23b3cabf41787f7d3d"
+  }
+}

@@ -1,0 +1,211 @@
+# Richter SMW Kit v1.1.1 — source-only, bring-your-own-media
+
+A source-only **Windows + Linux** kit that builds a playable Richter-in-SMW
+port (`smw.exe` on Windows, `smw` on Linux) **entirely from your own game
+media**. Nothing proprietary ships in this package: no SotN disc data, no SMW
+ROM, no prebuilt executable, no prebuilt asset pack, no extracted audio or
+art. Setup extracts and generates everything locally, verifies pinned hashes,
+and only then writes `run/`.
+
+v1.1.0 added native Linux x86_64 support. v1.1.1 adds the damage-rule fix:
+in every room (normal, water, and boss), a hit when Richter has a subweapon
+equipped drops that subweapon (recoverable) and leaves him alive, while a hit
+with no subweapon equipped kills him. The Windows `smw.exe` is rebuilt and
+pinned as batch 33 because the source changed.
+
+## Quickstart
+
+1. Unzip the kit somewhere with an **ASCII path** if you can
+   (e.g. `C:\smw-kit\` or `/home/you/smw-kit/`) — some older Windows
+   toolchain pieces dislike non-ASCII paths.
+2. Drop your own media into `inputs/`:
+   - **Castlevania: Symphony of the Night (USA), Track 1 `.bin`**
+     (raw 2352-byte sectors, single track — see Troubleshooting), and
+   - **Super Mario World (USA) `.sfc` or `.smc`** (a 512-byte copier header,
+     if present, is stripped automatically).
+
+   Exactly one of each in `inputs/` is auto-detected; otherwise pass
+   `--disc PATH` / `--rom PATH` to the setup command.
+3. Install the prerequisites for your OS (below).
+4. Run setup:
+   - **Windows:** double-click **`setup.cmd`** (or run it from a terminal).
+   - **Linux:** `./setup.sh` (if the execute bit was lost while copying,
+     run `sh setup.sh`).
+   Setup takes a few minutes.
+5. Play:
+   - **Windows:** double-click **`play.cmd`**.
+   - **Linux:** `./play.sh` (or `sh play.sh`).
+
+That's it. Re-running setup later rebuilds from scratch and preserves your
+`run/saves/` and any edits you made to `run/smw.ini`; the previous build is
+backed up under `work/backups/`.
+
+`START-HERE.txt` is the one-screen version of this.
+
+## Requirements
+
+### Windows 10/11 x64
+
+- **Python 3.11+** with Pillow and numpy:
+  ```
+  py -m pip install -r requirements.txt
+  ```
+  (pinned: Pillow 12.1.1, numpy 2.4.2 — the versions this kit was built with)
+- **Node.js 20+** on PATH (24 tested). No `npm` packages are needed or used.
+- **No compiler install needed**: TCC 0.9.27 and SDL2 2.28.1 headers/libs/DLL
+  are bundled under `game\third_party\`.
+
+> **Antivirus warning:** the Windows kit bundles a compiler (`tcc.exe`) and
+> builds an unsigned `smw.exe` locally. Some antivirus tools quarantine
+> unsigned executables or the compiler itself. If files vanish after unzip,
+> allowlist the kit folder (or restore the quarantined files) and re-extract.
+> See `docs/TROUBLESHOOTING.md`.
+
+### Linux x86_64
+
+- **Python 3.11+** with Pillow and numpy:
+  ```
+  python3 -m pip install -r requirements.txt
+  ```
+  If your distro marks the system Python as externally managed (PEP 668),
+  use a virtual environment instead:
+  ```
+  python3 -m venv .venv
+  . .venv/bin/activate
+  python -m pip install -r requirements.txt
+  ```
+  Then run `./setup.sh` / `./play.sh` from that same activated shell.
+- **Node.js 20+** on PATH (24 tested). No `npm` packages are needed or used.
+  Install a current Node from NodeSource or nvm if your distro packages an
+  older version.
+- **C compiler** (`gcc` or `clang`; `cc` preferred) — e.g. `build-essential`
+  on Debian/Ubuntu.
+- **SDL2 development files, version 2.0.14 or newer** (2.24+ recommended),
+  with `pkg-config` or `sdl2-config`. Debian/Ubuntu: `libsdl2-dev`; Fedora:
+  `SDL2-devel`; Arch: `sdl2`. The game links dynamically against your
+  system SDL2 at runtime.
+- **No bundled compiler is used on Linux.** TCC and the Windows SDL2 binaries
+  in `game/third_party/` are ignored by the Linux build. The kit uses the
+  same C sources and deterministic generators on both platforms.
+
+Examples:
+```
+# Debian/Ubuntu
+sudo apt install build-essential pkg-config libsdl2-dev python3 python3-venv python3-pip
+
+# Fedora
+sudo dnf install gcc pkgconf-pkg-config SDL2-devel python3 python3-pip
+
+# Then install Node.js 20+ by your preferred method and:
+python3 -m pip install -r requirements.txt
+```
+On Fedora, `sdl2-config` (also supplied by `SDL2-devel`) is accepted if
+`pkg-config` is not present. If `SDL2-devel` is not found under that name,
+locate the provider with `dnf provides 'pkgconfig(sdl2)'`. On Fedora
+Silverblue/Kinoite, run the build inside a Toolbox/distrobox container or
+layer the packages with `rpm-ostree`.
+
+Run `doctor.cmd` (Windows) or `./doctor.sh` (Linux) any time to check all of
+the above plus your inputs and the package manifest before a full setup.
+
+## What is NOT included
+
+- No SotN game files (disc, overlays, sprites, audio) — extracted from **your**
+  disc at setup time into `work/`, never redistributed.
+- No SMW ROM — your ROM is copied (normalized) into the build locally.
+- No prebuilt `smw.exe` / `smw` / `smw_assets.dat` / audio / art — all
+  generated and hash-verified locally during setup.
+- `inputs/`, `work/`, `run/`, and `logs/` are yours and local. Do not share
+  them; they contain your media-derived data.
+
+## Controls
+
+Default keyboard map is in `run/smw.ini` (`[GamepadMap]`/`[KeyMap]`, editable):
+
+| SNES pad | Keyboard (default) |
+|---|---|
+| Up / Down / Left / Right | ↑ ↓ ← → |
+| Select / Start | Right Shift / Enter |
+| A / B / X / Y | X / Z / S / A |
+| L / R | C / V |
+
+Handy keys: `Alt+Enter` fullscreen, `Shift+P` pause, `Tab` turbo,
+`Ctrl+R` reset, `F1`–`F10` load state, `Shift+F1`–`Shift+F10` save state,
+`Ctrl+Up`/`Ctrl+Down` window size. Gamepad mapping is also in `smw.ini`.
+
+## Render policy flags
+
+The launcher sets `RICHTER_POLICY` for the game process:
+
+- default: `vram=1,pal=1` (full port rendering path)
+- `play.cmd --safe` / `./play.sh --safe`: `vram=0,pal=0` (compatibility path
+  if you see graphical glitches)
+- override: `play.cmd --policy <value>` / `./play.sh --policy <value>`
+
+Trace capture: `play.cmd --trace` / `./play.sh --trace` writes
+`richter_trace.csv` under `logs/play-<timestamp>/`.
+
+## Launcher companions
+
+`launch.json` can declare helper programs (overlays, capture tools, etc.)
+that the launcher starts/stops around the game. Default is empty
+(`"companions": []`); see `launch.example.json` and `docs/LAUNCHER.md` for
+the schema (phases `pre`/`with`/`post`, argv arrays, placeholders).
+
+## Known issues / v1.1.1 status
+
+- Playable v1.1.1; not a bug-free full-parity claim. Known inherited limits:
+  Grab Block layer-2 / screen-edge / boss-room / no-free-sprite-slot cases
+  are not player-retested; several recent batch fixes are still awaiting
+  confirmation; HUD re-extraction is not included.
+- Damage-rule fix (v1.1.1) is player-pending confirmation: with a subweapon
+  equipped a hit drops it and Richter lives; with no subweapon equipped a hit
+  kills, in normal, water, and boss rooms alike.
+- Windows `smw.exe` is the pinned batch-33 build (SHA-256 checked by
+  `--strict`: `7ba32d74…b0ccf1`). Linux `smw` is built with your distro
+  compiler and SDL2, so its ELF hash varies by toolchain and is recorded (not
+  pinned) in `run/kit-build.json`.
+- Linux support is new in v1.1.x. The Linux build has been compile/link
+  verified against SDL2 2.0.14 and 2.26.5, but has not yet had a full
+  playthrough on a real Linux desktop. Please report what you hit through
+  whichever channel you received the kit from.
+- No macOS or non-x86_64 support in this version.
+
+## Legal / licensing
+
+This kit is **AGPL-3.0-or-later** (see `LICENSE`). The SMW engine portion is
+snesrev's SMW decompilation/recompilation (MIT + Opus license bundled); the
+Richter behavior port derives from the AGPL-3.0-or-later sotn-decomp project
+(see `LICENSES/session18-ATTRIBUTION.md`). Bundled Windows toolchain
+components (TCC, SDL2, gl_core, stb) keep their own licenses — see
+`LICENSES/NOTICE.md`.
+
+No Nintendo or Konami data is included, and this project is not affiliated
+with or endorsed by Nintendo or Konami. You must own legitimate copies of
+both games. This is not legal advice; see `docs/LEGAL_BOUNDARY.md`.
+
+## Documentation
+
+- `START-HERE.txt` — one-screen quickstart
+- `docs/PROVENANCE.md` — where every generated file comes from, pinned hashes
+- `docs/LAUNCHER.md` — launcher CLI, `launch.json`, environment contract
+- `docs/TROUBLESHOOTING.md` — common failures and fixes (Windows and Linux)
+- `docs/LEGAL_BOUNDARY.md` — license boundary in plain language
+- `LICENSES/NOTICE.md` — bundled third-party licenses and sources
+
+## Development layout (what setup does)
+
+```
+inputs/            your .bin + .sfc/.smc (never shipped)
+work/sotn-pack/    SotN pack extracted by tools/sotn-pack (node)
+work/generated/    16 generated C/H files + 30 SFX wavs, hash-verified
+work/run-stage/    pristine game/ + generated files, built here first
+run/               promoted only on full success (atomic); saves/ini preserved
+logs/              per-run setup/play logs
+tools/forge.py     doctor / setup / launch / manifest (stdlib only)
+tools/gen/         deterministic generators (media -> C/H)
+tools/expected/    pinned SHA-256/SHA-1 expectations checked during setup
+game/build_port.bat Windows port build (bundled TCC + SDL2)
+game/build_port.sh  Linux port build (system CC + system SDL2)
+setup.cmd / setup.sh, play.cmd / play.sh, doctor.cmd / doctor.sh, launch.cmd / launch.sh
+```

@@ -1,0 +1,247 @@
+#!/usr/bin/env node
+"use strict";
+// Rebuild the complete Richter asset pack from the owned disc (or overlays).
+//
+// The script stages a source-only pack tree, extracts the three binaries
+// and all 482 art/SFX assets into it, then runs bundle-pack + verification
+// inside the stage.  It never writes the live session tree.
+//
+// Usage:
+//   node tools/rebuild-assets.cjs [--disc PATH] [--out DIR]
+//       [--ric PATH] [--dra PATH] [--fgame PATH] [--fgame2 PATH]
+//       [--no-bundle] [--keep]
+//
+// --disc     owned Track 1 image (or SOTN_DISC). Default: ../../../Game Files/...
+// --out      staging directory (default <session>/work/R-TOOLS2/rebuild)
+// --ric/--dra/--fgame/--fgame2  overlays to use instead of reading the disc
+// --disc-only  ignore the repo session_backup fallbacks (public-tree test)
+// --no-bundle  stop after asset extraction + verify-assets
+// --keep     keep an existing stage instead of deleting it first
+//
+// Requires: Node 24, Python 3.11 + Pillow, and the owned disc (the four
+// overlays can replace the overlay-extraction step, but whip-fire and cloche
+// still read the disc).  No npm packages.
+
+const fs = require("fs");
+const path = require("path");
+const { spawnSync } = require("child_process");
+
+const SESSION = path.resolve(__dirname, "..");
+const REPO = path.resolve(SESSION, "..", "..");
+const MARKER = ".rebuild-assets-stage";
+
+function parseArgs(argv) {
+  const out = { flags: new Set() };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith("--")) throw new Error("unexpected argument: " + a);
+    const key = a.slice(2);
+    if (["no-bundle", "keep", "help", "disc-only"].includes(key)) { out.flags.add(key); continue; }
+    if (i + 1 >= argv.length) throw new Error("missing value for --" + key);
+    out[key] = argv[++i];
+  }
+  return out;
+}
+
+function log(msg) { console.log(msg); }
+function fail(msg) {
+  console.error("FAIL " + msg);
+  process.exit(1);
+}
+
+function copyFile(src, dst) {
+  fs.mkdirSync(path.dirname(dst), { recursive: true });
+  fs.copyFileSync(src, dst);
+}
+
+function copyTree(src, dst, skip = () => false) {
+  for (const name of fs.readdirSync(src)) {
+    if (skip(name)) continue;
+    const s = path.join(src, name);
+    const d = path.join(dst, name);
+    const st = fs.statSync(s);
+    if (st.isDirectory()) { fs.mkdirSync(d, { recursive: true }); copyTree(s, d, skip); }
+    else if (st.isFile()) copyFile(s, d);
+  }
+}
+
+function run(cmd, args, cwd, label) {
+  log("");
+  log("== " + label);
+  log("$ " + [cmd, ...args].map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(" "));
+  const res = spawnSync(cmd, args, { cwd, encoding: "utf8" });
+  if (res.stdout) process.stdout.write(res.stdout);
+  if (res.stderr) process.stderr.write(res.stderr);
+  if (res.error) fail(`${label}: ${res.error.message}`);
+  if (res.status !== 0) fail(`${label}: exit ${res.status}`);
+  return res;
+}
+
+function firstFile(paths) {
+  for (const p of paths) if (p && fs.existsSync(p) && fs.statSync(p).isFile()) return path.resolve(p);
+  return null;
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  if (args.flags.has("help")) {
+    log("usage: node tools/rebuild-assets.cjs [--disc PATH] [--out DIR] [--no-bundle]");
+    log("       [--ric PATH] [--dra PATH] [--fgame PATH] [--fgame2 PATH] [--keep] [--disc-only]");
+    return 0;
+  }
+
+  const discOnly = args.flags.has("disc-only");
+  const disc = firstFile([args.disc, process.env.SOTN_DISC,
+    path.join(REPO, "..", "Game Files", "Castlevania - Symphony of the Night (USA) (Track 1).bin")]);
+  const ric = firstFile(discOnly ? [args.ric, process.env.SOTN_RIC] : [args.ric, process.env.SOTN_RIC,
+    path.join(REPO, "session_backup", "session1", "RIC.BIN")]);
+  const dra = firstFile(discOnly ? [args.dra, process.env.SOTN_DRA] : [args.dra, process.env.SOTN_DRA,
+    path.join(REPO, "session_backup", "session1", "DRA.BIN")]);
+  const fgame = firstFile(discOnly ? [args.fgame, process.env.SOTN_FGAME] : [args.fgame, process.env.SOTN_FGAME,
+    path.join(REPO, "session_backup", "session1", "F_GAME.BIN")]);
+  const fgame2 = firstFile(discOnly ? [args.fgame2, process.env.SOTN_FGAME2] : [args.fgame2, process.env.SOTN_FGAME2,
+    path.join(REPO, "session_backup", "session1", "F_GAME2.BIN")]);
+  if (!disc && !(ric && dra && fgame && fgame2)) {
+    fail("need the owned disc (--disc/SOTN_DISC) or all four --ric/--dra/--fgame/--fgame2 overlays");
+  }
+
+  const out = path.resolve(args.out || path.join(SESSION, "work", "rebuild"));
+  if (out === SESSION || SESSION.startsWith(out + path.sep)) fail("refusing to stage over the session root");
+  if (fs.existsSync(out) && !args.flags.has("keep")) {
+    if (!fs.existsSync(path.join(out, MARKER))) {
+      fail(`${out} exists and is not a rebuild stage (missing ${MARKER}); pass --keep or choose --out`);
+    }
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, MARKER), "generated by tools/rebuild-assets.cjs\n");
+
+  // 1. Stage the public source files.
+  log("STAGE " + out);
+  for (const name of ["pack.json", "demo.html"]) {
+    const p = path.join(SESSION, name);
+    if (fs.existsSync(p) && fs.statSync(p).isFile()) copyFile(p, path.join(out, name));
+  }
+  copyTree(path.join(SESSION, "data"), path.join(out, "data"));
+  copyTree(path.join(SESSION, "runtime"), path.join(out, "runtime"),
+    (name) => name === "pack-bundle.js" || name.endsWith(".bak"));
+  copyTree(path.join(SESSION, "tools"), path.join(out, "tools"),
+    (name) => name.endsWith(".pyc") || name === "__pycache__");
+  if (!fs.existsSync(path.join(out, "pack.json"))) fail("stage is missing pack.json");
+  if (!fs.existsSync(path.join(out, "data", "assets.json"))) fail("stage is missing data/assets.json");
+
+  const python = process.env.PYTHON || "python";
+  const node = process.execPath;
+  const tools = path.join(out, "tools");
+  const assets = path.join(out, "assets");
+  const work = path.join(out, "work");
+  fs.mkdirSync(assets, { recursive: true });
+  fs.mkdirSync(work, { recursive: true });
+
+  // 2. Overlays + effect pages.
+  let overlays = path.join(work, "overlays");
+  if (ric && dra && fgame && fgame2) {
+    fs.mkdirSync(overlays, { recursive: true });
+    for (const [src, name] of [[ric, "RIC.BIN"], [dra, "DRA.BIN"],
+                               [fgame, "F_GAME.BIN"], [fgame2, "F_GAME2.BIN"]]) {
+      copyFile(src, path.join(overlays, name));
+    }
+    copyFile(fgame2, path.join(assets, "effect_pages.bin"));
+    log("INFO overlays supplied; copied RIC/DRA/F_GAME/F_GAME2 and effect_pages.bin");
+  } else {
+    const pagesTmp = path.join(work, "effect_pages.bin");
+    run(node, [path.join(tools, "extract-effect-pages.cjs"), "--disc", disc,
+      "--overlay-dir", overlays, "--out", pagesTmp],
+      out, "effect pages + overlays");
+    copyFile(pagesTmp, path.join(assets, "effect_pages.bin"));
+  }
+  const O = (n) => path.join(overlays, n);
+
+  // 3. The three binaries.
+  run(node, [path.join(tools, "extract-player-sprites.cjs"),
+    "--ric", O("RIC.BIN"), "--out", path.join(assets, "player_sprites.bin")],
+    out, "player_sprites.bin");
+  if (!disc) fail("whip-fire and cloche need the owned disc (--disc/SOTN_DISC)");
+  run(node, [path.join(tools, "extract-whip-fire-sprites.cjs"),
+    "--disc", disc, "--out", path.join(assets, "whip_fire")],
+    out, "whip_fire");
+
+  // 4. Art + SFX groups (clean per-group directories).
+  const g = (name) => { const p = path.join(work, "groups", name); fs.mkdirSync(p, { recursive: true }); return p; };
+  const poses = g("poses");
+  const whipart = g("whipart");
+  const proj = g("projectiles");
+  const prize = g("prize");
+  const cloche = g("cloche");
+  const extra = g("extra");
+  const sfx = g("sfx");
+  const stopwatch = g("stopwatch");
+
+  run(python, [path.join(tools, "extract-richter-body.py"),
+    "--ric", O("RIC.BIN"), "--fgame2", O("F_GAME2.BIN"), "--out", poses],
+    out, "poses (212)");
+  run(python, [path.join(tools, "extract-whip-art.py"),
+    "--ric", O("RIC.BIN"), "--fgame2", O("F_GAME2.BIN"), "--out", whipart],
+    out, "arm + whip (29)");
+  run(python, [path.join(tools, "extract-projectiles.py"),
+    "--ric", O("RIC.BIN"), "--fgame", O("F_GAME.BIN"),
+    "--fgame2", O("F_GAME2.BIN"), "--out", proj],
+    out, "projectiles (59 + contact)");
+  run(python, [path.join(tools, "extract-prize.py"),
+    "--dra", O("DRA.BIN"), "--fgame", O("F_GAME.BIN"), "--out", prize],
+    out, "prize + liquid (13 + contact)");
+  run(python, [path.join(tools, "extract-cloche.py"),
+    "--disc", disc, "--out", cloche],
+    out, "cloche (11 + sheet)");
+  run(python, [path.join(tools, "extract-subweapon-extra.py"),
+    "--ric", O("RIC.BIN"), "--fgame2", O("F_GAME2.BIN"), "--out", extra],
+    out, "subweapon extras (33)");
+  run(python, [path.join(tools, "extract-stopwatch.py"),
+    "--bin", path.join(assets, "effect_pages.bin"), "--out", stopwatch],
+    out, "stopwatch (4)");
+  run(python, [path.join(tools, "extract-sfx.py"),
+    "--dra", O("DRA.BIN"), "--disc", disc, "--out", sfx],
+    out, "sfx decode (119 raw)");
+  run(python, [path.join(tools, "fix-sfx-pitch-half.py"), "--dir", sfx],
+    out, "sfx pitch/fade (119 final)");
+
+  // 5. Assemble the six asset directories.
+  const copyPngs = (src, dst) => copyTree(src, dst, (name) => !name.endsWith(".png"));
+  copyPngs(poses, path.join(assets, "poses"));
+  copyPngs(path.join(whipart, "arm"), path.join(assets, "arm"));
+  copyPngs(path.join(whipart, "whip"), path.join(assets, "whip"));
+  copyPngs(proj, path.join(assets, "subweapon_sprites"));
+  copyPngs(prize, path.join(assets, "subweapon_sprites"));
+  copyPngs(cloche, path.join(assets, "subweapon_sprites"));
+  copyPngs(extra, path.join(assets, "subweapon_sprites"));
+  copyPngs(stopwatch, path.join(assets, "stopwatch"));
+  fs.mkdirSync(path.join(assets, "sfx_samples"), { recursive: true });
+  for (const name of fs.readdirSync(sfx)) {
+    if (name.endsWith(".wav")) copyFile(path.join(sfx, name), path.join(assets, "sfx_samples", name));
+  }
+
+  // 6. Verify the 482 entries of the staged tree.
+  run(node, [path.join(tools, "verify-assets.cjs"), "--root", out], out, "verify assets");
+
+  // 7. Bundle + verify in the stage (never the live runtime).
+  if (!args.flags.has("no-bundle")) {
+    run(node, [path.join(tools, "bundle-pack.cjs")], out, "bundle pack");
+    run(node, [path.join(tools, "verify-bundle.cjs")], out, "verify bundle");
+    const bundle = path.join(out, "runtime", "pack-bundle.js");
+    if (!fs.existsSync(bundle)) fail("bundle-pack did not write runtime/pack-bundle.js");
+  }
+
+  log("");
+  log("REBUILD PASS " + out);
+  log("  assets: " + assets);
+  log("  binaries: effect_pages.bin, player_sprites.bin, whip_fire/whip-fire.bin");
+  if (!args.flags.has("no-bundle")) log("  bundle:   runtime/pack-bundle.js");
+  return 0;
+}
+
+try {
+  process.exit(main());
+} catch (e) {
+  console.error("FAIL " + e.message);
+  process.exit(2);
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "source": "runtime/engine.js",
+  "manifest": "pack.json",
+  "note": "Exact anchors are hard-coded named constants in engine.js whose value deep-equals a pack.json anchors[] entry. poseCanvas (80x80) is duplicated only as inline '80 * SPRITE_SCALE' literals with no named constant, so it is listed under candidates (it cannot be an exact anchor because no line points at a named constant). Value coincidences in unrelated code are also listed as candidates with notes.",
+  "anchors": [
+    {
+      "name": "FEET_DY",
+      "engineLine": 126,
+      "current": 24,
+      "manifestPath": "anchors.feetDy",
+      "replacement": "__PACK.anchors.feetDy",
+      "confidence": "exact"
+    },
+    {
+      "name": "POSE_ORIGIN",
+      "engineLine": 127,
+      "current": { "x": 32, "y": 40 },
+      "manifestPath": "anchors.poseOrigin",
+      "replacement": "__PACK.anchors.poseOrigin",
+      "confidence": "exact"
+    },
+    {
+      "name": "SPRITE_SCALE",
+      "engineLine": 129,
+      "current": 1,
+      "manifestPath": "anchors.spriteScale",
+      "replacement": "__PACK.anchors.spriteScale",
+      "confidence": "exact"
+    },
+    {
+      "name": "HITBOX_SCALE",
+      "engineLine": 237,
+      "current": 1,
+      "manifestPath": "anchors.hitboxScale",
+      "replacement": "__PACK.anchors.hitboxScale",
+      "confidence": "exact"
+    }
+  ],
+  "candidates": [
+    {
+      "name": "poseCanvas.w / poseCanvas.h (inline 80)",
+      "engineLine": 5560,
+      "engineLines": [5560, 5605, 5610, 5628],
+      "expression": "80 * SPRITE_SCALE",
+      "current": { "w": 80, "h": 80 },
+      "manifestPath": "anchors.poseCanvas",
+      "valueMatchesManifest": true,
+      "note": "Pose draw/offscreen code uses inline '80 * SPRITE_SCALE' for both width and height; value deep-equals anchors.poseCanvas, but there is NO named constant (no line contains a POSE_CANVAS-style identifier), so it cannot be an exact anchor under the exit criteria. Lines: 5560 drawImage, 5605 off.width/off.height, 5610 offscreen drawImage, 5628 silhouette drawImage.",
+      "confidence": "value-exact-no-named-constant"
+    },
+    {
+      "name": "landing probe (a.y1 - s.y) < 24",
+      "engineLine": 1369,
+      "expression": "if (p.vy >= 0 && (a.y1 - s.y) < 24)",
+      "current": 24,
+      "manifestPath": "anchors.feetDy",
+      "valueMatchesManifest": true,
+      "note": "Numeric literal 24 in physics landing probe, semantically feet-related (bodyBoxOf uses FEET_DY at :1303). Not a named constant; may or may not be intended to track the feetDy anchor. Flagged for review, not asserted.",
+      "confidence": "uncertain-related"
+    },
+    {
+      "name": "RUN_TIMER_MAX",
+      "engineLine": 125,
+      "expression": "const RUN_TIMER_MAX = 40;",
+      "current": 40,
+      "manifestPath": "anchors.poseOrigin.y",
+      "valueMatchesManifest": true,
+      "note": "Named constant equal to poseOrigin.y (40) by value only; it is a PL_T_RUN timer, not a pose origin. Value coincidence — not an anchor duplicate.",
+      "confidence": "value-coincidence"
+    },
+    {
+      "name": "RV_PLW_CRASH_VIBHUTI",
+      "engineLine": 5903,
+      "expression": "var RV_PLW_CRASH_VIBHUTI = 24;",
+      "current": 24,
+      "manifestPath": "anchors.feetDy",
+      "valueMatchesManifest": true,
+      "note": "Named constant equal to feetDy (24) by value only; it is a subweapon/crash ID, not a feet offset. Value coincidence — not an anchor duplicate.",
+      "confidence": "value-coincidence"
+    },
+    {
+      "name": "axe GT4 texture size fallback (24 x 40)",
+      "engineLine": 4368,
+      "expression": "const w = im.naturalWidth || 24, h = im.naturalHeight || 40;",
+      "current": { "w": 24, "h": 40 },
+      "manifestPath": "anchors.poseOrigin",
+      "valueMatchesManifest": false,
+      "note": "Fallback dimensions 24/40 match feetDy / poseOrigin.y numerically but are native axe GT4 texture dimensions, not pose-origin data. Value coincidence — not an anchor duplicate.",
+      "confidence": "value-coincidence"
+    }
+  ]
+}

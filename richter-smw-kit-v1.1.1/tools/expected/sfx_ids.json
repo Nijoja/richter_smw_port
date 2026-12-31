@@ -1,0 +1,122 @@
+{
+  "sfx_0x60C.wav": {
+    "bytes": 29526,
+    "sha256": "5fe4371f579cd6148bac1bd199683445a968d255f5c02a52b2c869cdcb004af1"
+  },
+  "sfx_0x623.wav": {
+    "bytes": 12728,
+    "sha256": "151d0cf81ebdf89b47c3a087c8c7c1ddc73f69dbcfcbce014494de7f16f20afb"
+  },
+  "sfx_0x625.wav": {
+    "bytes": 29372,
+    "sha256": "5aa33524be985a5a3985f143d904094d0bf74db9cff075d5372ec53b1805207e"
+  },
+  "sfx_0x62F.wav": {
+    "bytes": 43560,
+    "sha256": "5e9fa70231f81551f757f87d420b3820933a01b47b9ba91d0ed114c4338b1e1b"
+  },
+  "sfx_0x635.wav": {
+    "bytes": 67244,
+    "sha256": "3d828e925eab38679a5ab1a4db793f50155329cee574e836b71042f92c5512d6"
+  },
+  "sfx_0x636.wav": {
+    "bytes": 111514,
+    "sha256": "794ea0c580ec55be53f42690f481182314c55fda479eb1e294d41a274dd69080"
+  },
+  "sfx_0x647.wav": {
+    "bytes": 17090,
+    "sha256": "e4b0c8c4ae9d9e248a2ffd6fffee3602fabc250279d183472d54bc87cbca6db1"
+  },
+  "sfx_0x64B.wav": {
+    "bytes": 18662,
+    "sha256": "359bf78f2cbfeaf04975f2c8a9002f98ebbf41bc07e57c017a44e336d877deed"
+  },
+  "sfx_0x661.wav": {
+    "bytes": 63974,
+    "sha256": "ffd762cf47724eb0798687a014cb3be861ea678fa7cf5f61704b216e58ce7a4e"
+  },
+  "sfx_0x665.wav": {
+    "bytes": 113148,
+    "sha256": "69a85e3fdf64664e8dfe51e4c53c8650389ecbc99a743a811b9b829a51e614ac"
+  },
+  "sfx_0x672.wav": {
+    "bytes": 75634,
+    "sha256": "842357084551d2e36551287fcbe76bdcb8385aafc3d21b883556028ec6fa34dc"
+  },
+  "sfx_0x68A.wav": {
+    "bytes": 100764,
+    "sha256": "f2178c10a633cd57d31c2baef7b43205cbd5d98e618268c711998cc82226f31b"
+  },
+  "sfx_0x69F.wav": {
+    "bytes": 251352,
+    "sha256": "cce0875dcdbae8b451119b209251f42ac9e61be43ba3c0e87aa32457f8894c31"
+  },
+  "sfx_0x6A1.wav": {
+    "bytes": 62636,
+    "sha256": "304d8b5b6704c62b6988a453973ef2621083a998350253e7c005f2a26e9d2323"
+  },
+  "sfx_0x6A4.wav": {
+    "bytes": 51272,
+    "sha256": "066c8cd280e82c600a2fd1a5305fe44046564587e736cc267d4b1de921bfb669"
+  },
+  "sfx_0x6AD.wav": {
+    "bytes": 72548,
+    "sha256": "f5897f033f0b9fbdd40731227c0227d21bba947901db63486fdfb75ddc6e9220"
+  },
+  "sfx_0x6B2.wav": {
+    "bytes": 74336,
+    "sha256": "ad1f6e97d36af5cf35f7dc5b01924da20ed066eb5e9ba15c24eede0c50225552"
+  },
+  "sfx_0x6B5.wav": {
+    "bytes": 112706,
+    "sha256": "2e30e3450e4d81883ae4b1f3f9ba8b35c90d3e6374beb3f54030cb055dbf8619"
+  },
+  "sfx_0x6DF.wav": {
+    "bytes": 327892,
+    "sha256": "4aff2ad158ca2b8edb3fe581c9788850553ad765ae66fafa8c4e1d5a6ccdecd7"
+  },
+  "sfx_0x6F9.wav": {
+    "bytes": 30864,
+    "sha256": "ee2b9acaa94111d2ed305e75dc703e0fbd94f7861bd1a41ed4c5f67ae795cf1d"
+  },
+  "sfx_0x6FA.wav": {
+    "bytes": 34356,
+    "sha256": "6b17a843fa29ad2010cf71de4de61f0055e8f841b95381568bb72d8163ae9add"
+  },
+  "sfx_0x6FB.wav": {
+    "bytes": 37848,
+    "sha256": "409ca2eb406ba183882d81178145f5a13fdbde40a8394ebc1bdc62b039615631"
+  },
+  "sfx_0x6FC.wav": {
+    "bytes": 56334,
+    "sha256": "7f99a2aad64ae43206b9ca5c8a0e2d8872ea2f636ea76fc7c7b8475cefa9b8fa"
+  },
+  "sfx_0x700.wav": {
+    "bytes": 98648,
+    "sha256": "0b914723ea37d77c4b21066812e75ba28d359d3508512bfaab92ec54ad1bc6cb"
+  },
+  "sfx_0x701.wav": {
+    "bytes": 74000,
+    "sha256": "628fd8f36311c82dd71002befe27fe4827866720347478e17fefb0091c2aa400"
+  },
+  "sfx_0x705.wav": {
+    "bytes": 29206,
+    "sha256": "0073133006075aad71a6cd42c0a602a7941a818bfb3623b9636319b38245062f"
+  },
+  "sfx_0x706.wav": {
+    "bytes": 28106,
+    "sha256": "5633d59fab30d9c185621b042b5a578686445e7d9a46bca1a99aa1693d3df1fd"
+  },
+  "sfx_0x707.wav": {
+    "bytes": 59376,
+    "sha256": "ee0936156063d29b245542475d8a0beb6181c32429d4403b9ea613f80aa3aed9"
+  },
+  "sfx_0x708.wav": {
+    "bytes": 78948,
+    "sha256": "22c5bfd1118476e46c5c9abf47f40fb6f5e71517a6a3d37a7160d26d8b2b05fe"
+  },
+  "sfx_0x8C3.wav": {
+    "bytes": 72608,
+    "sha256": "1ce0aa989f4b96e31d673cfea459e6d4f116445fa1cc264b19b8b5b48d3592a0"
+  }
+}

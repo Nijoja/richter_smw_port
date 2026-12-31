@@ -1,0 +1,66 @@
+{
+  "richter_atlas.c": {
+    "bytes": 361543,
+    "sha256": "e1bffc5fa3c2fc1415b831915757cc18002f834feecdf6108330fdb7afff607e"
+  },
+  "richter_atlas.h": {
+    "bytes": 2034,
+    "sha256": "2629781fe26574907102045c725aab99f7e222f5076f6402d02a92510824f552"
+  },
+  "richter_anim.c": {
+    "bytes": 15120,
+    "sha256": "761f3f76092dd3d352c5e9b36d867e0c0407a997508a74df7acf80a9eaa5c863"
+  },
+  "richter_anim.h": {
+    "bytes": 3008,
+    "sha256": "bc775da939af7f53e042c91fa259d6a7ac3b79cddef3e624d25c6b8a224ea1a6"
+  },
+  "richter_combat.c": {
+    "bytes": 7759,
+    "sha256": "5d877e9ba22e349a7e2040805df09ebe8c3d2f4294bdd3164ece560317406a22"
+  },
+  "richter_combat.h": {
+    "bytes": 7013,
+    "sha256": "abb6396dc39ef25331aba745d61d090327b54ba0356721507d8ec668a4d0f0c7"
+  },
+  "rich_whip_sprites.c": {
+    "bytes": 21228,
+    "sha256": "1c6dd781cd399239204b9b9e087023a2b4d60c09f07156a00b05719a3c5b963a"
+  },
+  "rich_whip_sprites.h": {
+    "bytes": 3724,
+    "sha256": "757b477e5d5011c0908ddf65f7377ff7caa6a2eb3483bdf96d0e33dc51dfeba7"
+  },
+  "rich_subweapon_art.c": {
+    "bytes": 286050,
+    "sha256": "b6b14361e84c6fa298802c4cab1a865ec4a74169d8a6568391932f2b18bc59f5"
+  },
+  "rich_subweapon_art.h": {
+    "bytes": 4022,
+    "sha256": "81a6cf53b83ff4729701e903d274f20ccb572deb1e5057af6d9c5859d5a96efa"
+  },
+  "rich_gc_beam_art.c": {
+    "bytes": 506026,
+    "sha256": "dfc22947cbff37af3ae0dc5587e1d7d73f0c2792fa6ce25b2ebd6b4f41244d8f"
+  },
+  "rich_gc_beam_art.h": {
+    "bytes": 1386,
+    "sha256": "c5cd12f5d92e718983287b4a3bccddb9ea6d4497e35846b6bd071c812d21f1bf"
+  },
+  "rich_holy_extra_art.c": {
+    "bytes": 29907,
+    "sha256": "247ee1e99ac86ed971386974bf63adb0399e270093f5ac1b4977c516681031fc"
+  },
+  "rich_holy_extra_art.h": {
+    "bytes": 1084,
+    "sha256": "866297fa8d286287822eb0d053106ec2e039e9d8e9b0f39e74df15ab66780c6d"
+  },
+  "rich_agunea_math_tables.h": {
+    "bytes": 58349,
+    "sha256": "5fad4c3bf91a6271e5eeefbda28c76f84847552ca9909beeb752b2b39faaf65d"
+  },
+  "gte_exact_tables.h": {
+    "bytes": 58718,
+    "sha256": "31c8f8197442607ef25323fcba44086201a9a6dfeba814850151b41c424b8a28"
+  }
+}

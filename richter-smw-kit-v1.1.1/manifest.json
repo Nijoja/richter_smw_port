@@ -1,0 +1,2327 @@
+{
+  "kit_version": "1.1.1",
+  "generated_utc": "2026-12-31T13:19:04.053344+00:00",
+  "note": "Regenerate with: python tools/forge.py manifest --write",
+  "files": [
+    {
+      "path": "docs/LAUNCHER.md",
+      "bytes": 4412,
+      "sha256": "99049ea46cc1653029e2def635cb1968af90f642b8533555f5dfe7606b6df42c"
+    },
+    {
+      "path": "docs/LEGAL_BOUNDARY.md",
+      "bytes": 2238,
+      "sha256": "d8d7ab122eefd8b78c0bf9b4ff22005568c88653ae96922672a89fefe12b38ca"
+    },
+    {
+      "path": "docs/PROVENANCE.md",
+      "bytes": 4754,
+      "sha256": "ec3d428d54c31e105c6a2a57fa134ae8c4074a7c81144bc5f0c0a9cd03720c19"
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "bytes": 6959,
+      "sha256": "9e1f4554d6d94325a749ee063fbaf1d11ffcd34e62bafa7a78bf121e8e803a05"
+    },
+    {
+      "path": "doctor.cmd",
+      "bytes": 512,
+      "sha256": "a36d2bca9c22b1d4be78513ec97e1ea5cadc84ebcdef7f268e868915f924f5af"
+    },
+    {
+      "path": "doctor.sh",
+      "bytes": 532,
+      "sha256": "d60ab7cd3ec01dd05b24dabdb6847c75bd82f4497a42058f27b4a5bb038a8489"
+    },
+    {
+      "path": "game/assets/compile_resources.py",
+      "bytes": 35004,
+      "sha256": "a5798fc1daee31f804c286f2704dcb10f3ead5abb840f643aa514e47f83ca854"
+    },
+    {
+      "path": "game/assets/restool.py",
+      "bytes": 1038,
+      "sha256": "e8d5275c11a69f639e88dc8863bc2eff368ef7ea8fc085b3ea1c510a72dbd13f"
+    },
+    {
+      "path": "game/assets/smw_assets.h",
+      "bytes": 20624,
+      "sha256": "2dcc0095afb256981aeade57ae9a112e79b5d21e8339d475e41192fd4ba38023"
+    },
+    {
+      "path": "game/assets/util.py",
+      "bytes": 11567,
+      "sha256": "e974de07b87d0e9299ff725f6fff004d8ac9f663ed456e106d48c848a0418deb"
+    },
+    {
+      "path": "game/build_port.bat",
+      "bytes": 2022,
+      "sha256": "68df9d50e5292099324aca1cd8f3e45c00d08c676b29da4bbebfb768d6d4916d"
+    },
+    {
+      "path": "game/build_port.sh",
+      "bytes": 3531,
+      "sha256": "273f21151fc39aea7df6dba87666cd5c7451238f55610ba85a0e93b98387a835"
+    },
+    {
+      "path": "game/smb1/smb1_00.c",
+      "bytes": 264509,
+      "sha256": "d76a55955bcbf77a7eea739700545e41dc42553f609dc2c1fce833142ac58483"
+    },
+    {
+      "path": "game/smb1/smb1_01.c",
+      "bytes": 96434,
+      "sha256": "fd45ef1b88afc189e9e095f7a5612e5290bbc498bc90487c23b2d98ba7e940a9"
+    },
+    {
+      "path": "game/smb1/smb1_02.c",
+      "bytes": 91583,
+      "sha256": "dee69e434b491a3a5d11af794c1f9430020674155c5600fb77a8e79763d2f132"
+    },
+    {
+      "path": "game/smb1/smb1_08.c",
+      "bytes": 21806,
+      "sha256": "3e610c60d5ce32afa59b53fa8725e4fd37eead47e03020c688379fba15b211b5"
+    },
+    {
+      "path": "game/smb1/smb1_consts.h",
+      "bytes": 23403,
+      "sha256": "6054511a3ce263e61a430cc81f14c36e12a1befa901680ae7ccc3bb7b31d0612"
+    },
+    {
+      "path": "game/smb1/smb1_cpu_infra.c",
+      "bytes": 3916,
+      "sha256": "da2f071fb54595e56150aac2abb3084aa0339d8ae70fced14448529f8cd366b4"
+    },
+    {
+      "path": "game/smb1/smb1_funcs.h",
+      "bytes": 24122,
+      "sha256": "6790e84cbd38d5a7411b1d01b417ffd751b529a8e1cead4f11b34962574357c1"
+    },
+    {
+      "path": "game/smb1/smb1_rtl.h",
+      "bytes": 772,
+      "sha256": "ea5fc3760e296e12951ffd16db4545fbd7b6fdc5e2ea16911c45a7d72dc4e321"
+    },
+    {
+      "path": "game/smb1/smb1_spc_player.c",
+      "bytes": 60533,
+      "sha256": "151399d58b2e5e1d01a604e0056878034cacf0539c18de4dd297e9861d4c84a4"
+    },
+    {
+      "path": "game/smb1/smb1_variables.h",
+      "bytes": 34370,
+      "sha256": "4d32ec4ce6bff148af58850848a9d6738aa9cbb39fe5d99ae1af7b852370da2b"
+    },
+    {
+      "path": "game/smbll/smbll_00.c",
+      "bytes": 276353,
+      "sha256": "f73cbc79bf6905dc7fd53b1ceaf72226087f44486ddf447be4150ef345a4f9ba"
+    },
+    {
+      "path": "game/smbll/smbll_01.c",
+      "bytes": 40409,
+      "sha256": "139f51b024ce3ace68b314ff0efe256172c66198947aea1fa678608a344b4f53"
+    },
+    {
+      "path": "game/smbll/smbll_02.c",
+      "bytes": 96595,
+      "sha256": "4dfd5ad7ef2ed5e314353bde2eb96bdb992ebf758c487b47db4d8212c19c7e74"
+    },
+    {
+      "path": "game/smbll/smbll_08.c",
+      "bytes": 19489,
+      "sha256": "1203d55ff717c82fce3b51c37a969c05b438c3d5dae771ae6740e5fe995d85d1"
+    },
+    {
+      "path": "game/smbll/smbll_0b.c",
+      "bytes": 56546,
+      "sha256": "640c7a22a9e3d86941186336433242b63539f331624caf5f45158cbe8620ff45"
+    },
+    {
+      "path": "game/smbll/smbll_consts.h",
+      "bytes": 23503,
+      "sha256": "e249a390550f6b93d5861a38923494ca6530f842b571307803ec058211c47cad"
+    },
+    {
+      "path": "game/smbll/smbll_cpu_infra.c",
+      "bytes": 3995,
+      "sha256": "760b15f1f831102c09bcc5a47bf8658c3877c81c785854af2cc66f0a56a38987"
+    },
+    {
+      "path": "game/smbll/smbll_funcs.h",
+      "bytes": 29179,
+      "sha256": "8fd29612852bc10a127f8b600e9bd0dcad76f51827ec9be15980c73eff579c7a"
+    },
+    {
+      "path": "game/smbll/smbll_rtl.h",
+      "bytes": 778,
+      "sha256": "c3a0fed11e1f7bc179474733f3f5c664499efc57001c2447a390ff090333def2"
+    },
+    {
+      "path": "game/smbll/smbll_variables.h",
+      "bytes": 34690,
+      "sha256": "fc6f09c1edfea2182b47b644f21f701183c32afc705e5524482f70c4b618df69"
+    },
+    {
+      "path": "game/smw.ini",
+      "bytes": 3514,
+      "sha256": "12afa63c8325f7b953f9b741a74cc41c2228da8fc93ffb23b3cabf41787f7d3d"
+    },
+    {
+      "path": "game/src/aim_exact.c",
+      "bytes": 5225,
+      "sha256": "94aa2a125172dcc82792d6ffce6c357deb7a7add158c05e48429851dc06f17aa"
+    },
+    {
+      "path": "game/src/aim_exact.h",
+      "bytes": 4963,
+      "sha256": "dd40293479c2dc12e1a3e0c8d2e81a6e0bde62954d845c410797764069b7eaed"
+    },
+    {
+      "path": "game/src/arm_exact.c",
+      "bytes": 7149,
+      "sha256": "52d960a397ae46fa4bdd7a34fce510b5b956d76d11c1ff11b0043a82b99a02bf"
+    },
+    {
+      "path": "game/src/arm_exact.h",
+      "bytes": 8106,
+      "sha256": "6feaba4cd59bb6b8dd7792bd6d702959ff9538e66eb8590b585aee416fc58373"
+    },
+    {
+      "path": "game/src/common_cpu_infra.c",
+      "bytes": 11120,
+      "sha256": "565a60740136594d342d61af49daf3b4eff5a019fbdbd1d605f613572a373663"
+    },
+    {
+      "path": "game/src/common_cpu_infra.h",
+      "bytes": 1366,
+      "sha256": "372dddeb6738f8deb9c05a5b176092026172ea46752540e71bfcbb726e6c5792"
+    },
+    {
+      "path": "game/src/common_rtl.c",
+      "bytes": 27329,
+      "sha256": "3a5aa7852eba7a393156a562ab52cc67259f741f8d4c0344016f30c3ff79e072"
+    },
+    {
+      "path": "game/src/common_rtl.h",
+      "bytes": 5739,
+      "sha256": "c3fb5725e33b43668e9e29826d6b85d25c7997e2904dedeaf9a1a4239998805c"
+    },
+    {
+      "path": "game/src/config.c",
+      "bytes": 18379,
+      "sha256": "bf597a86105f268e38f5565b0fb19b2290e1327a5fc000b0146178f98959a7af"
+    },
+    {
+      "path": "game/src/config.h",
+      "bytes": 2755,
+      "sha256": "51dca9f0fc52198b93f721d26677b07e44cb36e2a5bf4a9dd5e7c6150657f255"
+    },
+    {
+      "path": "game/src/consts.h",
+      "bytes": 1135,
+      "sha256": "4c077a2a1b00fd42da2f4154f94089d5b32b7040ca9c5bf22e2526f74198b838"
+    },
+    {
+      "path": "game/src/funcs.h",
+      "bytes": 96826,
+      "sha256": "5d7b0005adab97b838e584240a6099c35b1250d11353dc9bf196c40ab2d442f2"
+    },
+    {
+      "path": "game/src/glsl_shader.c",
+      "bytes": 23834,
+      "sha256": "f6db49fd30a6fd916239a5e0eba334efb898cf04a5e28868522674b6fba1627e"
+    },
+    {
+      "path": "game/src/glsl_shader.h",
+      "bytes": 2133,
+      "sha256": "d24a08387643c9ce2df0a94304b45ebbe6206fe62a772b0a41957876e39198c5"
+    },
+    {
+      "path": "game/src/gte_exact.c",
+      "bytes": 2206,
+      "sha256": "e76ffc11b555aca86b71c65cff189975ab9be0db0425a654d9355de0488f811b"
+    },
+    {
+      "path": "game/src/gte_exact.h",
+      "bytes": 2293,
+      "sha256": "62327b56edcad40d7be6e603851860466e5e7414040fdf2c385b69b0cfd4aabd"
+    },
+    {
+      "path": "game/src/lm.c",
+      "bytes": 75824,
+      "sha256": "be36c557dfa3fa3120c2a765260af94ce9d4025fa59fb2fe4c789d1dfd654bad"
+    },
+    {
+      "path": "game/src/main.c",
+      "bytes": 38187,
+      "sha256": "d551f670e0e51318a8757c18af9f27d9c65385a269f762922bfba6d7445e186b"
+    },
+    {
+      "path": "game/src/opengl.c",
+      "bytes": 6842,
+      "sha256": "a25d3dbc8d41e66906d1fae5cf97ac6a26ebabe7af5d288cfdd44ffaa2d86c22"
+    },
+    {
+      "path": "game/src/platform/win32/resource.h",
+      "bytes": 449,
+      "sha256": "6c1017458dfe328cd6e403a20107dec69cbb758709ac889eb04e3edd7a49685e"
+    },
+    {
+      "path": "game/src/platform/win32/smw.rc",
+      "bytes": 1694,
+      "sha256": "78201ddaaa525dc58fdf2cbc2808bef55cfa7466a9e87662582c5e6ad7df47ff"
+    },
+    {
+      "path": "game/src/platform/win32/volume_control.c",
+      "bytes": 3076,
+      "sha256": "588016cff8131bb16713cef293adf36025c8548f1b69af642817f7669cac3200"
+    },
+    {
+      "path": "game/src/platform/win32/volume_control.h",
+      "bytes": 415,
+      "sha256": "8570e96b8c93f5b76f38a783ad0d60be0628054d250846b8c9daf2b9147d7c00"
+    },
+    {
+      "path": "game/src/rich_agunea_draw.c",
+      "bytes": 44722,
+      "sha256": "817ae3f4ffd9182f9b5f42ee90af3cfae2bff0a9e78520c91861734c045b1675"
+    },
+    {
+      "path": "game/src/rich_agunea_draw.h",
+      "bytes": 2375,
+      "sha256": "197a416d5c6278945547e8c61374b021125a1b3aece2f06bd6f109e2d8a970f1"
+    },
+    {
+      "path": "game/src/rich_agunea_game.c",
+      "bytes": 33832,
+      "sha256": "2638eda52d225756da8b2aa348e1cd2741d584b2d700dbb1e4defdd2be99b90a"
+    },
+    {
+      "path": "game/src/rich_agunea_game.h",
+      "bytes": 9379,
+      "sha256": "65d95fd1f58c58ada8cf3b0348567fc75bbb80d3a7fa8b93a3870f42eed32fe5"
+    },
+    {
+      "path": "game/src/rich_axe_crash.c",
+      "bytes": 24557,
+      "sha256": "77a35aa657c97af44b15e72eb5bff19c7bab75b0ab6a55e653b8dd2b8fad6a61"
+    },
+    {
+      "path": "game/src/rich_axe_crash.h",
+      "bytes": 13406,
+      "sha256": "1ca234c11149b74334a831705843d3362cdb9162e5e124ef3a177e7f26997dab"
+    },
+    {
+      "path": "game/src/rich_axe_normal.c",
+      "bytes": 28467,
+      "sha256": "efff050ff9b513916db6a5f6c69657b7c924c721ac54e0d331abe64222e90306"
+    },
+    {
+      "path": "game/src/rich_axe_normal.h",
+      "bytes": 8909,
+      "sha256": "a0fe3fa86592d676826fbb942a4e0acbe5d3b94f04c12528ca422d00873396b7"
+    },
+    {
+      "path": "game/src/rich_bible_crash.c",
+      "bytes": 33692,
+      "sha256": "b2e9a253d133b12e0d9abc30e840e6734b263411add984834b86cdbfccc3d9f3"
+    },
+    {
+      "path": "game/src/rich_bible_crash.h",
+      "bytes": 17029,
+      "sha256": "fb1a111114a8af3af200d34bbd085354c61009f72e9ce2878ea4e1662d2ec65c"
+    },
+    {
+      "path": "game/src/rich_bible_normal.c",
+      "bytes": 34852,
+      "sha256": "39a184e0fc55fa6f8b6c2ca88649af7bd51cd40aef9e42d5333ec8a1590d7449"
+    },
+    {
+      "path": "game/src/rich_bible_normal.h",
+      "bytes": 16723,
+      "sha256": "24676e57d4d0b7f0ac57a92557c8158ee34727b6996c84eab34a4cb25e7c3729"
+    },
+    {
+      "path": "game/src/rich_blink.c",
+      "bytes": 5182,
+      "sha256": "d108985af8fd4a292ee7beff22691a73bf374d6979c777ecb85a95e6b7779dbb"
+    },
+    {
+      "path": "game/src/rich_blink.h",
+      "bytes": 982,
+      "sha256": "ca5a5343981fc48cd8f6a15fb80b83cb9294c6a912ae276fab2f46805950dbd8"
+    },
+    {
+      "path": "game/src/rich_cross_crash.c",
+      "bytes": 59740,
+      "sha256": "303d3e272771c936397ded4a2577a404d81abdb2ed78a530a33f8d722e275a22"
+    },
+    {
+      "path": "game/src/rich_cross_crash.h",
+      "bytes": 16051,
+      "sha256": "e1f16c43fd2e078f6658d07ffaa0770fc637b5c7c055e29191eae584e6b1cdc8"
+    },
+    {
+      "path": "game/src/rich_cross_normal.c",
+      "bytes": 44225,
+      "sha256": "da47205edd17e5ba7c03aa03c350c9335297472230e9235117f5cb44b131f9a8"
+    },
+    {
+      "path": "game/src/rich_cross_normal.h",
+      "bytes": 11655,
+      "sha256": "2b02fbcaeec8cfe62a8c99df23246f8b3ccb677039658e49d6bc3a417aef1477"
+    },
+    {
+      "path": "game/src/rich_dagger_crash.c",
+      "bytes": 22386,
+      "sha256": "06b541c7b2deb949a929d017530af8f0e74fdc3ad1bfc6284407778852c39600"
+    },
+    {
+      "path": "game/src/rich_dagger_crash.h",
+      "bytes": 5234,
+      "sha256": "c7ff6a30d8f3a888eb39e075eaac62c0044daa98459da36fa4a7ec5b8d1ff54c"
+    },
+    {
+      "path": "game/src/rich_dagger_normal.c",
+      "bytes": 27546,
+      "sha256": "d59512cfcb2670e79dbb97acc5c9253449afeb1c8328aaae17723fa400e1a3d8"
+    },
+    {
+      "path": "game/src/rich_dagger_normal.h",
+      "bytes": 3373,
+      "sha256": "667393c34e6730e7ecf657bb653e05d46fc224be773346bd61476d62dcd5445b"
+    },
+    {
+      "path": "game/src/rich_flame_fx.c",
+      "bytes": 6601,
+      "sha256": "d38b6e1724283984114cdb009f50c00b945ec83f94cd5efe2072e0ac13c78bb9"
+    },
+    {
+      "path": "game/src/rich_flame_fx.h",
+      "bytes": 2107,
+      "sha256": "02fc762a62ff012f041ab29c61e4e6098fa8085e6403e92c0ca2dfc1ceab312f"
+    },
+    {
+      "path": "game/src/rich_holy_crash.c",
+      "bytes": 28431,
+      "sha256": "368443ce7c8e4866780cbcdb3fefe685f5feec7988098061278e5ca58bc34539"
+    },
+    {
+      "path": "game/src/rich_holy_crash.h",
+      "bytes": 18492,
+      "sha256": "8cbf9b19f7d659450d27afff3aff8e05f4e65a77e5f7f6047b21a7eb13fd36c7"
+    },
+    {
+      "path": "game/src/rich_holy_normal.c",
+      "bytes": 47808,
+      "sha256": "f6c05d72549a44366eb496ccc5f264d9750d6fe86db26b0de7363b7875a8841d"
+    },
+    {
+      "path": "game/src/rich_holy_normal.h",
+      "bytes": 9697,
+      "sha256": "7a3a88183badb24b103a413f120d48fc4ab3a338f2378112410b6066b2d3f5eb"
+    },
+    {
+      "path": "game/src/rich_oam_alloc.h",
+      "bytes": 2547,
+      "sha256": "aa3d241c304630c3fa6a3d06e3957aa392c5714cbdac8b17d795ac17437468f8"
+    },
+    {
+      "path": "game/src/rich_oam_emit.c",
+      "bytes": 8451,
+      "sha256": "33062b150683d60103c250b91a469724537ede6f8b9c450df412391300cabcb5"
+    },
+    {
+      "path": "game/src/rich_oam_emit.h",
+      "bytes": 4202,
+      "sha256": "eef3ca346abe7131f804aa4cf986e75b32066ad00cbcf88a13e40ce444311009"
+    },
+    {
+      "path": "game/src/rich_palette.h",
+      "bytes": 1380,
+      "sha256": "95c000a6c36a9c394dc7cbe5608abc59c1cdb4672e924ba075cf6e6b91283bee"
+    },
+    {
+      "path": "game/src/rich_rebound_crash.c",
+      "bytes": 45345,
+      "sha256": "498046278136c13262308dba4b7cac2140211ca1c09a970e10c7f6f7f3c97d8d"
+    },
+    {
+      "path": "game/src/rich_rebound_crash.h",
+      "bytes": 7395,
+      "sha256": "cefd9ed4208d7de410b69bd533a7a93213e68d3a3ed5739c8f0ecc9e0796ed40"
+    },
+    {
+      "path": "game/src/rich_rebound_normal.c",
+      "bytes": 36004,
+      "sha256": "c80f3cc556c13416a3307be66e20cf65723e23b2dd6c9ff88b73cccfca1cda52"
+    },
+    {
+      "path": "game/src/rich_rebound_normal.h",
+      "bytes": 4339,
+      "sha256": "daabcb914fe71e80541d95f633b29d20b44a772fba425ac5afe11171dbdf82f3"
+    },
+    {
+      "path": "game/src/rich_render_policy.c",
+      "bytes": 2767,
+      "sha256": "9aa0bc0d5e94969ceb39498df6a6854ddf7d9051107b8c2dd6a9d283b619d9b2"
+    },
+    {
+      "path": "game/src/rich_render_policy.h",
+      "bytes": 2023,
+      "sha256": "3b5527763f51ab4da52363dcf2a9a907d879a757925b2b912d5ce84c4686e7bd"
+    },
+    {
+      "path": "game/src/rich_stopwatch_crash.c",
+      "bytes": 43727,
+      "sha256": "0f7fed6c8518528879901bbf1a42a32de83eabc3f519cb31b6c1b42e45ae77e9"
+    },
+    {
+      "path": "game/src/rich_stopwatch_crash.h",
+      "bytes": 30516,
+      "sha256": "f56dfaabd19f6546059cdcf8818eb41175f5bde7df092dc32d1e99a74bbad3e6"
+    },
+    {
+      "path": "game/src/rich_stopwatch_normal.c",
+      "bytes": 31169,
+      "sha256": "6f1ea973a06fec2f85fcfea862d1f6b05a74da76614f39b00709fb9c4b569c14"
+    },
+    {
+      "path": "game/src/rich_stopwatch_normal.h",
+      "bytes": 12786,
+      "sha256": "0638d8077837f21e51dec68ffb25a68f743507b48539e8526f199ce453c787a1"
+    },
+    {
+      "path": "game/src/rich_subweapon.c",
+      "bytes": 26915,
+      "sha256": "e913e44fd57977b6b90de9820783d6e399022ec2da81725e84aca32718f47c01"
+    },
+    {
+      "path": "game/src/rich_subweapon.h",
+      "bytes": 6799,
+      "sha256": "db499f8c31718a2a217a71a9178f4dae1879fdb20da91ac9db333414e6b77c88"
+    },
+    {
+      "path": "game/src/rich_terrain_probe.c",
+      "bytes": 292,
+      "sha256": "12b1d265ef31f3da3674d91c1a2e1d06caeb4d09d9261ab5f08dd1aa800e07d0"
+    },
+    {
+      "path": "game/src/rich_terrain_probe.h",
+      "bytes": 3151,
+      "sha256": "170e9df7c7e53864a89565e218d14dd0c871cc9b692b4e1918be6c22eb47fbec"
+    },
+    {
+      "path": "game/src/rich_vibhuti_crash.c",
+      "bytes": 33837,
+      "sha256": "6e348ecae095158797da7e46e4e3546c90579c782a201c773241fa45686f7e6c"
+    },
+    {
+      "path": "game/src/rich_vibhuti_crash.h",
+      "bytes": 2996,
+      "sha256": "33f5ccbef23c555b09866d57f7310b80c04ec6b20c4a60452ae0f9217e20be91"
+    },
+    {
+      "path": "game/src/rich_vibhuti_normal.c",
+      "bytes": 24698,
+      "sha256": "3c596472363bdc27465286fe9be214d4f3de2fe51d3a6153be05a8d8c5447b0e"
+    },
+    {
+      "path": "game/src/rich_vibhuti_normal.h",
+      "bytes": 8432,
+      "sha256": "e645455f061f94ec89248d56395295d8296f4bb487c19a8bf79e1f9956439801"
+    },
+    {
+      "path": "game/src/rich_vram_pager.c",
+      "bytes": 19458,
+      "sha256": "a5b35f09ea09a58af2c97db0c2f346dea37dedc11e25fcce153bb9181fcd92f3"
+    },
+    {
+      "path": "game/src/rich_vram_pager.h",
+      "bytes": 4416,
+      "sha256": "8992fc1604b43d6b124c600d3afa54349500a46909cad7d301d37c52c3775318"
+    },
+    {
+      "path": "game/src/rich_whip_bridge.c",
+      "bytes": 14703,
+      "sha256": "6647704114d2baab48834598849d2c5c63813d4bb719aaf49b3f2115e58bd576"
+    },
+    {
+      "path": "game/src/rich_whip_bridge.h",
+      "bytes": 4236,
+      "sha256": "0f92fe496508072d57598a06f76aed835e4c8aca732bbbba28ae7563ea490a84"
+    },
+    {
+      "path": "game/src/rich_whip_emit.c",
+      "bytes": 12038,
+      "sha256": "a1aaf6973d0d5bca22e26b4f5cbbfb24f8e43b3ab1cfd5eb55cc4b3df29b1ed7"
+    },
+    {
+      "path": "game/src/rich_whip_emit.h",
+      "bytes": 4583,
+      "sha256": "853fa34882c7f068ad55402f93a8875eb5674fcefbb19336c0b2bd8fd8478cba"
+    },
+    {
+      "path": "game/src/richter_draw.c",
+      "bytes": 104650,
+      "sha256": "d5a14e166db579d47ec04d96c1a3efdee83e9fc4265e094ead1634ad4715f2c8"
+    },
+    {
+      "path": "game/src/richter_economy.c",
+      "bytes": 6460,
+      "sha256": "c01392b08c1050c459b4c0f8d364b126f5f2cebce8d5101aeb608745f1b06f75"
+    },
+    {
+      "path": "game/src/richter_economy.h",
+      "bytes": 7062,
+      "sha256": "b2f2b35dda3639262fa4a65c808a9b1df949f7db36703d2cd2a7b62530b5272e"
+    },
+    {
+      "path": "game/src/richter_fsm.c",
+      "bytes": 54191,
+      "sha256": "262765816d1a6172375716f1d974b42d8d60180b3676cdbcb12d3c0bcd54810c"
+    },
+    {
+      "path": "game/src/richter_fsm.h",
+      "bytes": 9554,
+      "sha256": "5d20175587a4344486fcf534d168818ad86a521e4282494ccff7267c18c793b3"
+    },
+    {
+      "path": "game/src/richter_input.c",
+      "bytes": 7208,
+      "sha256": "4723c4b10eec1c111cd800751b2e248239d429b7799212d0725a82c5912a3086"
+    },
+    {
+      "path": "game/src/richter_input.h",
+      "bytes": 6490,
+      "sha256": "fab26b1adc3c6e18459b82f08f29e78a392263e645fa167d9fc06fe9b058686a"
+    },
+    {
+      "path": "game/src/richter_port.c",
+      "bytes": 2623,
+      "sha256": "0c75b096a5ee36578af4069f04e7a7eb0691882370e258caff23642545feee7a"
+    },
+    {
+      "path": "game/src/richter_port.h",
+      "bytes": 3644,
+      "sha256": "d61e28b203822128e3c833fe4533aa193a8808116199ce2bcd2358d1640825a5"
+    },
+    {
+      "path": "game/src/richter_sfx.c",
+      "bytes": 6152,
+      "sha256": "2d9c166119e7596cd7aa9b3bcd9308a756f3d92e517920d9a9f9ee1f8db42055"
+    },
+    {
+      "path": "game/src/richter_sfx.h",
+      "bytes": 426,
+      "sha256": "c45f5786db2b911aa5bff40866b9e0758f4cb03240dc7fbdb3011872651780b3"
+    },
+    {
+      "path": "game/src/richter_step.c",
+      "bytes": 136205,
+      "sha256": "0b348a3762dcf35eb9012ebd133f1dbef9e95c6e0a4d54ccf6d5b9a2d85d15ca"
+    },
+    {
+      "path": "game/src/richter_step.h",
+      "bytes": 11712,
+      "sha256": "cbee8e86616c68f41568c80f192fa70f100045893c344893be5283b0cf6d1376"
+    },
+    {
+      "path": "game/src/rng_exact.c",
+      "bytes": 4914,
+      "sha256": "bfb5e1e977d15355e9e71af65540b11a3138c140a9f4b44ebd50f735a9198de6"
+    },
+    {
+      "path": "game/src/rng_exact.h",
+      "bytes": 5752,
+      "sha256": "84bddcb14063ce85000175697f49070aa310938a2c52ac428516e3ca334876c0"
+    },
+    {
+      "path": "game/src/smw_00.c",
+      "bytes": 290071,
+      "sha256": "29fa0e259acfda98f211b13df1912dcca19ea244e86c7b1dd3d0a5218a2d9bf6"
+    },
+    {
+      "path": "game/src/smw_01.c",
+      "bytes": 327159,
+      "sha256": "a7e737d6cccd0ebf9280242102dc3b29e6093714b7378afc747f6d747a4d7b29"
+    },
+    {
+      "path": "game/src/smw_02.c",
+      "bytes": 309343,
+      "sha256": "2815d5cd1252c463b39194ab6ac09050d6365893164859dcfe577ef6bf2c8dc5"
+    },
+    {
+      "path": "game/src/smw_03.c",
+      "bytes": 194300,
+      "sha256": "c3ab5d5fcceca4b4edd635a40875f8dae093f610472155a970db84ed7223ef4e"
+    },
+    {
+      "path": "game/src/smw_04.c",
+      "bytes": 130535,
+      "sha256": "7bcc441916d0a7f027b8576d219cd5df5b6bb6df98e8fb5f30c07250f8141e79"
+    },
+    {
+      "path": "game/src/smw_05.c",
+      "bytes": 115096,
+      "sha256": "bbc60dfab032a0109b371167373b900f70f8ba8f3d35964c1355237116096673"
+    },
+    {
+      "path": "game/src/smw_07.c",
+      "bytes": 11786,
+      "sha256": "f1fe12ab3f2d704cab81ac610bf35659d0b55ecf00c6619b0a4511ede30e577c"
+    },
+    {
+      "path": "game/src/smw_0c.c",
+      "bytes": 83146,
+      "sha256": "caf64743ef523c0c0f1bce8b19da63a56a51f0079693e194ffc15178ff44ddb9"
+    },
+    {
+      "path": "game/src/smw_0d.c",
+      "bytes": 156497,
+      "sha256": "f7383365470d72a10655b28788bcedebc5c97b3e81649c9e58434021ace4fe5b"
+    },
+    {
+      "path": "game/src/smw_cpu_infra.c",
+      "bytes": 11597,
+      "sha256": "0f14653c1b41293512db072f9caf4bffe48e6b13b42957167f09109fb2eda7a4"
+    },
+    {
+      "path": "game/src/smw_rtl.c",
+      "bytes": 6650,
+      "sha256": "1db9f7c1c414e0e52042d867faff4a9dfbf0d9530032cfff418c0a3317eafba1"
+    },
+    {
+      "path": "game/src/smw_rtl.h",
+      "bytes": 2222,
+      "sha256": "b221d2857078e331c58766ffcdfdf4958c61df97df03d5984db4ef1c9b6f87d2"
+    },
+    {
+      "path": "game/src/smw_spc_player.c",
+      "bytes": 50628,
+      "sha256": "c2a660fc5d4475ae93a589c92b5eebbdf6dda37ba406215b55983891cb4eaef3"
+    },
+    {
+      "path": "game/src/smw_spc_player.h",
+      "bytes": 743,
+      "sha256": "56e9b00f237642310e5b4b4eb335b5c8a87aa6490c64b2022dab7bf5469669dd"
+    },
+    {
+      "path": "game/src/snes/apu.c",
+      "bytes": 4711,
+      "sha256": "77537ebfa6a26dc5d24047f6d8f1c2ea4b6063a6ebcc9ac41429052f908552c3"
+    },
+    {
+      "path": "game/src/snes/apu.h",
+      "bytes": 960,
+      "sha256": "1207d3134a7f96c745fdd63d7af5a246fafc8d4a6aaee3bb76d49e52258c8ed0"
+    },
+    {
+      "path": "game/src/snes/cart.c",
+      "bytes": 3839,
+      "sha256": "8b680a0f7e64f2d083aa53eb313b9496504dcdf70f2419b652743064401587af"
+    },
+    {
+      "path": "game/src/snes/cart.h",
+      "bytes": 881,
+      "sha256": "0b8825fa8151bad307cb77851bd309f25d456bea8f3fe648b5eb772cf5f840e2"
+    },
+    {
+      "path": "game/src/snes/cpu.c",
+      "bytes": 65925,
+      "sha256": "8aa750963e86aac8e617730c441fcac0602269407799e28451fd8fe042bc7600"
+    },
+    {
+      "path": "game/src/snes/cpu.h",
+      "bytes": 1213,
+      "sha256": "893797f0b2bc460e4f412e1e4a06b6401b6455315dabfc3126d4ba172bbee648"
+    },
+    {
+      "path": "game/src/snes/dma.c",
+      "bytes": 10233,
+      "sha256": "f37ae3ca4582c904b03110ae62a1e2c301f3df4b3a0e23a05a0e198ad748e298"
+    },
+    {
+      "path": "game/src/snes/dma.h",
+      "bytes": 1240,
+      "sha256": "7930f13e657780d83d4ec5bdaf1dc0c260e7263b707c9e409b74280ef03284ac"
+    },
+    {
+      "path": "game/src/snes/dsp.c",
+      "bytes": 23129,
+      "sha256": "b70f85b4909fb09859abadbd49b32eb61cc943339be8e6896bef2f92b2d209aa"
+    },
+    {
+      "path": "game/src/snes/dsp.h",
+      "bytes": 2389,
+      "sha256": "f33b92c4f5ea75886dbbb70e1cc643702ee3a267431371cdefd8896809004f9d"
+    },
+    {
+      "path": "game/src/snes/dsp_regs.h",
+      "bytes": 1879,
+      "sha256": "780421de822a6ae7b855f8d6fb3a2c802bd8fc5a788a1d83cdc2fe6b56c72c05"
+    },
+    {
+      "path": "game/src/snes/ppu.c",
+      "bytes": 48878,
+      "sha256": "4e27af304a92dacce6bd384fbad9a811f37d46145f8837e2dd647cd446ec28b2"
+    },
+    {
+      "path": "game/src/snes/ppu.h",
+      "bytes": 7922,
+      "sha256": "89ce1d4ceb3ec564d93e19e16fb1d61e540f642ca7bd351796a864ae77836835"
+    },
+    {
+      "path": "game/src/snes/ppu_old.c",
+      "bytes": 15109,
+      "sha256": "27f3dd79e4ae119469de33df2dd01280ba023751c8440d96d274ed6acd943769"
+    },
+    {
+      "path": "game/src/snes/saveload.h",
+      "bytes": 240,
+      "sha256": "614bb0c94bd0c2c83f181ee6aea13f4b91ddce7f05c09ca9062871653a51c482"
+    },
+    {
+      "path": "game/src/snes/snes.c",
+      "bytes": 13526,
+      "sha256": "6576785559b5fbe1e6cc29429451d81d90b9dd89b89551fba2e4d5e0219953a0"
+    },
+    {
+      "path": "game/src/snes/snes.h",
+      "bytes": 2386,
+      "sha256": "b7ed39fedf2be10f1af733bcda0dda85c99ed877a39cffaffb922f92b8fb99b3"
+    },
+    {
+      "path": "game/src/snes/snes_other.c",
+      "bytes": 6903,
+      "sha256": "7dd94c77aeedf6c55d640df455be4cedde2cc16aaaaebf769b9ea0ec865fb52d"
+    },
+    {
+      "path": "game/src/snes/snes_regs.h",
+      "bytes": 4153,
+      "sha256": "b047e4772daa20dde41153b6438a98aca3e55db6ee5e7892f1efdd71c2ccd7ac"
+    },
+    {
+      "path": "game/src/snes/spc.c",
+      "bytes": 38917,
+      "sha256": "56db3a3462e5128728ba72a14f66a1efd68644a2ca7875998ea4fbe77db34121"
+    },
+    {
+      "path": "game/src/snes/spc.h",
+      "bytes": 717,
+      "sha256": "44cb9735ac3407def4b923b91db489157f24694c0bdd2cb92e7e36ac627fcb3f"
+    },
+    {
+      "path": "game/src/spawn_exact.c",
+      "bytes": 5578,
+      "sha256": "36451d3b579934009fbfd2f44e56306f563e09ff7ef1daf9d396423581513e65"
+    },
+    {
+      "path": "game/src/spawn_exact.h",
+      "bytes": 7850,
+      "sha256": "fc0aadbf3ed9ff8cefdb4efcd99af785630cc6fb6dcd451f7a42d725226ffbd8"
+    },
+    {
+      "path": "game/src/spc_variables.h",
+      "bytes": 22748,
+      "sha256": "cb48e80bf3504b6e36e09ed99d024c2ffa4941891e47e18cf2fef95414b73416"
+    },
+    {
+      "path": "game/src/step1_exact.c",
+      "bytes": 12465,
+      "sha256": "863e8f4d34036541e46e3e388697b7c086aba8b72771eb4b0e4e4a2754af1b57"
+    },
+    {
+      "path": "game/src/step1_exact.h",
+      "bytes": 10142,
+      "sha256": "10e1284b79ca17c35ce103f4c589ffb16b4360806143ce65082e4633a289b279"
+    },
+    {
+      "path": "game/src/step2_exact.c",
+      "bytes": 8138,
+      "sha256": "3b9c570c65a21b4c527c95fa7a56a6449311944da9bfbcfd65b96e8bf949782d"
+    },
+    {
+      "path": "game/src/step2_exact.h",
+      "bytes": 3911,
+      "sha256": "b36b16c9a62df47fccf26dbcba9f8c2f9df741a3af609dd6e7471789c3d781ea"
+    },
+    {
+      "path": "game/src/tracing.c",
+      "bytes": 18633,
+      "sha256": "5ec54d09b5a1cdd5d0809999fe1bcea0884b1550eb40d0e4c0522092f390415a"
+    },
+    {
+      "path": "game/src/tracing.h",
+      "bytes": 288,
+      "sha256": "0c4ca58b7a0455efb95b0c720a1e048088ddca52f57e7c332a23ee48f43c3a69"
+    },
+    {
+      "path": "game/src/types.h",
+      "bytes": 4426,
+      "sha256": "10113ef43a0dd72e7b6a10e3dc2f63d8a69127625dd6a3fd2cf73742249750f6"
+    },
+    {
+      "path": "game/src/update2_exact.c",
+      "bytes": 5311,
+      "sha256": "5ff8cc2949c96b4a7903c570732ba0bf0de0a41bd8b3e846269bfec96f7a3cdd"
+    },
+    {
+      "path": "game/src/update2_exact.h",
+      "bytes": 7692,
+      "sha256": "299ee332b7dd8d138b8b0f2063e9c7b3517fe7748979de59d2528a7ec0a4eca7"
+    },
+    {
+      "path": "game/src/util.c",
+      "bytes": 8785,
+      "sha256": "6c9f1085ad0b6762ca316b5a97072508b7f196ccf71d8adc98cb5ce973f84069"
+    },
+    {
+      "path": "game/src/util.h",
+      "bytes": 1365,
+      "sha256": "05aa782fd75fd3ee2e2ed38f63282d9fe85aee4bc9e3a6eb08c851763c6c947f"
+    },
+    {
+      "path": "game/src/variables.h",
+      "bytes": 58298,
+      "sha256": "28da9e17f19bbdd3b0eee200ecd0527a253e42e897e70c58c1a8da7e1f67fb12"
+    },
+    {
+      "path": "game/third_party/gl_core/gl_core_3_1.c",
+      "bytes": 254671,
+      "sha256": "f82be6c6f9c25d53a60de62e6d9dad928b6e08fc068bb6cd093bbf35f86bcba4"
+    },
+    {
+      "path": "game/third_party/gl_core/gl_core_3_1.h",
+      "bytes": 202853,
+      "sha256": "791bc883bb3af83f7072555301d1c33c2434810078cb31fa79428660995eab2c"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/begin_code.h",
+      "bytes": 5533,
+      "sha256": "9598e70462ae4224aea70b66de465396220c30f94756652c55346d43b13458c5"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/close_code.h",
+      "bytes": 1486,
+      "sha256": "ff1f06c5cd46688a338973b3fec79b23b7743f2b438845a2f245997e3929d16c"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL.h",
+      "bytes": 8084,
+      "sha256": "adcebe52582978955ebcc9e06f072a28ffb5b3181ad6f4c5375bb2f866e313bd"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_assert.h",
+      "bytes": 12455,
+      "sha256": "4eaedb9e08d9a85491db28b64ee17c23d69d83bc0a1203d42422afdb257b523e"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_atomic.h",
+      "bytes": 14679,
+      "sha256": "f0a7bf8fa63414b88d304c6fe73918edc3ae1e0bcabcad1cdb79c4ff9c46b53e"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_audio.h",
+      "bytes": 59722,
+      "sha256": "f403002338b0edfde05dc115710131d430c66546c3af09d8f3faf6488a29876d"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_bits.h",
+      "bytes": 3205,
+      "sha256": "45fd9673635a5350615b58b2c9ca014b40d4407c51d9bb4932c8b74229e25984"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_blendmode.h",
+      "bytes": 9018,
+      "sha256": "64521ecb86cb380259803dd54ed09783e3a5bfcf5ed3cb45ff0681093e079664"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_clipboard.h",
+      "bytes": 4307,
+      "sha256": "8b22af9bed93b60c2008c1bcb79c04173c4042764876fb24832fbcf49880cb53"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_config.h",
+      "bytes": 8894,
+      "sha256": "4860c759233673e2204c958ead4fb177be6a97cfcff1f1873975e1ef0a7f5059"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_cpuinfo.h",
+      "bytes": 17458,
+      "sha256": "1565dc138052c5d01fa3186c83c7ec583e2bc955897fac793845eae2f08286aa"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_egl.h",
+      "bytes": 108871,
+      "sha256": "9a14d17dc33a46041dbd6c6964ebb4ce7ff1d99f484a4b58b5368a2287ff17db"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_endian.h",
+      "bytes": 9865,
+      "sha256": "4eaa424d2bc0b7c4a139d65ecaaa78dce63d207610b96aec0613b6d7dd2dd3ba"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_error.h",
+      "bytes": 5177,
+      "sha256": "b08e32c8ed3ab514819efe7614385af4096b975658a1c6cf86a6ba03b05f277c"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_events.h",
+      "bytes": 47284,
+      "sha256": "2047d38ec266781fe86c7bacedb459293aa7bb3694ad82f630bc489338cce426"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_filesystem.h",
+      "bytes": 5533,
+      "sha256": "143bd98e4acda913643018d7299c7e7b9716e000fadc9235f85a5cb465b4b2f2"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_gamecontroller.h",
+      "bytes": 40161,
+      "sha256": "16ecc4d89fdfe3e5d779a4ffee1315e0343798d3fc3764ff054b96f2e1ec7568"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_gesture.h",
+      "bytes": 3418,
+      "sha256": "33e0e63fbb4a12f814d62e0a89de39ad20e085d373ee41588e7f2082661d86c6"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_guid.h",
+      "bytes": 3146,
+      "sha256": "2513dbb767bc82188b39a8926c5ecb904cad450d4f226b96791de5c8f55b8228"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_haptic.h",
+      "bytes": 43268,
+      "sha256": "38ad39949efc9303db7fc330281de7f09cf82f4e98c1983c225036c665522b62"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_hidapi.h",
+      "bytes": 17842,
+      "sha256": "04574b1398db5f0fca5548ac30e29c5f9b8de226828a5a4c620f89a082684a8b"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_hints.h",
+      "bytes": 111991,
+      "sha256": "7f762a0c1b352dad6327b094b2e2c88fb8baac2da67ed197403d19efc25a5079"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_joystick.h",
+      "bytes": 39114,
+      "sha256": "2282387b1c9b7a77b52eb7c2d2d52b221673500fcba71cfc6ab8d00275df2a77"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_keyboard.h",
+      "bytes": 11044,
+      "sha256": "e27811a5097ae8cadb44655df1c1e884b5d218ad38a1310b020b9add5db065b8"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_keycode.h",
+      "bytes": 15618,
+      "sha256": "e329a891418ab5c513ea474edc4bb244937f9b0995a3312900b716c1b7ae9054"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_loadso.h",
+      "bytes": 3908,
+      "sha256": "3d682b1bf8ac0d96798cc6135da6b849d389e37ec18edbed1802f9bb83abb798"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_locale.h",
+      "bytes": 3812,
+      "sha256": "c6f261ee32ccec9d640d276e608c07aaa7303cfb99f2b014d0ad2c2fd29a867f"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_log.h",
+      "bytes": 11684,
+      "sha256": "94f07d6a06bf02bed2899e46b9a6c6d040cf1fac9316f9d26d81dfa4dcc271c9"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_main.h",
+      "bytes": 8997,
+      "sha256": "d6c8587c617762e8fc6a93f5ad533cac753b3bf24956e5397fcac7ac6aebe45a"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_messagebox.h",
+      "bytes": 6693,
+      "sha256": "9638a17f58b3b745d88fbb1f4dfefc88b496a2fd84b1556adb37cf7d1ed4cf88"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_metal.h",
+      "bytes": 3380,
+      "sha256": "93b17958680f0737e0ca4d30caf568c135414fd032e5c54bd16fad570fc09e11"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_misc.h",
+      "bytes": 2845,
+      "sha256": "33edc2aefb529ae630be99660c730bef2fe6acc3bf7c92f0123369693853be8e"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_mouse.h",
+      "bytes": 16988,
+      "sha256": "479c3d0da3602b0fb3e80024fdad8ac1f95bb42069a5fd2521d392d8ee3dd7ca"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_mutex.h",
+      "bytes": 16739,
+      "sha256": "7629897d51290fd3cb0dff9ee0f42ecf9bcae1e2ffdef66d9e31b4a72557fe89"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_name.h",
+      "bytes": 1155,
+      "sha256": "53a1e1f5d7ba0f425f71cc07066a00cbfcda170df456e353d687e8df45fb702c"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_opengl.h",
+      "bytes": 81091,
+      "sha256": "6f2dbdce0aef65f7762f2368f9abc1b3df8b77dc119272c5536b6942104c9e32"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_opengl_glext.h",
+      "bytes": 864070,
+      "sha256": "1abb28891c9b0661b6ff3749de2671da5fe12beb5bcb1833b2d6bdf5c89ecdf8"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_opengles.h",
+      "bytes": 1254,
+      "sha256": "d3d3a7accda44c75fce6b850d8dec6b5ae5b9ba4378c3cbbc9a7139035fbd927"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_opengles2.h",
+      "bytes": 1606,
+      "sha256": "7364c752f7f86c58cceb7a77f281b180922d8466063dd4fe386fad8677e84937"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_opengles2_gl2.h",
+      "bytes": 42938,
+      "sha256": "d6ec44b1d73f3afce3a20ac6976db7fb3dac656c5190f0b563e4ce90d79a15aa"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_opengles2_gl2ext.h",
+      "bytes": 241221,
+      "sha256": "4fc5b0034dcde9c125922e3e70d01489a6b335076856ee660294e1a6305a3719"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_opengles2_gl2platform.h",
+      "bytes": 646,
+      "sha256": "4779be999acd1904458238f09c86983b7960ac40e612e05db2db97db615f1e0f"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_opengles2_khrplatform.h",
+      "bytes": 11131,
+      "sha256": "7b1e01aaa7ad8f6fc34b5c7bdf79ebf5189bb09e2c4d2e79fc5d350623d11e83"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_pixels.h",
+      "bytes": 24522,
+      "sha256": "f7a1155cf3e2c1df7530b127f78de7a013490d2e0182589508686bf9322679bb"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_platform.h",
+      "bytes": 6744,
+      "sha256": "ca34f28f985b2cc3ecef79c64bdd0a2ecd63447c3ea96029d27713af9eadcc15"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_power.h",
+      "bytes": 3226,
+      "sha256": "3b376add0e3d1e21dfaf18a2e10b40d7c363e932073d515ffefc4d42e4504aa2"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_quit.h",
+      "bytes": 2106,
+      "sha256": "3e21379d22f2773ab3140ca296f8797a957c92541303fef40523c5190324dc59"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_rect.h",
+      "bytes": 12860,
+      "sha256": "39876f360f0627e1d4ece14dbe0610b13e62cf2164766470f2c9047813d1e983"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_render.h",
+      "bytes": 74035,
+      "sha256": "3691639bb0fe986e5720bb5c872bdd7d5121a1743de8d5d85af1ecdaa2c0e1b6"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_revision.h",
+      "bytes": 243,
+      "sha256": "862f9032edfcafe1329d5d1d98e08b2a5069d94d6d7baac0760c1178a8d3492f"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_rwops.h",
+      "bytes": 28101,
+      "sha256": "02376362bfb2ea8c7da6d751bc876195231e21fb9f2fa4cd00c989ef17df27b4"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_scancode.h",
+      "bytes": 16929,
+      "sha256": "afb9eacdc2b217c297613e5825ce66be11e7140285072c5e3fb77db8daee7d83"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_sensor.h",
+      "bytes": 10294,
+      "sha256": "24a723094d0c6a97d014a568c4acae4d99c019f12d47f9dec94e9e054ac24db9"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_shape.h",
+      "bytes": 5904,
+      "sha256": "6f82d6e81e213565e4caccb914ee6058854d0fb8e230944970e455cdf9b3237a"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_stdinc.h",
+      "bytes": 29796,
+      "sha256": "559e8ee6c5607971cd9000953f574c00265c8b67f59137089f4b60e4104e83d5"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_surface.h",
+      "bytes": 36798,
+      "sha256": "10efa8b66f6c64e871bc58c8197c5e01c9d667d4b3d2317a62c219c666663170"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_system.h",
+      "bytes": 20772,
+      "sha256": "9916949bd01d9b189e1e00bef757da34f4519ed750ee29924d71753fcd5364e0"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_syswm.h",
+      "bytes": 11506,
+      "sha256": "8c6ab20dbff12f5d71fba57b8a2b956c7df431097ceb0209d56d3a084eec76e2"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test.h",
+      "bytes": 2000,
+      "sha256": "13f59f851d968c2487bd322fc804d8b0145a0078ea25470d2ee482da7e539aac"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_assert.h",
+      "bytes": 3235,
+      "sha256": "d4867a1a337d2512b90f7d9d2c6395675843273cf8d065c81fe17b1f287026e8"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_common.h",
+      "bytes": 6872,
+      "sha256": "becec5adea6b686a34e03fd6cb89672e2d07a1ac92a1e137b0d8c71bc9ea73e5"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_compare.h",
+      "bytes": 2163,
+      "sha256": "af9e958dd6ec5695a43d26cd206501db85e74bdc5cf674730a53fb3a4a7ee26c"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_crc32.h",
+      "bytes": 3385,
+      "sha256": "0b3fd9d75a87c48758098fa5a6f4b48b0d3990636dd074b5a26d59fa1f021627"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_font.h",
+      "bytes": 5432,
+      "sha256": "60d1621826f69e6c18c38aa39141edffc8cf87fde0a02cd18ff57cabec4a1d64"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_fuzzer.h",
+      "bytes": 13203,
+      "sha256": "6dd1d9665140ac4ec066dd50cdd277b613fb94b472a3a66c5044257053abcfdd"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_harness.h",
+      "bytes": 4634,
+      "sha256": "e56364e2a4cb6a058f85d485ef82e349543f06250ac3a0206c5f11e8033830c6"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_images.h",
+      "bytes": 2215,
+      "sha256": "9139f4459e5b1fdaa704eedd9682a7cd5ce7b5528064f02b09a2c750b4f5710f"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_log.h",
+      "bytes": 1954,
+      "sha256": "585f7a35a0d9179a232e84d53ee93c900a2c9b5795472d07a4ecc7c4a296631a"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_md5.h",
+      "bytes": 4630,
+      "sha256": "1e39c17d898d648cb5345f58933d057bfbf8251d17aad50cb3da29b98b1eb86c"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_memory.h",
+      "bytes": 1787,
+      "sha256": "c956fd6238fbbffac34f8e1fb97ca8e410319711caa2fa67d0a857c82e1da445"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_test_random.h",
+      "bytes": 3156,
+      "sha256": "7624e04058cac8d6e55fa191ac0e8c42197ebd5d10f891b248e2b4bcf8f955d7"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_thread.h",
+      "bytes": 17323,
+      "sha256": "e6b972e18b475c3e62c789aea0ea297e15af6711923274557e3ca4d21202cfdc"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_timer.h",
+      "bytes": 7290,
+      "sha256": "1245870f559e9151fac68eba4f8184903651adfb9425a701c589aa0367d18bc8"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_touch.h",
+      "bytes": 4506,
+      "sha256": "971ab29230e565ced41c57fb43b8365526c7eaadc871375a8917b3e26f6cb47b"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_types.h",
+      "bytes": 1031,
+      "sha256": "9064acb822ee19df50b4d49fd4d5c9223d3fc04f8524d9ef62a62d1b88a525ab"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_version.h",
+      "bytes": 6870,
+      "sha256": "a507b45caa6c2e3904704976361d44b8ab6ca69f02ed5dfee88ea0ac312f0445"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_video.h",
+      "bytes": 80803,
+      "sha256": "7a7de3a010604485f63d664a65fbe238ff7cdb12290ddf0bd137fb86e2813544"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/include/SDL_vulkan.h",
+      "bytes": 8540,
+      "sha256": "3ea0b5d7b4bd81b9ca98a0817fdf75ad00c9ecdd9a93ee3bc865ff80474e1bc7"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/lib/x64/SDL2.dll",
+      "bytes": 2495488,
+      "sha256": "a6f8ceb2783bbd237d2a5ab4198ef41e69c2d3b95b15c11e4764786748ef54bc"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/lib/x64/SDL2.lib",
+      "bytes": 183542,
+      "sha256": "29df2161488e492e6c3167e8e2f52b62e29140544ee9fcf3311a7b78f4cad12b"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/lib/x64/SDL2main.lib",
+      "bytes": 36292,
+      "sha256": "c47b0cf6c07a9a3179504855376cfd3a0d6acdc6499093db0383977f92886bfa"
+    },
+    {
+      "path": "game/third_party/SDL2-2.28.1/lib/x64/SDL2test.lib",
+      "bytes": 951034,
+      "sha256": "920f9dc5c2437411fee4bc222c090c92aff4503e60078831727a9413e060111a"
+    },
+    {
+      "path": "game/third_party/stb/stb_image.h",
+      "bytes": 287236,
+      "sha256": "866095d4107665b4f2ac84e5aa25c7b4bd2f89c5408348c87fdec8891661cace"
+    },
+    {
+      "path": "game/third_party/tcc/build-tcc.bat",
+      "bytes": 5521,
+      "sha256": "1b8317b6d67fd44b83bab19bf0fda5fe6295091b3a0fa5bead76ab9c5b9744e5"
+    },
+    {
+      "path": "game/third_party/tcc/doc/tcc-win32.txt",
+      "bytes": 4993,
+      "sha256": "3300cc96dc9ea52b97d2e5bb0ac21b398ba0e6711d5cb915bd64a1fe744a0cb5"
+    },
+    {
+      "path": "game/third_party/tcc/examples/dll.c",
+      "bytes": 340,
+      "sha256": "9987f002545ef3e8a6127a017684c1d3eca5da614c19732658e7bf75e42fdbf8"
+    },
+    {
+      "path": "game/third_party/tcc/examples/fib.c",
+      "bytes": 343,
+      "sha256": "4cc3af8e2ccb0b213bcb1002d950fd2598843d09cbbe81b97adbc98bdf5525d7"
+    },
+    {
+      "path": "game/third_party/tcc/examples/hello_dll.c",
+      "bytes": 440,
+      "sha256": "3e1d68de653673794bc6ab7df5215c8e73111f82691e320cfbdf382de7158301"
+    },
+    {
+      "path": "game/third_party/tcc/examples/hello_win.c",
+      "bytes": 4405,
+      "sha256": "dd82dad8ce14a83c853a7c4553f6f44f9bed7bfd47950836fd7871c419b6fc8c"
+    },
+    {
+      "path": "game/third_party/tcc/examples/libtcc_test.c",
+      "bytes": 2619,
+      "sha256": "4d9a44f02b338a9ac56b3cc0726331f3382eee5e6039786c4e6887ad5703dc13"
+    },
+    {
+      "path": "game/third_party/tcc/i386-win32-tcc.exe",
+      "bytes": 353792,
+      "sha256": "328f4a984050775ea2a0bef6eae89bd1fa2428f60334e1c049639ad709f75e98"
+    },
+    {
+      "path": "game/third_party/tcc/include/_mingw.h",
+      "bytes": 3778,
+      "sha256": "f574410ada4c9ae430b17af722102f6b9dc749d7ec8dfe45427e51e269abe034"
+    },
+    {
+      "path": "game/third_party/tcc/include/assert.h",
+      "bytes": 1641,
+      "sha256": "a0b726d7f82beac0cffb550c33ead8f23186fd941de5216fa48da97a25995650"
+    },
+    {
+      "path": "game/third_party/tcc/include/conio.h",
+      "bytes": 11130,
+      "sha256": "de7161f85835d98b38fe6a19ef8973dcaf58ec237b1c91cf05ac535b2ff3845f"
+    },
+    {
+      "path": "game/third_party/tcc/include/ctype.h",
+      "bytes": 9755,
+      "sha256": "4cfaaa43b3f7414984126e8b1cdf65f9dac0ef68d9a3396be0b8828376a74a6b"
+    },
+    {
+      "path": "game/third_party/tcc/include/dir.h",
+      "bytes": 952,
+      "sha256": "84064b17e501d691c43d47e45b112c2884db467417910b5fa1482b72342badfb"
+    },
+    {
+      "path": "game/third_party/tcc/include/direct.h",
+      "bytes": 1979,
+      "sha256": "179c3204312d7cf8032102773629bcb3e5fff792d1d808931cb6619a431d2435"
+    },
+    {
+      "path": "game/third_party/tcc/include/dirent.h",
+      "bytes": 3339,
+      "sha256": "88c1f767fdcd6d51b991ee3234792da48c8576f5f8816f17a42344f9c8bbb1c1"
+    },
+    {
+      "path": "game/third_party/tcc/include/dos.h",
+      "bytes": 1090,
+      "sha256": "3afea4ae85c68987fe59f40592ac5ea3ef1049b4fb72612bb185358d628e2dec"
+    },
+    {
+      "path": "game/third_party/tcc/include/errno.h",
+      "bytes": 1403,
+      "sha256": "ddacb88c325b09d6c7482e446c877c4d01328a28d803332ca38c54b428d1b8b0"
+    },
+    {
+      "path": "game/third_party/tcc/include/excpt.h",
+      "bytes": 3796,
+      "sha256": "0098e51602c94f8a9702f4b776d3630f56eec27ed67b9fc36d9204933b58ac4d"
+    },
+    {
+      "path": "game/third_party/tcc/include/fcntl.h",
+      "bytes": 1269,
+      "sha256": "fbd94f945a57165ac897bdbacd2a861b1351e7850fa76752703c0a622e0646fa"
+    },
+    {
+      "path": "game/third_party/tcc/include/fenv.h",
+      "bytes": 3146,
+      "sha256": "67a827acf4e09653afb5d18f2ecaa5fcdfb7471d8a5b8197c2f33d06e8462f84"
+    },
+    {
+      "path": "game/third_party/tcc/include/float.h",
+      "bytes": 1928,
+      "sha256": "7b8c84c49d28439ed7415e88c5131551b3c3f68305c51d3d81b8ec42e6b25013"
+    },
+    {
+      "path": "game/third_party/tcc/include/inttypes.h",
+      "bytes": 6072,
+      "sha256": "4194c0408cdba330b7cfa1d2091d72a0cfbf2077ff1feb19f436f3f3aa2adf18"
+    },
+    {
+      "path": "game/third_party/tcc/include/io.h",
+      "bytes": 13067,
+      "sha256": "5da97c850e8e2ab608c42947a33411f556f6d75b8264e1e5cf29ca7ba7b96256"
+    },
+    {
+      "path": "game/third_party/tcc/include/iso646.h",
+      "bytes": 548,
+      "sha256": "20f5e93cef729d02930d141c23ad9bf94a8f78c42c8d36eb04874d8d1958c6c1"
+    },
+    {
+      "path": "game/third_party/tcc/include/limits.h",
+      "bytes": 2771,
+      "sha256": "395d8bf72ed91b83d512234089ae8a96d8a21e72f5fdcbd56af4aef6e1110c62"
+    },
+    {
+      "path": "game/third_party/tcc/include/locale.h",
+      "bytes": 2135,
+      "sha256": "882626fa25dbc1b5903e6fd98cc8516f1e54c4e06945026653f05b38125dff2c"
+    },
+    {
+      "path": "game/third_party/tcc/include/malloc.h",
+      "bytes": 5214,
+      "sha256": "7307ff330b8d7954d548e19e45887ed64de36da5bee1fda2cc021f0c1c1892bd"
+    },
+    {
+      "path": "game/third_party/tcc/include/math.h",
+      "bytes": 15285,
+      "sha256": "87d99e5321f499299bb405cfdd162b6fb905c7a2f5ac037f2a2d41ea6e7d2642"
+    },
+    {
+      "path": "game/third_party/tcc/include/mem.h",
+      "bytes": 345,
+      "sha256": "43956946aefee50e01fdd4d54a6c597418abcb02251f9d7695ed7039fd7a5ff6"
+    },
+    {
+      "path": "game/third_party/tcc/include/memory.h",
+      "bytes": 1233,
+      "sha256": "b4341e188913a819fa3bf101078a95ca077780219373f424c39ad86c94e04b6f"
+    },
+    {
+      "path": "game/third_party/tcc/include/process.h",
+      "bytes": 9091,
+      "sha256": "6947c954f2af676e66cc38d64b1a165428734000e2e272f883c2d74a85b82020"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/conio_s.h",
+      "bytes": 1535,
+      "sha256": "f7375e816739491fbab39531c1d60a77b78ff9a162aba17f817c773bf75f6508"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/crtdbg_s.h",
+      "bytes": 461,
+      "sha256": "03630ee83e7c921446a0790853fcadeb5a308553dd3c4ecddd568cda3167c0f1"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/io_s.h",
+      "bytes": 881,
+      "sha256": "6e02f4ae50d30629af7df34785b6c32642b12d94addd56606f6fc4ab668250ff"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/mbstring_s.h",
+      "bytes": 3615,
+      "sha256": "d962ab8070958953f48b24c9ea068b345b158237826fb71b9a76d36cf2e8a32b"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/search_s.h",
+      "bytes": 796,
+      "sha256": "96174e09f1c573c7faea85a6d568225a1b946e133c6c04a7bd6aa865c58896a2"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/stdio_s.h",
+      "bytes": 11508,
+      "sha256": "5107bed740c6274ffc767ad42ded6ce5a8f51cb0c73239d04d5a647d62edf2f1"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/stdlib_s.h",
+      "bytes": 4113,
+      "sha256": "8650e34be241c7d837433126878eb6a30ee71c0b759c23671fd8f0715c7cde65"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/stralign_s.h",
+      "bytes": 824,
+      "sha256": "b23f0cf79d5455e232d92792e2b2be38125a02808bc005049367bab68da1300b"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/string_s.h",
+      "bytes": 1787,
+      "sha256": "eef32fb505b98a3610923e8ddb3de724c55b44389d25cef7cf50ee3cd14f5d68"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/sys/timeb_s.h",
+      "bytes": 653,
+      "sha256": "d153417ec64eb7b1504749bca6477efd51b4b22de670518f4fdc2701080145c0"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/tchar_s.h",
+      "bytes": 8328,
+      "sha256": "a5318cceb241962769169c32a3ce5bfb9a075a52edbac31aad33b0d7b897b544"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/time_s.h",
+      "bytes": 2331,
+      "sha256": "9ae9cb7a3164ad0093e3887b0ca09bb67498da51bb44e9be500b60e72a385dc0"
+    },
+    {
+      "path": "game/third_party/tcc/include/sec_api/wchar_s.h",
+      "bytes": 7492,
+      "sha256": "5a470ac358b2d951202182f9ec1f945331c23a8d79629ad4edb08b7d73cfaee4"
+    },
+    {
+      "path": "game/third_party/tcc/include/setjmp.h",
+      "bytes": 3867,
+      "sha256": "b6164eb7fae4a12163251492f7f4e56cc50d146ec7a2f5640d86eca4d095046f"
+    },
+    {
+      "path": "game/third_party/tcc/include/share.h",
+      "bytes": 639,
+      "sha256": "6de922c1bd7eedc33308304785c212945064d763eedfb373c09cbbb5cb933dde"
+    },
+    {
+      "path": "game/third_party/tcc/include/signal.h",
+      "bytes": 1583,
+      "sha256": "045a031b376733ed7a685bc01709f5281403729ff7c601b913b2aca2fe1493bb"
+    },
+    {
+      "path": "game/third_party/tcc/include/stdalign.h",
+      "bytes": 354,
+      "sha256": "7612d46571099ccaa7616a510f78f180cb1e91671e6e5e9223a2e297b84b789d"
+    },
+    {
+      "path": "game/third_party/tcc/include/stdarg.h",
+      "bytes": 335,
+      "sha256": "a38f8d34f5e09658cc3a8892b3a7e80ff566eaeedc194e5a85ece0b675993137"
+    },
+    {
+      "path": "game/third_party/tcc/include/stdatomic.h",
+      "bytes": 7567,
+      "sha256": "d6131f11dc98b4571cff65f3ab60f4434d390d5e06a4868d4cdce58ed8e10344"
+    },
+    {
+      "path": "game/third_party/tcc/include/stdbool.h",
+      "bytes": 176,
+      "sha256": "5252824225ddc486b0460677f765e4157af5d3ed7acd65b310a4045eafb56af7"
+    },
+    {
+      "path": "game/third_party/tcc/include/stddef.h",
+      "bytes": 1120,
+      "sha256": "a2eeaa997ab8f1d3b3ff35612aa61f8d53e61bdabffcd5bbd21c68bc41ab0db5"
+    },
+    {
+      "path": "game/third_party/tcc/include/stdint.h",
+      "bytes": 6333,
+      "sha256": "33c6c8da7d564b5702af8c6ff45c00a16842ba3ffe3f95f7f6232752f63c5afd"
+    },
+    {
+      "path": "game/third_party/tcc/include/stdio.h",
+      "bytes": 14903,
+      "sha256": "749059834143bcd5bdcea13fc863c8b6587a89d6dfc84cd5017a98df190defbd"
+    },
+    {
+      "path": "game/third_party/tcc/include/stdlib.h",
+      "bytes": 20519,
+      "sha256": "45fb460223f479a6ebf5709ae33a34842edee18a73adc42049fec0137008f589"
+    },
+    {
+      "path": "game/third_party/tcc/include/stdnoreturn.h",
+      "bytes": 125,
+      "sha256": "ec64d8fbf7fb2e800df9784b2efca0a99fc25a3eb5e8da56e4df098937f787f2"
+    },
+    {
+      "path": "game/third_party/tcc/include/string.h",
+      "bytes": 8590,
+      "sha256": "d5c02c22653784792eeff04cc453467ba22c214d9ace876127eab5fcccbca762"
+    },
+    {
+      "path": "game/third_party/tcc/include/sys/fcntl.h",
+      "bytes": 359,
+      "sha256": "2b4f660ffd8994afa0387407051e3ca7ecc8fe44beb2add2d431cd52ce8ad9c4"
+    },
+    {
+      "path": "game/third_party/tcc/include/sys/file.h",
+      "bytes": 367,
+      "sha256": "b6e779c53140c117bc36bd335c64bfcb13ae4c2c486b94783b32149a6eb2d320"
+    },
+    {
+      "path": "game/third_party/tcc/include/sys/locking.h",
+      "bytes": 648,
+      "sha256": "29786145e9af34a1f96e7368855b19e8879fc80d35a172d9ba97d3c7fc2f6311"
+    },
+    {
+      "path": "game/third_party/tcc/include/sys/stat.h",
+      "bytes": 6875,
+      "sha256": "d7f9710b0f82f47ca391c3fdb3e3f8768ae4687df2befdf1e3b2fcb932efc065"
+    },
+    {
+      "path": "game/third_party/tcc/include/sys/time.h",
+      "bytes": 1717,
+      "sha256": "518741f286545434df676572e53bf8553b0496a7138942dc6b20ff252b4293e4"
+    },
+    {
+      "path": "game/third_party/tcc/include/sys/timeb.h",
+      "bytes": 2445,
+      "sha256": "ef43f9f51660ab8282707f7169cc3d977878e623743d23ec565663fe2b4e9782"
+    },
+    {
+      "path": "game/third_party/tcc/include/sys/types.h",
+      "bytes": 2128,
+      "sha256": "f1c3f9e5c811a63bebae5229042c09cb5e057f4117fd31b45aacbb4c3a626df8"
+    },
+    {
+      "path": "game/third_party/tcc/include/sys/unistd.h",
+      "bytes": 351,
+      "sha256": "1f595a85caeeef7385a0bda94af51896b214ee26056484af50353e9393de1929"
+    },
+    {
+      "path": "game/third_party/tcc/include/sys/utime.h",
+      "bytes": 3429,
+      "sha256": "524312e3e8a325f7d5afc21ddb8fcbceb85d451175e07ef1beadb7f82fa368b3"
+    },
+    {
+      "path": "game/third_party/tcc/include/tcc/tcc_libm.h",
+      "bytes": 18759,
+      "sha256": "8deb927606215c42acc747ff10f967be0e0dd87357103c81b750625641c6dd95"
+    },
+    {
+      "path": "game/third_party/tcc/include/tccdefs.h",
+      "bytes": 11144,
+      "sha256": "e4022e6a2c9bf23dfa9665b91ae3039b8bd8b5c64736cd5958bf7f2a21153d8e"
+    },
+    {
+      "path": "game/third_party/tcc/include/tcclib.h",
+      "bytes": 2611,
+      "sha256": "151f3f7c86576bd492d254f840e234d97993c46d4d9a82614d7d0953c00575e1"
+    },
+    {
+      "path": "game/third_party/tcc/include/tchar.h",
+      "bytes": 31364,
+      "sha256": "7fe5fde028ff8f69d2bda910664e2c169e7b92c6e7f2cf7915eb72054a9746ff"
+    },
+    {
+      "path": "game/third_party/tcc/include/tgmath.h",
+      "bytes": 3954,
+      "sha256": "e60c66ff9017f13ab18ee38824792ca771b9235bcb4df57688fec582739524a5"
+    },
+    {
+      "path": "game/third_party/tcc/include/time.h",
+      "bytes": 8405,
+      "sha256": "453793a2d6c6fc772d1cdd60e701fb3d393d752937c1d6b2ca64d5f1cec9fd36"
+    },
+    {
+      "path": "game/third_party/tcc/include/uchar.h",
+      "bytes": 954,
+      "sha256": "273054a86a661206558b2b859558208b14538762a79793d1cf5de37d0809b7d8"
+    },
+    {
+      "path": "game/third_party/tcc/include/vadefs.h",
+      "bytes": 304,
+      "sha256": "2e6ab359559319a11a80f8f52aa0472cd0b141137f3a1eaa18c40d8827dc51d4"
+    },
+    {
+      "path": "game/third_party/tcc/include/values.h",
+      "bytes": 126,
+      "sha256": "fa3758847b33f59abe99b023be00d8a027c391ecd0580a1fe755497c11e0c723"
+    },
+    {
+      "path": "game/third_party/tcc/include/varargs.h",
+      "bytes": 355,
+      "sha256": "07858857f4eed0a61df94beb1a9d678b53fc3d67a0b0e8936155f85ddbcd1dcc"
+    },
+    {
+      "path": "game/third_party/tcc/include/wchar.h",
+      "bytes": 34132,
+      "sha256": "c9bf12e02a2ab0783ed1c66dfe43de43c402b33906cada9b1157502a82c7c3e4"
+    },
+    {
+      "path": "game/third_party/tcc/include/wctype.h",
+      "bytes": 4782,
+      "sha256": "e12d9c5bcbe4dfb96ea6c75410ea287917b3c24bff9cd2e716d35e00c1d4906c"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/basetsd.h",
+      "bytes": 5614,
+      "sha256": "5c9cbaa16abf57400ed31b49aab7ee015788dbe7d3b58f3d53c86db3807dd6f0"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/basetyps.h",
+      "bytes": 2413,
+      "sha256": "34842ee3389cb13a72a2b87ec930aadbffce8906eb31480180cff541c7f44134"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/guiddef.h",
+      "bytes": 4165,
+      "sha256": "7db1b1fe46513f578a3c777c3ce300d8403d31fbfb6d00eacff93286d2ed1293"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/poppack.h",
+      "bytes": 282,
+      "sha256": "81c951e1fb87aa8f6e8871a073277f1cd1ccb9b66f6efa92aff35bcd00a60726"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/pshpack1.h",
+      "bytes": 285,
+      "sha256": "8eb67dd233d5a387d6dc1814cb6eb6c6de9a123438faefca7b442691caf23049"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/pshpack2.h",
+      "bytes": 285,
+      "sha256": "d459cbd546929fd44980d32c1680a8f176d717ce9df162f5c5c443dfdccc9e42"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/pshpack4.h",
+      "bytes": 285,
+      "sha256": "cd3ba1258a5dd9c714879d3e499b021c85ee9827c06bac2fc2c1e677b5909531"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/pshpack8.h",
+      "bytes": 285,
+      "sha256": "32fe7b5ff2387c916ad134ef5b5b0ac67447da0e0dccf405c31562aac718d6d8"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/qos.h",
+      "bytes": 2055,
+      "sha256": "36b9c010714e21c749d9d18807187cd497eee3286e3fe9e0f2c7982580de56dd"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/winbase.h",
+      "bytes": 159607,
+      "sha256": "47effba4d4bb7dfbe373f1156285a170042fe1a3552bcbbee460e5db68e1ff2d"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/wincon.h",
+      "bytes": 14473,
+      "sha256": "c965b8839e100e9aacad333b373218f962a15840583231f968076441e781538b"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/windef.h",
+      "bytes": 5674,
+      "sha256": "137e9a43a136e4ae19b3a4c844023c6a1611b23685000364f6be3143db1a4c75"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/windows.h",
+      "bytes": 2168,
+      "sha256": "7b2bd9dda845c0c3bd8e26abefe09660ce23386bc2a378c185ebdc9dc508193c"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/winerror.h",
+      "bytes": 150512,
+      "sha256": "590134000b1b5c4fb7afbcc54a445a42228d74164a9e8b24434d1a993f76852e"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/wingdi.h",
+      "bytes": 121301,
+      "sha256": "df5937ac1805b27abba03277d2c34caee8cb4387edb894adcd73e6172a9fbd94"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/winnls.h",
+      "bytes": 29401,
+      "sha256": "49c076029bd862455f3f0d6fe4712be19cbe60c8c25dd81d20a4ccdab2745f50"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/winnt.h",
+      "bytes": 192725,
+      "sha256": "d4d1a1d444d7b18cee12b875c1c983aa23ac5d6526dbf5534de4a3c9cf61abda"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/winreg.h",
+      "bytes": 13963,
+      "sha256": "6dbb969dc21e90d9044dabcd190268c1bb33e445862ce2a4a536e9a7134fa4eb"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/winsock2.h",
+      "bytes": 57132,
+      "sha256": "dab38d84e1c6bf10fec81bf80b3d930b21e13fd7ed7e1a2757c276b62b3874ba"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/winuser.h",
+      "bytes": 179678,
+      "sha256": "4356bfcdf5209c4ec58de486e2173ce4b17e0ce75a422b226fdddd18597c9905"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/winver.h",
+      "bytes": 5381,
+      "sha256": "7d846678ec2a8c70f86308cf6be585d760924c620dfcfb4b048f60d88577b69d"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/ws2ipdef.h",
+      "bytes": 332,
+      "sha256": "952d63bf8f75e312055119b964ee0bedc689b913959ff586b0c7d91a68457032"
+    },
+    {
+      "path": "game/third_party/tcc/include/winapi/ws2tcpip.h",
+      "bytes": 12443,
+      "sha256": "d15fff820b5d1bca271935219eb7c6ddd2ca5121307fc76a7f5df6fb8f349e0b"
+    },
+    {
+      "path": "game/third_party/tcc/lib/bcheck.o",
+      "bytes": 307684,
+      "sha256": "2636db2feb7a28dc348ee271fea434f77bb0727c9675a028f2a2f823c8924515"
+    },
+    {
+      "path": "game/third_party/tcc/lib/bt-dll.o",
+      "bytes": 5092,
+      "sha256": "05f38d28ca323a13063b4040609b9bab52278d521353b8e39e01c3b2cab070ba"
+    },
+    {
+      "path": "game/third_party/tcc/lib/bt-exe.o",
+      "bytes": 20004,
+      "sha256": "27f5dad32ab65aaad4cd59d61777cf1c4cf44139a4dfe8971b310d7a9a890ac0"
+    },
+    {
+      "path": "game/third_party/tcc/lib/bt-log.o",
+      "bytes": 1908,
+      "sha256": "a6edf489dc15f0fa5ea0accb6041dcfaba7259b133a435edea8b1ade6b2878d7"
+    },
+    {
+      "path": "game/third_party/tcc/lib/chkstk.S",
+      "bytes": 1720,
+      "sha256": "c2546e1da3a5ed72499dd72e4f49af5470df72f0c819acc99c71f27c7bfc3108"
+    },
+    {
+      "path": "game/third_party/tcc/lib/crt1.c",
+      "bytes": 2551,
+      "sha256": "9be05076c5917bafdb46fbc8931de0366d2896db2608f3184171264fd49090d4"
+    },
+    {
+      "path": "game/third_party/tcc/lib/crt1w.c",
+      "bytes": 55,
+      "sha256": "d69f3cb49d7510f4f13b30165e085238eeb5198d7894229589af6ec0b80b2346"
+    },
+    {
+      "path": "game/third_party/tcc/lib/crtinit.c",
+      "bytes": 745,
+      "sha256": "cfcbb643581167dab735eb52b388bb1130d9ae278c215cfd43cc374856d0f753"
+    },
+    {
+      "path": "game/third_party/tcc/lib/dllcrt1.c",
+      "bytes": 566,
+      "sha256": "63d75d5e03ca3b74be9235d03405e882110137a790162a421d4cc6a05ce4c5b0"
+    },
+    {
+      "path": "game/third_party/tcc/lib/dllmain.c",
+      "bytes": 193,
+      "sha256": "e0ba761d01370df33908bcff885282b1562e4a903b785bac92c859612523648f"
+    },
+    {
+      "path": "game/third_party/tcc/lib/gdi32.def",
+      "bytes": 5052,
+      "sha256": "35f18d006b6841a3ae06e85e1b49afe00aa58a7bd89bd68f35b4b270250fe740"
+    },
+    {
+      "path": "game/third_party/tcc/lib/kernel32.def",
+      "bytes": 12940,
+      "sha256": "2ce42cabb43a8485c3aeeea7cf0aa57793b1e3c78cf0e6c8a5c8e84e69b14435"
+    },
+    {
+      "path": "game/third_party/tcc/lib/libtcc1-32.a",
+      "bytes": 27418,
+      "sha256": "28f2bcedf208ed35ee86bdb95ed5e35bdc71ba000ea94a729e2d96cdd0513c4e"
+    },
+    {
+      "path": "game/third_party/tcc/lib/libtcc1-64.a",
+      "bytes": 51110,
+      "sha256": "f71586b8be46f343dcc391c15a2de4484eda4e810a5c2731e1a45a5178342a2d"
+    },
+    {
+      "path": "game/third_party/tcc/lib/msvcrt.def",
+      "bytes": 14694,
+      "sha256": "e2b5439da0127c19688fdf9fb8bd512f30ca50897c1959b3fc598fbf0a1a4bc5"
+    },
+    {
+      "path": "game/third_party/tcc/lib/user32.def",
+      "bytes": 10439,
+      "sha256": "11c628872c83826cfd7cb068391fafb332de276624054a0d1af4a7b97ae4ba6d"
+    },
+    {
+      "path": "game/third_party/tcc/lib/wincrt1.c",
+      "bytes": 2292,
+      "sha256": "5cd1667f736aed1ec4891127ffdbb39b65b753c54d9298452f3bd95fc1346794"
+    },
+    {
+      "path": "game/third_party/tcc/lib/wincrt1w.c",
+      "bytes": 58,
+      "sha256": "13c138c6692aa0a790f9eb90c71c04c578d42be4d5b02046ecca008390bce020"
+    },
+    {
+      "path": "game/third_party/tcc/lib/ws2_32.def",
+      "bytes": 3548,
+      "sha256": "5e41c66dc6cf14a5c5a1b8b84d6281a6ccaa0caddce2c6d6ae48e445396e9465"
+    },
+    {
+      "path": "game/third_party/tcc/libtcc/libtcc.def",
+      "bytes": 625,
+      "sha256": "5bde5e3e1d55f503a6945220e8d73efcc6698e7b045a149202941b38ac2abc72"
+    },
+    {
+      "path": "game/third_party/tcc/libtcc/libtcc.h",
+      "bytes": 3660,
+      "sha256": "d309c0ee69e1fe1403671fcde78e6d9a676705a605778da1d20006cce2d64128"
+    },
+    {
+      "path": "game/third_party/tcc/libtcc.dll",
+      "bytes": 358912,
+      "sha256": "d023715eb861d2507af4d6cf52adfaa7d1dfd244aaecc5c8fc0720ca1b3f584a"
+    },
+    {
+      "path": "game/third_party/tcc/tcc-win32.txt",
+      "bytes": 4993,
+      "sha256": "3300cc96dc9ea52b97d2e5bb0ac21b398ba0e6711d5cb915bd64a1fe744a0cb5"
+    },
+    {
+      "path": "game/third_party/tcc/tcc.exe",
+      "bytes": 64000,
+      "sha256": "4419129fddefb802f310c06b951ccdf07ce06454df3c0402ac91b3de0b52badb"
+    },
+    {
+      "path": "inputs/README.txt",
+      "bytes": 944,
+      "sha256": "c06af46f04bec2dd8df2ea401a84e6a1d443eae13b89f9991904d2ae2161b11a"
+    },
+    {
+      "path": "launch.cmd",
+      "bytes": 421,
+      "sha256": "0f94bc8e0a56debd9e905a1056c8ceb927c948c9fb845c865dc83fedbe63a733"
+    },
+    {
+      "path": "launch.example.json",
+      "bytes": 303,
+      "sha256": "154fe9c4cd84273f589d198490fcddd3c2b1e651140496dc3a0797300df88118"
+    },
+    {
+      "path": "launch.json",
+      "bytes": 23,
+      "sha256": "2811edf2f9579706f2740850cb10e25e23ec4b6f8838c2318a65c86d566df371"
+    },
+    {
+      "path": "launch.sh",
+      "bytes": 452,
+      "sha256": "a766bc268978bbc4efdf1ae1e97c44e0eafacdd9aa8379d74b8a6ff2d98a8414"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "LICENSES/AGPL-3.0-or-later.txt",
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "LICENSES/NOTICE.md",
+      "bytes": 2282,
+      "sha256": "2d3bdb08f22b7cd36ac1ae713305dd6b98e82881543330a8917e07212009ab5a"
+    },
+    {
+      "path": "LICENSES/SDL2-zlib.txt",
+      "bytes": 930,
+      "sha256": "ae4df3759a726538607b84c00ab8f8a5567d9f38ad5397486eb9b5c5f626caef"
+    },
+    {
+      "path": "LICENSES/session18-ATTRIBUTION.md",
+      "bytes": 7778,
+      "sha256": "7b83f1d74b7510a318134c26dfe5af2f042def7aa2883e717b3304ae07bfad39"
+    },
+    {
+      "path": "LICENSES/snesrev-MIT-Opus.txt",
+      "bytes": 2651,
+      "sha256": "ab4b1f8e8929ba4dc65f58679451157e25b005296e15d41ff61cbceaefbcac8a"
+    },
+    {
+      "path": "LICENSES/TCC-win32.txt",
+      "bytes": 4993,
+      "sha256": "3300cc96dc9ea52b97d2e5bb0ac21b398ba0e6711d5cb915bd64a1fe744a0cb5"
+    },
+    {
+      "path": "play.cmd",
+      "bytes": 571,
+      "sha256": "6cd356da9b06d9953d2c8c277b619dd32eed81516d643c5ca17cf473245654ca"
+    },
+    {
+      "path": "play.sh",
+      "bytes": 540,
+      "sha256": "df35e19984ecc733bb1940ac6904eb0d6b327abee958ad282c1fe6af727e23e5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9430,
+      "sha256": "2efed4c5fcae00c83d89d6e2d5efc808787595dd5bf9f09fdf3b3f99e2688bb8"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 28,
+      "sha256": "a38f0f8d768bd4fb08292c5de158075eb79e82b5fdd82fd297e46df92f323c6d"
+    },
+    {
+      "path": "setup.cmd",
+      "bytes": 650,
+      "sha256": "439694bc6e5d7e8a882ab55308aa053a2a54c1092dc131e605b6fa6bd2340007"
+    },
+    {
+      "path": "setup.sh",
+      "bytes": 601,
+      "sha256": "bab5e18e04b5fb64134479564a5d859755c4afd1a1ca97cae38034bca5b10676"
+    },
+    {
+      "path": "START-HERE.txt",
+      "bytes": 2023,
+      "sha256": "9b52aee8e3f8fa7ec3a1a67953b6aa9db59457320d070b46da223f600d2458ce"
+    },
+    {
+      "path": "tools/expected/artifacts.json",
+      "bytes": 687,
+      "sha256": "a6f87effca75000e414174b8d824211d4d6cfa5da4643a99a0f1d1bf9f90b250"
+    },
+    {
+      "path": "tools/expected/generated.sha256.json",
+      "bytes": 2177,
+      "sha256": "187939daa2a8cdd2b9839abe7f75f1363ed0886dc43a0a3f0e989a757f87c1e5"
+    },
+    {
+      "path": "tools/expected/sfx_ids.json",
+      "bytes": 3941,
+      "sha256": "aea3569659c12bdc6de3ffa399214017e2ac74f97fe009beeaaa7d30d0a8f9a3"
+    },
+    {
+      "path": "tools/forge.py",
+      "bytes": 57980,
+      "sha256": "ca6b0d3724f5fb59f1d37565a41c769184f83d7bfb0ca1080a78498482b86b48"
+    },
+    {
+      "path": "tools/gen/build_anim.py",
+      "bytes": 23792,
+      "sha256": "db6e0f27173aa818fe8528d22164cb87dd0745c070fb62e7b33ce0bb77c84e57"
+    },
+    {
+      "path": "tools/gen/build_atlas.py",
+      "bytes": 27111,
+      "sha256": "924e85fbfb280e1c392aa077e1e359361d41e02629530c242248d49f3791b768"
+    },
+    {
+      "path": "tools/gen/combat_emit.py",
+      "bytes": 29436,
+      "sha256": "09d19f4f07ef35dd13297de4323f0740ff17a90540b8b842dd2d550f4e81389e"
+    },
+    {
+      "path": "tools/gen/gen_engine_tables.py",
+      "bytes": 9138,
+      "sha256": "8d972f5de98f3cce5e63a828c79c65fc1ac3ac09151c126b04385947394b473d"
+    },
+    {
+      "path": "tools/gen/gen_gc_beam_tiles.py",
+      "bytes": 43808,
+      "sha256": "799b455b93c76fbde4114f383240ad758aff461c4306bf19e6d905dfca7b52bc"
+    },
+    {
+      "path": "tools/gen/gen_holy_extra_art.py",
+      "bytes": 10802,
+      "sha256": "685e4e3b97e3dbc82bb4e6eef4f7e2c57f4dac829543751fdaf84e53d3a5284e"
+    },
+    {
+      "path": "tools/gen/gen_subweapon_tiles.py",
+      "bytes": 63475,
+      "sha256": "3080cf743597196ffa61e6a06bfba30c6366844321cf6ffe64e61b56e78d0b01"
+    },
+    {
+      "path": "tools/gen/gen_tiles.py",
+      "bytes": 18493,
+      "sha256": "f09065b631cba907e207046cbc727c8894383464a820aed2de9f7b6b354897db"
+    },
+    {
+      "path": "tools/launcher/README.md",
+      "bytes": 1074,
+      "sha256": "495d7364699b2b2a29e41b300043427ae04cb6dfab38cb8835556c9836e6eeee"
+    },
+    {
+      "path": "tools/ref/hud-demo-engine.js",
+      "bytes": 553766,
+      "sha256": "66e24bb32a80c798b636cff9a932a17aacb6bd6427447b43e75ce9fdd7f47935"
+    },
+    {
+      "path": "tools/sotn-pack/data/afterimage.json",
+      "bytes": 4673,
+      "sha256": "a87abddac4d86b2d5f6cec46632f065f519c3cadd82cf87899a4d885ffdba3f8"
+    },
+    {
+      "path": "tools/sotn-pack/data/anchor_refs.json",
+      "bytes": 4032,
+      "sha256": "3b8e4efc8bc05b2ae664f7c93e75659d4efff94b459c593da9e5bca5a4518c2e"
+    },
+    {
+      "path": "tools/sotn-pack/data/anims.json",
+      "bytes": 16404,
+      "sha256": "732ad974f7ccdab3a6e2c74a11ba68bc76e11a770a023c5c3eaff0ed558dbdc8"
+    },
+    {
+      "path": "tools/sotn-pack/data/asset_refs.json",
+      "bytes": 62587,
+      "sha256": "e6074b78168f536109bf5626bea0ee989baca7d0fd7ec3591ed2f414a7dd376a"
+    },
+    {
+      "path": "tools/sotn-pack/data/assets.json",
+      "bytes": 95764,
+      "sha256": "333d46e755625275de8fd91baa47b2e255626f42ea39e33bb166388106a400a2"
+    },
+    {
+      "path": "tools/sotn-pack/data/blink.json",
+      "bytes": 10583,
+      "sha256": "5ac5c91062976ee7718761712bcb392478c69cb01bc09c4334770e76e42f08f8"
+    },
+    {
+      "path": "tools/sotn-pack/data/blueprints.json",
+      "bytes": 5625,
+      "sha256": "56ff5d2e70c2c1e62e1d8edcf2402018c46eff6dab283065b8ce075003b4d7ef"
+    },
+    {
+      "path": "tools/sotn-pack/data/gte_trig.json",
+      "bytes": 86716,
+      "sha256": "1694ea0411b6c4018d68fb61d1c3f81afde3a42b2d45b11c0c8c97b6e8f76e33"
+    },
+    {
+      "path": "tools/sotn-pack/data/hitboxes.json",
+      "bytes": 688,
+      "sha256": "f18a35c8e7af45d1c719d17e1d31e8e710c6a2ba6eb94bae70cde06e7f919aad"
+    },
+    {
+      "path": "tools/sotn-pack/data/spriteframes.json",
+      "bytes": 25543,
+      "sha256": "f20c541d6b55a914c73860aca8f0caed5e4e74b769016b93b09269b789db5be8"
+    },
+    {
+      "path": "tools/sotn-pack/data/subweapons.json",
+      "bytes": 3282,
+      "sha256": "5116b9e5f8f62ace4a916b71960eee4b30fce547eeff28a7a637e381ae2d2c5d"
+    },
+    {
+      "path": "tools/sotn-pack/data/whip.json",
+      "bytes": 1724,
+      "sha256": "3f559fd697cb3340110d2eca0f18543091969f92c7515af5b3613cd64eb781f4"
+    },
+    {
+      "path": "tools/sotn-pack/pack.json",
+      "bytes": 1103,
+      "sha256": "4ee1597398c956ab068e6972c3436e684e8cb76ce7f54236054b0a03aa68be5f"
+    },
+    {
+      "path": "tools/sotn-pack/runtime/audio.js",
+      "bytes": 26512,
+      "sha256": "d5567ac5995bd0b7f17fbe2dd27324504e015323e9131ba149ff73e418c3d225"
+    },
+    {
+      "path": "tools/sotn-pack/runtime/engine.js",
+      "bytes": 553175,
+      "sha256": "da971bf93cd3e796fd2bc15bc6b953da8616838dbbcc11fbd04d9aeed58744ee"
+    },
+    {
+      "path": "tools/sotn-pack/runtime/pack-loader.js",
+      "bytes": 10924,
+      "sha256": "499217863bad49a9ca95501b57984259fe65e1b7fd8de3333bef8d15acfedc97"
+    },
+    {
+      "path": "tools/sotn-pack/runtime/player-draw.js",
+      "bytes": 14011,
+      "sha256": "b67f4f0c3bd02af2e6231e3fc9f59c6c0527feabc1b568d88a768eab6c1e4ea2"
+    },
+    {
+      "path": "tools/sotn-pack/runtime/psx-data.js",
+      "bytes": 5562,
+      "sha256": "e5ed843d6ce9462bcf0c1c729ddc14ed591cef5908213f34cdad383de24718ad"
+    },
+    {
+      "path": "tools/sotn-pack/runtime/psx-raster.js",
+      "bytes": 6280,
+      "sha256": "fbc7dbd9e621a945f3944ad836c2e120fe28f5ff3e9bcb5d768f5cacb56797a9"
+    },
+    {
+      "path": "tools/sotn-pack/runtime/scene5.js",
+      "bytes": 2932,
+      "sha256": "eee32964458ff6fb08ac1b3d81080ca0000547a5f50781090c9d48c2896c9fcc"
+    },
+    {
+      "path": "tools/sotn-pack/tools/bundle-pack.cjs",
+      "bytes": 4996,
+      "sha256": "7eb78c7b721af613172b9523ba66e5321a056591c724a5b03e68e6d5e7c20624"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-cloche.py",
+      "bytes": 5746,
+      "sha256": "46a2e17ad98375a66f2cde4a45597848cd518c49719c906cd1522d12ee755ff7"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-effect-pages.cjs",
+      "bytes": 9913,
+      "sha256": "150558e7054ecd6334ed6922f3649266760426c8b62d2ef08ebc49e7f4aa48da"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-native-tables.py",
+      "bytes": 10451,
+      "sha256": "e75df437641238d19dde751001daab8cea9020924a5bbc69e8d7ede118bafcff"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-player-sprites.cjs",
+      "bytes": 6989,
+      "sha256": "05026c9f009b465ec125cb56b5bca43d36ff9995226d3773868d5ed2c2f545e0"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-prize.py",
+      "bytes": 11829,
+      "sha256": "3178468aa60654dbb74e5b7ba6cd0a95d23945fe0687cfe12bcaeae1fb3905d6"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-projectiles.py",
+      "bytes": 15241,
+      "sha256": "aeb0f9c30786ca1b69bff9d70f4eb2facad4a25bf05b1078f9069b08eafbdf64"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-richter-body.py",
+      "bytes": 7236,
+      "sha256": "e57da8cc35be32be83725c921e42c48077bb061ecb2ca1d349baf17079c7d223"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-sfx.py",
+      "bytes": 37105,
+      "sha256": "34803a6c9a5231d7e1fbb01e2afebad6b5dac957c901593bdddea9142de89b3b"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-stopwatch.py",
+      "bytes": 5053,
+      "sha256": "816007c668e8a9f28debd098a5b340db5640ffa35ebef4c35f43b869ae2e32e7"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-subweapon-extra.py",
+      "bytes": 9164,
+      "sha256": "a9ac404a494e8aae458bb2b9d82a0b7c9b9fb00b6d314b000f955ad70d6ab357"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-whip-art.py",
+      "bytes": 6774,
+      "sha256": "22d69cb0fa1edccd43b850d3ad2dfd30e7632cc9b1455de82a1fee562dd2874e"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract-whip-fire-sprites.cjs",
+      "bytes": 21056,
+      "sha256": "5f270c287f634ee3d29b8b580401dfa94d490f3260e1cc483b5fdfc42e12c07f"
+    },
+    {
+      "path": "tools/sotn-pack/tools/extract_subweapons.py",
+      "bytes": 11316,
+      "sha256": "4074656cfe2d07fb7fdfaabf4b8b1535c22d5a2dad534936f453e1790f3bce37"
+    },
+    {
+      "path": "tools/sotn-pack/tools/fix-sfx-pitch-half.py",
+      "bytes": 4498,
+      "sha256": "586c3fdebf9f9567730174f4c45cd7d149796cbad68db343c5928210cba68d1d"
+    },
+    {
+      "path": "tools/sotn-pack/tools/png_canonical.py",
+      "bytes": 2450,
+      "sha256": "9e4b2a5dd97f7009e24e9d61d68d8f61a796728a4dbce71325e37adf9f5ac098"
+    },
+    {
+      "path": "tools/sotn-pack/tools/psx_iso.py",
+      "bytes": 3970,
+      "sha256": "14cd0050f9a1046bee35a7bb8a3850b3c0caac5b1182d55b5503a6298dfc9a0b"
+    },
+    {
+      "path": "tools/sotn-pack/tools/rebuild-assets.cjs",
+      "bytes": 10908,
+      "sha256": "c2a7f4369ba337581534f6c64bf9682e5299df040001eb48491c017b8df20e07"
+    },
+    {
+      "path": "tools/sotn-pack/tools/verify-assets.cjs",
+      "bytes": 5515,
+      "sha256": "e25d3bcb2b6d374cad7c50f9ee99f34207a11fd59a11606da900b1b3da0325e5"
+    },
+    {
+      "path": "tools/sotn-pack/tools/verify-bundle.cjs",
+      "bytes": 4865,
+      "sha256": "fbe683aeac2d36b9080db18d38ee38a9546ce5d9b0d715b0544baaf9af9ee085"
+    },
+    {
+      "path": "tools/sotn-pack/tools/verify-disc-overlays.py",
+      "bytes": 5303,
+      "sha256": "318806ca466706b144f3acf754e5d4d1f8b28d0e8bac011abe8e92a1d599b6d0"
+    },
+    {
+      "path": "tools/sotn-pack/tools/verify-player-sprites.cjs",
+      "bytes": 5913,
+      "sha256": "71723031cd0b955be40d0f81c10f65953cb92edd8e7327e0169ac79e53a49c30"
+    },
+    {
+      "path": "tools/sotn-pack/tools/verify-whip-fire-sprites.cjs",
+      "bytes": 16396,
+      "sha256": "ff93eb0c0673cf3fea105187f37e397aa780c366323aa9f5561058ac3b6cba49"
+    },
+    {
+      "path": "VERSION",
+      "bytes": 7,
+      "sha256": "74c8dcd895e1272a4276c6ceba0b4a0a8d97ff7b1ac9119b8f7a78685e5c45b1"
+    }
+  ]
+}

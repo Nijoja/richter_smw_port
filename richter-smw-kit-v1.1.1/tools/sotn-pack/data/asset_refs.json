@@ -1,0 +1,1425 @@
+{
+  "schemaVersion": 1,
+  "source": "runtime/engine.js",
+  "manifest": "data/assets.json",
+  "note": "One record per .png-bearing line in engine.js (Select-String source of truth = 77 lines). Table/array members are individual records sharing a logicalId; resolvedPaths enumerates every concrete path that expression (or its table) can produce. Comment-only references are classified too. Artefact mentions with no manifest entry (e.g. *_psx50.png, proj_crash_cross_column_48x1.png) are documented in ASSET_MAP.md and intentionally not placed in resolvedPaths.",
+  "unresolved": [],
+  "records": [
+    {
+      "line": 13,
+      "expression": "// N5 fade: E54 trail pages are native constant-alpha darkening (319C4.c:2020,2028,2035 PCOL=unk7E, CLUT 0x19D a=127 constant, RGB*=unk7E/128, eff alpha 127/255~0.498 every age). V11 multiplied baked a=127 by globalAlpha=trailAlpha/0x80 (double-fade). Solved copy selects one of 7 pre-darkened bakes proj_bible_page_unk7e_{60,58,50,48,40,38,30}.png (RGB*=unk7E/128, a=127) by trailAlpha and draws with globalAlpha=1. No fetch; Image src only, file:// safe (no readback).",
+      "kind": "literal",
+      "logicalId": "bible_page_bake",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page_unk7e_60.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_58.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_50.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_48.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_40.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_38.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_30.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 27,
+      "expression": "// C4-1 primW sync: hcSync copies E013 ent.prims[0] extents (primW/primTop/primH/primLeft) so the :4164 column branch fires; branch now draws the 48x1 column tile (proj_crash_cross_column.png == crash_cross_img_data, white core 0xE318) at primLeft, NOT the beam sprite, no 96px clamp. White wash f228-245 comes free from step-4 overdraw (right-left>0xF8, 248px stretched tile); post-death fade hold is C4-5 below.",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_column.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 29,
+      "expression": "// C4-2 split E013/E012 sprites: ENT_CRASH_CROSS (13, root) draws only the stretched tile; ENT_CRASH_CROSS_BEAM (12) draws only the 46-quad GT4 raster. PROJECTILE_SPRITES[12] (96x160 proj_crash_cross_beam.png) is no longer reached for either entity (both draw branches `continue` before the generic sprite path).",
+      "kind": "literal",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_beam.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 45,
+      "expression": "//   Opaque bakes: correct direct transposes are dagger_rot_*_opaque.png in this",
+      "kind": "table",
+      "logicalId": "dagger_rot",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/dagger_rot_tiplef_1ab_opaque.png",
+        "assets/subweapon_sprites/dagger_rot_tiplef_1ac_opaque.png",
+        "assets/subweapon_sprites/dagger_rot_tipright_1ab_opaque.png",
+        "assets/subweapon_sprites/dagger_rot_tipright_1ac_opaque.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 355,
+      "expression": "[PL_W_DAGGER]: { file: \"proj_dagger.png\", w: 24, h: 8 }, // C1: 24x8 drawn size only; rotation/CLUT via DAGGER_ROT_FILES (no rotate:\"dagger\").",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_dagger.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 356,
+      "expression": "[PL_W_AXE]: { file: \"proj_axe_red.png\", filePurple: \"proj_axe_purple.png\", w: 22, h: 42, rotate: \"angleBase\" },",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_axe_red.png",
+        "assets/subweapon_sprites/proj_axe_purple.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 357,
+      "expression": "[PL_W_HOLYWATER]: { file: \"proj_vial.png\", w: 8, h: 8 },",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_vial.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 358,
+      "expression": "11: { file: \"proj_flame.png\", w: 16, gt4Prim: true }, // N3 E008: 4-quad GT4 prim raster (drawHolyWaterPrims); no billboard/cycle/h — w16 is the quad width (pl_subweapon_holywater.c:558-565)",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_flame.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 359,
+      "expression": "[PL_W_CROSS]: { file: \"proj_cross.png\", fileDim: \"proj_cross_1b1.png\", w: 24, h: 24, rotate: \"angle\" }, // N4-cross CV2: file=0x1B0 bake (byte-identical to proj_cross_1b0.png / existing proj_cross.png); fileDim=0x1B1 bake. Swap by ((tick>>1)&1), root only (:348-352). 0x1B1 is dim-blue, NOT white.",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_cross.png",
+        "assets/subweapon_sprites/proj_cross_1b1.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 360,
+      "expression": "104: { files: [\"proj_cross_spark_b0_1b0.png\", \"proj_cross_spark_b1_1b0.png\", \"proj_cross_spark_b2_1b0.png\", \"proj_cross_spark_b3_1b0.png\", \"proj_cross_spark_b4_1b0.png\", \"proj_cross_spark_b5_1b0.png\"], file: \"proj_cross_spark_b0_1b0.png\", w: 12, h: 12 }, // N4-cross CV3: E04 GT4 (func_80169C10, tpage 0x1A solid 0x1B0). files=b0..b5 uv rows; drawn 12x12 (b0<3) / 8x8 (b0>=3) via crossSparkFile (func_8015FDB0 offset 6/4). Generic timer cycle bypassed in draw().",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_cross_spark_b0_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b1_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b2_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b3_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b4_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b5_1b0.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 361,
+      "expression": "106: { file: \"proj_cross_trail.png\", w: 24, h: 24, rotate: \"angle\" }, // N4-cross CV4: E06 dim silhouette, solid 0x1B0 (byte-identical to proj_cross_trail_1b0.png; 144px single idx13 (65,148,255)). trail_1b1 (16,74,180) is comparison-only and MUST NOT be drawn (:422).",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_cross_trail.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 363,
+      "expression": "[PL_W_BIBLE]: { file: \"proj_bible.png\", w: 16, h: 24 },",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 364,
+      "expression": "154: { file: \"proj_bible_page.png\", w: 16, h: 16 }, // bible trail page E54 (GT4 tpage 0x1C clut 0x19D, 100+54 synthetic wid)",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 365,
+      "expression": "[PL_W_STOPWATCH]: { file: \"proj_stopwatch.png\", w: 16, h: 24, custom: \"stopwatch\" }, // E55 custom draw (rotated/offset body + digits/strip); file kept for loadProj, draw() bypasses generic path",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_stopwatch.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 370,
+      "expression": "20: { file: \"proj_crash_axe.png\", filePurple: \"proj_axe_purple.png\", w: 22, h: 42, rotate: \"angleBase\" }, // spiral axe (C2 SOLVED P0: repointed at existing identical bakes EEE…(red) + 90A…(purple) since proj_crash_axe_red/purple.png absent; P0 copy of crash pair into assets/ keeps crash names explicit at merge — see SOLVED.md)",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_axe.png",
+        "assets/subweapon_sprites/proj_axe_purple.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 371,
+      "expression": "21: { file: \"proj_dagger.png\", w: 24, h: 8 }, // thousand edge (C1: same 24x8 dagger bakes as PL_W_DAGGER).",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_dagger.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 372,
+      "expression": "12: { file: \"proj_crash_cross_beam.png\", w: 96, h: 160 }, // C4 SOLVED: E012 beam ONLY (split from E013). Unreached for ENT_CRASH_CROSS_BEAM (46-quad GT4 branch in draw() `continue`s first) and never for ENT_CRASH_CROSS (stretched-column branch `continue`s first). Kept as a named fallback / atlas reference; the old shared-sprite entanglement (both entities drawing this 96x160 stamp) is removed.",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_beam.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 373,
+      "expression": "26: { file: \"proj_crash_bible.png\", w: 16, h: 24 }, // bible crash book",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_bible.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 375,
+      "expression": "24: { files: [\"proj_vibhuti_crash_cloud_f1.png\", \"proj_vibhuti_crash_cloud.png\", \"proj_vibhuti_crash_cloud_f3.png\", \"proj_vibhuti_crash_cloud_f4.png\", \"proj_vibhuti_crash_cloud_f5.png\", \"proj_vibhuti_crash_cloud_f6.png\", \"proj_vibhuti_crash_cloud_f7.png\", \"proj_vibhuti_crash_cloud_f8.png\", \"proj_vibhuti_crash_cloud_f9.png\", \"proj_vibhuti_crash_cloud_f10.png\", \"proj_vibhuti_crash_cloud_f11.png\", \"proj_vibhuti_crash_cloud_f12.png\", \"proj_vibhuti_crash_cloud_f13.png\"], file: \"proj_vibhuti_crash_cloud.png\", w: 40, h: 32, cycle: 3 }, // vibhuti crash clouds (PL_W_CRASH_VIBHUTI 24)",
+      "kind": "table",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f1.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f3.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f4.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f5.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f6.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f7.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f8.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f9.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f10.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f11.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f12.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f13.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 393,
+      "expression": "0x1AD: \"proj_crash_cross_beam_64x104_1ad.png\",",
+      "kind": "table",
+      "logicalId": "crash_cross_beam_atlas",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1ad.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 394,
+      "expression": "0x1AE: \"proj_crash_cross_beam_64x104_1ae.png\",",
+      "kind": "table",
+      "logicalId": "crash_cross_beam_atlas",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1ae.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 395,
+      "expression": "0x1AF: \"proj_crash_cross_beam_64x104_1af.png\",",
+      "kind": "table",
+      "logicalId": "crash_cross_beam_atlas",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1af.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 403,
+      "expression": "\"proj_crash_cross_particle_b0_1b0.png\", \"proj_crash_cross_particle_b1_1b0.png\",",
+      "kind": "table",
+      "logicalId": "crash_cross_particle",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_particle_b0_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b1_1b0.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 404,
+      "expression": "\"proj_crash_cross_particle_b2_1b0.png\", \"proj_crash_cross_particle_b3_1b0.png\",",
+      "kind": "table",
+      "logicalId": "crash_cross_particle",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_particle_b2_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b3_1b0.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 405,
+      "expression": "\"proj_crash_cross_particle_b4_1b0.png\", \"proj_crash_cross_particle_b5_1b0.png\",",
+      "kind": "table",
+      "logicalId": "crash_cross_particle",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_particle_b4_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b5_1b0.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 439,
+      "expression": "// GPU does not force 50% blending; *_psx50.png (alpha 127) is an extractor artefact.",
+      "kind": "literal",
+      "logicalId": "dagger_psx_artefact",
+      "pattern": null,
+      "resolvedPaths": [],
+      "replacement": null
+    },
+    {
+      "line": 442,
+      "expression": "tipLeftAb: \"dagger_rot_tiplef_1ab_opaque.png\",",
+      "kind": "table",
+      "logicalId": "dagger_rot",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/dagger_rot_tiplef_1ab_opaque.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 443,
+      "expression": "tipLeftAc: \"dagger_rot_tiplef_1ac_opaque.png\",",
+      "kind": "table",
+      "logicalId": "dagger_rot",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/dagger_rot_tiplef_1ac_opaque.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 444,
+      "expression": "tipRightAb: \"dagger_rot_tipright_1ab_opaque.png\",",
+      "kind": "table",
+      "logicalId": "dagger_rot",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/dagger_rot_tipright_1ab_opaque.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 445,
+      "expression": "tipRightAc: \"dagger_rot_tipright_1ac_opaque.png\",",
+      "kind": "table",
+      "logicalId": "dagger_rot",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/dagger_rot_tipright_1ac_opaque.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 467,
+      "expression": "const CROSS_SPARK_FILES = [\"proj_cross_spark_b0_1b0.png\", \"proj_cross_spark_b1_1b0.png\", \"proj_cross_spark_b2_1b0.png\", \"proj_cross_spark_b3_1b0.png\", \"proj_cross_spark_b4_1b0.png\", \"proj_cross_spark_b5_1b0.png\"];",
+      "kind": "table",
+      "logicalId": "cross_spark",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_cross_spark_b0_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b1_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b2_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b3_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b4_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b5_1b0.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 483,
+      "expression": "// assets/subweapon_sprites/ alongside proj_bible_page.png (file://: Image src only,",
+      "kind": "literal",
+      "logicalId": "bible_page_bake",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 486,
+      "expression": "\"proj_bible_page_unk7e_60.png\", // 0x60=96 newest",
+      "kind": "table",
+      "logicalId": "bible_page_bake",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page_unk7e_60.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 487,
+      "expression": "\"proj_bible_page_unk7e_58.png\", // 0x58=88",
+      "kind": "table",
+      "logicalId": "bible_page_bake",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page_unk7e_58.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 488,
+      "expression": "\"proj_bible_page_unk7e_50.png\", // 0x50=80",
+      "kind": "table",
+      "logicalId": "bible_page_bake",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page_unk7e_50.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 489,
+      "expression": "\"proj_bible_page_unk7e_48.png\", // 0x48=72",
+      "kind": "table",
+      "logicalId": "bible_page_bake",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page_unk7e_48.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 490,
+      "expression": "\"proj_bible_page_unk7e_40.png\", // 0x40=64",
+      "kind": "table",
+      "logicalId": "bible_page_bake",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page_unk7e_40.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 491,
+      "expression": "\"proj_bible_page_unk7e_38.png\", // 0x38=56",
+      "kind": "table",
+      "logicalId": "bible_page_bake",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page_unk7e_38.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 492,
+      "expression": "\"proj_bible_page_unk7e_30.png\", // 0x30=48 oldest",
+      "kind": "table",
+      "logicalId": "bible_page_bake",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page_unk7e_30.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 967,
+      "expression": "// (poses, proj_cross.png, ...) taints the canvas and getImageData then",
+      "kind": "literal",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_cross.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 3014,
+      "expression": "// Sheet x inside proj_stopwatch_digits.png (104x9, page-8 rect [24,64,104,9]).",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_stopwatch_digits.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 3933,
+      "expression": "//   ../../poses/pose_NNN_bodyonly.png -> <richter>/poses/pose_NNN_bodyonly.png",
+      "kind": "template",
+      "logicalId": "pose",
+      "pattern": "assets/poses/pose_{n:03d}_bodyonly.png",
+      "resolvedPaths": [
+        "assets/poses/pose_001_bodyonly.png",
+        "assets/poses/pose_002_bodyonly.png",
+        "assets/poses/pose_003_bodyonly.png",
+        "assets/poses/pose_004_bodyonly.png",
+        "assets/poses/pose_005_bodyonly.png",
+        "assets/poses/pose_006_bodyonly.png",
+        "assets/poses/pose_007_bodyonly.png",
+        "assets/poses/pose_008_bodyonly.png",
+        "assets/poses/pose_009_bodyonly.png",
+        "assets/poses/pose_010_bodyonly.png",
+        "assets/poses/pose_011_bodyonly.png",
+        "assets/poses/pose_012_bodyonly.png",
+        "assets/poses/pose_013_bodyonly.png",
+        "assets/poses/pose_014_bodyonly.png",
+        "assets/poses/pose_015_bodyonly.png",
+        "assets/poses/pose_016_bodyonly.png",
+        "assets/poses/pose_017_bodyonly.png",
+        "assets/poses/pose_018_bodyonly.png",
+        "assets/poses/pose_019_bodyonly.png",
+        "assets/poses/pose_020_bodyonly.png",
+        "assets/poses/pose_021_bodyonly.png",
+        "assets/poses/pose_022_bodyonly.png",
+        "assets/poses/pose_023_bodyonly.png",
+        "assets/poses/pose_024_bodyonly.png",
+        "assets/poses/pose_025_bodyonly.png",
+        "assets/poses/pose_026_bodyonly.png",
+        "assets/poses/pose_027_bodyonly.png",
+        "assets/poses/pose_028_bodyonly.png",
+        "assets/poses/pose_029_bodyonly.png",
+        "assets/poses/pose_030_bodyonly.png",
+        "assets/poses/pose_031_bodyonly.png",
+        "assets/poses/pose_032_bodyonly.png",
+        "assets/poses/pose_033_bodyonly.png",
+        "assets/poses/pose_034_bodyonly.png",
+        "assets/poses/pose_035_bodyonly.png",
+        "assets/poses/pose_036_bodyonly.png",
+        "assets/poses/pose_037_bodyonly.png",
+        "assets/poses/pose_038_bodyonly.png",
+        "assets/poses/pose_039_bodyonly.png",
+        "assets/poses/pose_040_bodyonly.png",
+        "assets/poses/pose_041_bodyonly.png",
+        "assets/poses/pose_042_bodyonly.png",
+        "assets/poses/pose_043_bodyonly.png",
+        "assets/poses/pose_044_bodyonly.png",
+        "assets/poses/pose_045_bodyonly.png",
+        "assets/poses/pose_046_bodyonly.png",
+        "assets/poses/pose_047_bodyonly.png",
+        "assets/poses/pose_048_bodyonly.png",
+        "assets/poses/pose_049_bodyonly.png",
+        "assets/poses/pose_050_bodyonly.png",
+        "assets/poses/pose_051_bodyonly.png",
+        "assets/poses/pose_052_bodyonly.png",
+        "assets/poses/pose_053_bodyonly.png",
+        "assets/poses/pose_054_bodyonly.png",
+        "assets/poses/pose_055_bodyonly.png",
+        "assets/poses/pose_056_bodyonly.png",
+        "assets/poses/pose_057_bodyonly.png",
+        "assets/poses/pose_058_bodyonly.png",
+        "assets/poses/pose_059_bodyonly.png",
+        "assets/poses/pose_060_bodyonly.png",
+        "assets/poses/pose_061_bodyonly.png",
+        "assets/poses/pose_062_bodyonly.png",
+        "assets/poses/pose_063_bodyonly.png",
+        "assets/poses/pose_064_bodyonly.png",
+        "assets/poses/pose_065_bodyonly.png",
+        "assets/poses/pose_066_bodyonly.png",
+        "assets/poses/pose_067_bodyonly.png",
+        "assets/poses/pose_068_bodyonly.png",
+        "assets/poses/pose_069_bodyonly.png",
+        "assets/poses/pose_070_bodyonly.png",
+        "assets/poses/pose_071_bodyonly.png",
+        "assets/poses/pose_072_bodyonly.png",
+        "assets/poses/pose_073_bodyonly.png",
+        "assets/poses/pose_074_bodyonly.png",
+        "assets/poses/pose_075_bodyonly.png",
+        "assets/poses/pose_076_bodyonly.png",
+        "assets/poses/pose_077_bodyonly.png",
+        "assets/poses/pose_078_bodyonly.png",
+        "assets/poses/pose_079_bodyonly.png",
+        "assets/poses/pose_080_bodyonly.png",
+        "assets/poses/pose_081_bodyonly.png",
+        "assets/poses/pose_082_bodyonly.png",
+        "assets/poses/pose_083_bodyonly.png",
+        "assets/poses/pose_084_bodyonly.png",
+        "assets/poses/pose_085_bodyonly.png",
+        "assets/poses/pose_086_bodyonly.png",
+        "assets/poses/pose_087_bodyonly.png",
+        "assets/poses/pose_088_bodyonly.png",
+        "assets/poses/pose_089_bodyonly.png",
+        "assets/poses/pose_090_bodyonly.png",
+        "assets/poses/pose_091_bodyonly.png",
+        "assets/poses/pose_092_bodyonly.png",
+        "assets/poses/pose_093_bodyonly.png",
+        "assets/poses/pose_094_bodyonly.png",
+        "assets/poses/pose_095_bodyonly.png",
+        "assets/poses/pose_096_bodyonly.png",
+        "assets/poses/pose_097_bodyonly.png",
+        "assets/poses/pose_098_bodyonly.png",
+        "assets/poses/pose_099_bodyonly.png",
+        "assets/poses/pose_100_bodyonly.png",
+        "assets/poses/pose_101_bodyonly.png",
+        "assets/poses/pose_102_bodyonly.png",
+        "assets/poses/pose_103_bodyonly.png",
+        "assets/poses/pose_104_bodyonly.png",
+        "assets/poses/pose_105_bodyonly.png",
+        "assets/poses/pose_106_bodyonly.png",
+        "assets/poses/pose_107_bodyonly.png",
+        "assets/poses/pose_108_bodyonly.png",
+        "assets/poses/pose_109_bodyonly.png",
+        "assets/poses/pose_110_bodyonly.png",
+        "assets/poses/pose_111_bodyonly.png",
+        "assets/poses/pose_112_bodyonly.png",
+        "assets/poses/pose_113_bodyonly.png",
+        "assets/poses/pose_114_bodyonly.png",
+        "assets/poses/pose_115_bodyonly.png",
+        "assets/poses/pose_116_bodyonly.png",
+        "assets/poses/pose_117_bodyonly.png",
+        "assets/poses/pose_118_bodyonly.png",
+        "assets/poses/pose_119_bodyonly.png",
+        "assets/poses/pose_120_bodyonly.png",
+        "assets/poses/pose_121_bodyonly.png",
+        "assets/poses/pose_122_bodyonly.png",
+        "assets/poses/pose_123_bodyonly.png",
+        "assets/poses/pose_124_bodyonly.png",
+        "assets/poses/pose_125_bodyonly.png",
+        "assets/poses/pose_126_bodyonly.png",
+        "assets/poses/pose_127_bodyonly.png",
+        "assets/poses/pose_128_bodyonly.png",
+        "assets/poses/pose_129_bodyonly.png",
+        "assets/poses/pose_130_bodyonly.png",
+        "assets/poses/pose_131_bodyonly.png",
+        "assets/poses/pose_132_bodyonly.png",
+        "assets/poses/pose_133_bodyonly.png",
+        "assets/poses/pose_134_bodyonly.png",
+        "assets/poses/pose_135_bodyonly.png",
+        "assets/poses/pose_136_bodyonly.png",
+        "assets/poses/pose_137_bodyonly.png",
+        "assets/poses/pose_138_bodyonly.png",
+        "assets/poses/pose_139_bodyonly.png",
+        "assets/poses/pose_140_bodyonly.png",
+        "assets/poses/pose_141_bodyonly.png",
+        "assets/poses/pose_142_bodyonly.png",
+        "assets/poses/pose_143_bodyonly.png",
+        "assets/poses/pose_144_bodyonly.png",
+        "assets/poses/pose_145_bodyonly.png",
+        "assets/poses/pose_146_bodyonly.png",
+        "assets/poses/pose_147_bodyonly.png",
+        "assets/poses/pose_148_bodyonly.png",
+        "assets/poses/pose_149_bodyonly.png",
+        "assets/poses/pose_150_bodyonly.png",
+        "assets/poses/pose_151_bodyonly.png",
+        "assets/poses/pose_152_bodyonly.png",
+        "assets/poses/pose_153_bodyonly.png",
+        "assets/poses/pose_154_bodyonly.png",
+        "assets/poses/pose_155_bodyonly.png",
+        "assets/poses/pose_156_bodyonly.png",
+        "assets/poses/pose_157_bodyonly.png",
+        "assets/poses/pose_158_bodyonly.png",
+        "assets/poses/pose_159_bodyonly.png",
+        "assets/poses/pose_160_bodyonly.png",
+        "assets/poses/pose_161_bodyonly.png",
+        "assets/poses/pose_162_bodyonly.png",
+        "assets/poses/pose_163_bodyonly.png",
+        "assets/poses/pose_164_bodyonly.png",
+        "assets/poses/pose_165_bodyonly.png",
+        "assets/poses/pose_166_bodyonly.png",
+        "assets/poses/pose_167_bodyonly.png",
+        "assets/poses/pose_168_bodyonly.png",
+        "assets/poses/pose_169_bodyonly.png",
+        "assets/poses/pose_170_bodyonly.png",
+        "assets/poses/pose_171_bodyonly.png",
+        "assets/poses/pose_172_bodyonly.png",
+        "assets/poses/pose_173_bodyonly.png",
+        "assets/poses/pose_174_bodyonly.png",
+        "assets/poses/pose_175_bodyonly.png",
+        "assets/poses/pose_176_bodyonly.png",
+        "assets/poses/pose_177_bodyonly.png",
+        "assets/poses/pose_178_bodyonly.png",
+        "assets/poses/pose_179_bodyonly.png",
+        "assets/poses/pose_180_bodyonly.png",
+        "assets/poses/pose_181_bodyonly.png",
+        "assets/poses/pose_182_bodyonly.png",
+        "assets/poses/pose_183_bodyonly.png",
+        "assets/poses/pose_184_bodyonly.png",
+        "assets/poses/pose_185_bodyonly.png",
+        "assets/poses/pose_186_bodyonly.png",
+        "assets/poses/pose_187_bodyonly.png",
+        "assets/poses/pose_188_bodyonly.png",
+        "assets/poses/pose_189_bodyonly.png",
+        "assets/poses/pose_190_bodyonly.png",
+        "assets/poses/pose_191_bodyonly.png",
+        "assets/poses/pose_192_bodyonly.png",
+        "assets/poses/pose_193_bodyonly.png",
+        "assets/poses/pose_194_bodyonly.png",
+        "assets/poses/pose_195_bodyonly.png",
+        "assets/poses/pose_196_bodyonly.png",
+        "assets/poses/pose_197_bodyonly.png",
+        "assets/poses/pose_198_bodyonly.png",
+        "assets/poses/pose_199_bodyonly.png",
+        "assets/poses/pose_200_bodyonly.png",
+        "assets/poses/pose_201_bodyonly.png",
+        "assets/poses/pose_202_bodyonly.png",
+        "assets/poses/pose_203_bodyonly.png",
+        "assets/poses/pose_204_bodyonly.png",
+        "assets/poses/pose_205_bodyonly.png",
+        "assets/poses/pose_206_bodyonly.png",
+        "assets/poses/pose_207_bodyonly.png",
+        "assets/poses/pose_208_bodyonly.png",
+        "assets/poses/pose_209_bodyonly.png",
+        "assets/poses/pose_210_bodyonly.png",
+        "assets/poses/pose_211_bodyonly.png",
+        "assets/poses/pose_212_bodyonly.png"
+      ],
+      "replacement": "__ASSET.pose(n)"
+    },
+    {
+      "line": 3942,
+      "expression": "return `./assets/poses/pose_${n}_bodyonly.png`;",
+      "kind": "template",
+      "logicalId": "pose",
+      "pattern": "assets/poses/pose_{n:03d}_bodyonly.png",
+      "resolvedPaths": [
+        "assets/poses/pose_001_bodyonly.png",
+        "assets/poses/pose_002_bodyonly.png",
+        "assets/poses/pose_003_bodyonly.png",
+        "assets/poses/pose_004_bodyonly.png",
+        "assets/poses/pose_005_bodyonly.png",
+        "assets/poses/pose_006_bodyonly.png",
+        "assets/poses/pose_007_bodyonly.png",
+        "assets/poses/pose_008_bodyonly.png",
+        "assets/poses/pose_009_bodyonly.png",
+        "assets/poses/pose_010_bodyonly.png",
+        "assets/poses/pose_011_bodyonly.png",
+        "assets/poses/pose_012_bodyonly.png",
+        "assets/poses/pose_013_bodyonly.png",
+        "assets/poses/pose_014_bodyonly.png",
+        "assets/poses/pose_015_bodyonly.png",
+        "assets/poses/pose_016_bodyonly.png",
+        "assets/poses/pose_017_bodyonly.png",
+        "assets/poses/pose_018_bodyonly.png",
+        "assets/poses/pose_019_bodyonly.png",
+        "assets/poses/pose_020_bodyonly.png",
+        "assets/poses/pose_021_bodyonly.png",
+        "assets/poses/pose_022_bodyonly.png",
+        "assets/poses/pose_023_bodyonly.png",
+        "assets/poses/pose_024_bodyonly.png",
+        "assets/poses/pose_025_bodyonly.png",
+        "assets/poses/pose_026_bodyonly.png",
+        "assets/poses/pose_027_bodyonly.png",
+        "assets/poses/pose_028_bodyonly.png",
+        "assets/poses/pose_029_bodyonly.png",
+        "assets/poses/pose_030_bodyonly.png",
+        "assets/poses/pose_031_bodyonly.png",
+        "assets/poses/pose_032_bodyonly.png",
+        "assets/poses/pose_033_bodyonly.png",
+        "assets/poses/pose_034_bodyonly.png",
+        "assets/poses/pose_035_bodyonly.png",
+        "assets/poses/pose_036_bodyonly.png",
+        "assets/poses/pose_037_bodyonly.png",
+        "assets/poses/pose_038_bodyonly.png",
+        "assets/poses/pose_039_bodyonly.png",
+        "assets/poses/pose_040_bodyonly.png",
+        "assets/poses/pose_041_bodyonly.png",
+        "assets/poses/pose_042_bodyonly.png",
+        "assets/poses/pose_043_bodyonly.png",
+        "assets/poses/pose_044_bodyonly.png",
+        "assets/poses/pose_045_bodyonly.png",
+        "assets/poses/pose_046_bodyonly.png",
+        "assets/poses/pose_047_bodyonly.png",
+        "assets/poses/pose_048_bodyonly.png",
+        "assets/poses/pose_049_bodyonly.png",
+        "assets/poses/pose_050_bodyonly.png",
+        "assets/poses/pose_051_bodyonly.png",
+        "assets/poses/pose_052_bodyonly.png",
+        "assets/poses/pose_053_bodyonly.png",
+        "assets/poses/pose_054_bodyonly.png",
+        "assets/poses/pose_055_bodyonly.png",
+        "assets/poses/pose_056_bodyonly.png",
+        "assets/poses/pose_057_bodyonly.png",
+        "assets/poses/pose_058_bodyonly.png",
+        "assets/poses/pose_059_bodyonly.png",
+        "assets/poses/pose_060_bodyonly.png",
+        "assets/poses/pose_061_bodyonly.png",
+        "assets/poses/pose_062_bodyonly.png",
+        "assets/poses/pose_063_bodyonly.png",
+        "assets/poses/pose_064_bodyonly.png",
+        "assets/poses/pose_065_bodyonly.png",
+        "assets/poses/pose_066_bodyonly.png",
+        "assets/poses/pose_067_bodyonly.png",
+        "assets/poses/pose_068_bodyonly.png",
+        "assets/poses/pose_069_bodyonly.png",
+        "assets/poses/pose_070_bodyonly.png",
+        "assets/poses/pose_071_bodyonly.png",
+        "assets/poses/pose_072_bodyonly.png",
+        "assets/poses/pose_073_bodyonly.png",
+        "assets/poses/pose_074_bodyonly.png",
+        "assets/poses/pose_075_bodyonly.png",
+        "assets/poses/pose_076_bodyonly.png",
+        "assets/poses/pose_077_bodyonly.png",
+        "assets/poses/pose_078_bodyonly.png",
+        "assets/poses/pose_079_bodyonly.png",
+        "assets/poses/pose_080_bodyonly.png",
+        "assets/poses/pose_081_bodyonly.png",
+        "assets/poses/pose_082_bodyonly.png",
+        "assets/poses/pose_083_bodyonly.png",
+        "assets/poses/pose_084_bodyonly.png",
+        "assets/poses/pose_085_bodyonly.png",
+        "assets/poses/pose_086_bodyonly.png",
+        "assets/poses/pose_087_bodyonly.png",
+        "assets/poses/pose_088_bodyonly.png",
+        "assets/poses/pose_089_bodyonly.png",
+        "assets/poses/pose_090_bodyonly.png",
+        "assets/poses/pose_091_bodyonly.png",
+        "assets/poses/pose_092_bodyonly.png",
+        "assets/poses/pose_093_bodyonly.png",
+        "assets/poses/pose_094_bodyonly.png",
+        "assets/poses/pose_095_bodyonly.png",
+        "assets/poses/pose_096_bodyonly.png",
+        "assets/poses/pose_097_bodyonly.png",
+        "assets/poses/pose_098_bodyonly.png",
+        "assets/poses/pose_099_bodyonly.png",
+        "assets/poses/pose_100_bodyonly.png",
+        "assets/poses/pose_101_bodyonly.png",
+        "assets/poses/pose_102_bodyonly.png",
+        "assets/poses/pose_103_bodyonly.png",
+        "assets/poses/pose_104_bodyonly.png",
+        "assets/poses/pose_105_bodyonly.png",
+        "assets/poses/pose_106_bodyonly.png",
+        "assets/poses/pose_107_bodyonly.png",
+        "assets/poses/pose_108_bodyonly.png",
+        "assets/poses/pose_109_bodyonly.png",
+        "assets/poses/pose_110_bodyonly.png",
+        "assets/poses/pose_111_bodyonly.png",
+        "assets/poses/pose_112_bodyonly.png",
+        "assets/poses/pose_113_bodyonly.png",
+        "assets/poses/pose_114_bodyonly.png",
+        "assets/poses/pose_115_bodyonly.png",
+        "assets/poses/pose_116_bodyonly.png",
+        "assets/poses/pose_117_bodyonly.png",
+        "assets/poses/pose_118_bodyonly.png",
+        "assets/poses/pose_119_bodyonly.png",
+        "assets/poses/pose_120_bodyonly.png",
+        "assets/poses/pose_121_bodyonly.png",
+        "assets/poses/pose_122_bodyonly.png",
+        "assets/poses/pose_123_bodyonly.png",
+        "assets/poses/pose_124_bodyonly.png",
+        "assets/poses/pose_125_bodyonly.png",
+        "assets/poses/pose_126_bodyonly.png",
+        "assets/poses/pose_127_bodyonly.png",
+        "assets/poses/pose_128_bodyonly.png",
+        "assets/poses/pose_129_bodyonly.png",
+        "assets/poses/pose_130_bodyonly.png",
+        "assets/poses/pose_131_bodyonly.png",
+        "assets/poses/pose_132_bodyonly.png",
+        "assets/poses/pose_133_bodyonly.png",
+        "assets/poses/pose_134_bodyonly.png",
+        "assets/poses/pose_135_bodyonly.png",
+        "assets/poses/pose_136_bodyonly.png",
+        "assets/poses/pose_137_bodyonly.png",
+        "assets/poses/pose_138_bodyonly.png",
+        "assets/poses/pose_139_bodyonly.png",
+        "assets/poses/pose_140_bodyonly.png",
+        "assets/poses/pose_141_bodyonly.png",
+        "assets/poses/pose_142_bodyonly.png",
+        "assets/poses/pose_143_bodyonly.png",
+        "assets/poses/pose_144_bodyonly.png",
+        "assets/poses/pose_145_bodyonly.png",
+        "assets/poses/pose_146_bodyonly.png",
+        "assets/poses/pose_147_bodyonly.png",
+        "assets/poses/pose_148_bodyonly.png",
+        "assets/poses/pose_149_bodyonly.png",
+        "assets/poses/pose_150_bodyonly.png",
+        "assets/poses/pose_151_bodyonly.png",
+        "assets/poses/pose_152_bodyonly.png",
+        "assets/poses/pose_153_bodyonly.png",
+        "assets/poses/pose_154_bodyonly.png",
+        "assets/poses/pose_155_bodyonly.png",
+        "assets/poses/pose_156_bodyonly.png",
+        "assets/poses/pose_157_bodyonly.png",
+        "assets/poses/pose_158_bodyonly.png",
+        "assets/poses/pose_159_bodyonly.png",
+        "assets/poses/pose_160_bodyonly.png",
+        "assets/poses/pose_161_bodyonly.png",
+        "assets/poses/pose_162_bodyonly.png",
+        "assets/poses/pose_163_bodyonly.png",
+        "assets/poses/pose_164_bodyonly.png",
+        "assets/poses/pose_165_bodyonly.png",
+        "assets/poses/pose_166_bodyonly.png",
+        "assets/poses/pose_167_bodyonly.png",
+        "assets/poses/pose_168_bodyonly.png",
+        "assets/poses/pose_169_bodyonly.png",
+        "assets/poses/pose_170_bodyonly.png",
+        "assets/poses/pose_171_bodyonly.png",
+        "assets/poses/pose_172_bodyonly.png",
+        "assets/poses/pose_173_bodyonly.png",
+        "assets/poses/pose_174_bodyonly.png",
+        "assets/poses/pose_175_bodyonly.png",
+        "assets/poses/pose_176_bodyonly.png",
+        "assets/poses/pose_177_bodyonly.png",
+        "assets/poses/pose_178_bodyonly.png",
+        "assets/poses/pose_179_bodyonly.png",
+        "assets/poses/pose_180_bodyonly.png",
+        "assets/poses/pose_181_bodyonly.png",
+        "assets/poses/pose_182_bodyonly.png",
+        "assets/poses/pose_183_bodyonly.png",
+        "assets/poses/pose_184_bodyonly.png",
+        "assets/poses/pose_185_bodyonly.png",
+        "assets/poses/pose_186_bodyonly.png",
+        "assets/poses/pose_187_bodyonly.png",
+        "assets/poses/pose_188_bodyonly.png",
+        "assets/poses/pose_189_bodyonly.png",
+        "assets/poses/pose_190_bodyonly.png",
+        "assets/poses/pose_191_bodyonly.png",
+        "assets/poses/pose_192_bodyonly.png",
+        "assets/poses/pose_193_bodyonly.png",
+        "assets/poses/pose_194_bodyonly.png",
+        "assets/poses/pose_195_bodyonly.png",
+        "assets/poses/pose_196_bodyonly.png",
+        "assets/poses/pose_197_bodyonly.png",
+        "assets/poses/pose_198_bodyonly.png",
+        "assets/poses/pose_199_bodyonly.png",
+        "assets/poses/pose_200_bodyonly.png",
+        "assets/poses/pose_201_bodyonly.png",
+        "assets/poses/pose_202_bodyonly.png",
+        "assets/poses/pose_203_bodyonly.png",
+        "assets/poses/pose_204_bodyonly.png",
+        "assets/poses/pose_205_bodyonly.png",
+        "assets/poses/pose_206_bodyonly.png",
+        "assets/poses/pose_207_bodyonly.png",
+        "assets/poses/pose_208_bodyonly.png",
+        "assets/poses/pose_209_bodyonly.png",
+        "assets/poses/pose_210_bodyonly.png",
+        "assets/poses/pose_211_bodyonly.png",
+        "assets/poses/pose_212_bodyonly.png"
+      ],
+      "replacement": "__ASSET.pose(n)"
+    },
+    {
+      "line": 3949,
+      "expression": "const WHIP_URL_30 = \"./assets/whip/bank2_pose30_p0_whip.png\";",
+      "kind": "constant",
+      "logicalId": "whip",
+      "pattern": "assets/whip/{name}",
+      "resolvedPaths": [
+        "assets/whip/bank2_pose30_p0_whip.png"
+      ],
+      "replacement": "__ASSET.whip(name)"
+    },
+    {
+      "line": 3950,
+      "expression": "const WHIP_URL_31 = \"./assets/whip/bank2_pose31_p0_whip.png\";",
+      "kind": "constant",
+      "logicalId": "whip",
+      "pattern": "assets/whip/{name}",
+      "resolvedPaths": [
+        "assets/whip/bank2_pose31_p0_whip.png"
+      ],
+      "replacement": "__ASSET.whip(name)"
+    },
+    {
+      "line": 4246,
+      "expression": "const CLOCHE_INTACT_URL = \"./assets/subweapon_sprites/cloche_pose01.png\";",
+      "kind": "constant",
+      "logicalId": "cloche_pose",
+      "pattern": "assets/subweapon_sprites/cloche_pose{n:02d}.png",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/cloche_pose01.png"
+      ],
+      "replacement": "__ASSET.cloche_pose(n)"
+    },
+    {
+      "line": 4247,
+      "expression": "const CLOCHE_BROKEN_URL = \"./assets/subweapon_sprites/cloche_pose02.png\";",
+      "kind": "constant",
+      "logicalId": "cloche_pose",
+      "pattern": "assets/subweapon_sprites/cloche_pose{n:02d}.png",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/cloche_pose02.png"
+      ],
+      "replacement": "__ASSET.cloche_pose(n)"
+    },
+    {
+      "line": 4255,
+      "expression": "im.src = \"./assets/subweapon_sprites/cloche_pose\" + String(n).padStart(2, \"0\") + \".png\";",
+      "kind": "concatenation",
+      "logicalId": "cloche_pose",
+      "pattern": "assets/subweapon_sprites/cloche_pose{n:02d}.png",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/cloche_pose03.png",
+        "assets/subweapon_sprites/cloche_pose04.png",
+        "assets/subweapon_sprites/cloche_pose05.png",
+        "assets/subweapon_sprites/cloche_pose06.png",
+        "assets/subweapon_sprites/cloche_pose07.png"
+      ],
+      "replacement": "__ASSET.cloche_pose(n)"
+    },
+    {
+      "line": 4263,
+      "expression": "im.src = \"./assets/subweapon_sprites/prize_item\" + itemId + \".png\";",
+      "kind": "concatenation",
+      "logicalId": "prize_item",
+      "pattern": "assets/subweapon_sprites/prize_item{n}.png",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/prize_item14.png",
+        "assets/subweapon_sprites/prize_item15.png",
+        "assets/subweapon_sprites/prize_item16.png",
+        "assets/subweapon_sprites/prize_item17.png",
+        "assets/subweapon_sprites/prize_item18.png",
+        "assets/subweapon_sprites/prize_item19.png",
+        "assets/subweapon_sprites/prize_item20.png",
+        "assets/subweapon_sprites/prize_item21.png",
+        "assets/subweapon_sprites/prize_item22.png"
+      ],
+      "replacement": "__ASSET.prize_item(itemId)"
+    },
+    {
+      "line": 4269,
+      "expression": "im.src = \"./assets/subweapon_sprites/falling_liquid_frame\" + n + \".png\";",
+      "kind": "concatenation",
+      "logicalId": "falling_liquid_frame",
+      "pattern": "assets/subweapon_sprites/falling_liquid_frame{n}.png",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/falling_liquid_frame01.png",
+        "assets/subweapon_sprites/falling_liquid_frame03.png",
+        "assets/subweapon_sprites/falling_liquid_frame05.png",
+        "assets/subweapon_sprites/falling_liquid_frame07.png"
+      ],
+      "replacement": "__ASSET.falling_liquid_frame(n)"
+    },
+    {
+      "line": 4312,
+      "expression": "//   E013 48x1 column tile (proj_crash_cross_column.png == extraction proj_crash_cross_column_48x1.png, byte-identical; crash_cross_img_data white core 0xE318, tpage 0x11C)",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_column.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4313,
+      "expression": "//   E012 64x104 page-16 bbox atlases per CLUT (extraction proj_crash_cross_beam_64x104_{1ad,1ae,1af}.png; _1ad == existing proj_crash_cross_beam.png)",
+      "kind": "literal",
+      "logicalId": "crash_cross_beam_atlas",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1ad.png",
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1ae.png",
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1af.png",
+        "assets/subweapon_sprites/proj_crash_cross_beam.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4314,
+      "expression": "//   E032 page-8 uv_anim rows b0..b5 at 0x1B0 (extraction proj_crash_cross_particle_b{0..5}_1b0.png)",
+      "kind": "table",
+      "logicalId": "crash_cross_particle",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_particle_b0_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b1_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b2_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b3_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b4_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b5_1b0.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4315,
+      "expression": "loadProj(\"proj_crash_cross_column.png\");",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_column.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4316,
+      "expression": "loadProj(\"proj_crash_cross_beam_64x104_1ad.png\");",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1ad.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4317,
+      "expression": "loadProj(\"proj_crash_cross_beam_64x104_1ae.png\");",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1ae.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4318,
+      "expression": "loadProj(\"proj_crash_cross_beam_64x104_1af.png\");",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1af.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4320,
+      "expression": "// N4-cross: preload root dim bake (spec.fileDim) not covered by the loop above. E06 reuses existing proj_cross_trail.png (== trail 0x1B0 bake), no new file.",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_cross_trail.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4326,
+      "expression": "//   proj_cross_1b1.png (root dim, bank 177)",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_cross_1b1.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4327,
+      "expression": "//   proj_cross_spark_b0_1b0.png ... proj_cross_spark_b5_1b0.png (E04 GT4, page 8 rows, bank 176)",
+      "kind": "table",
+      "logicalId": "cross_spark",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_cross_spark_b0_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b1_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b2_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b3_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b4_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b5_1b0.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4328,
+      "expression": "// proj_cross.png (bright) and proj_cross_trail.png (dim) already exist there and are byte-identical to the 0x1B0 bakes.",
+      "kind": "literal",
+      "logicalId": "projectile_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_cross.png",
+        "assets/subweapon_sprites/proj_cross_trail.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4330,
+      "expression": "loadProj(\"proj_stopwatch_circle.png\");",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_stopwatch_circle.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4333,
+      "expression": "// into assets/subweapon_sprites/ alongside proj_dagger.png.",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_dagger.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4338,
+      "expression": "loadProj(\"proj_stopwatch_digits.png\"); // N6 digit sheet 104x9 (clut 0x186); body tile comes via PROJECTILE_SPRITES",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_stopwatch_digits.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4351,
+      "expression": "loadProj(\"proj_sparkle.png\");",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_sparkle.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4352,
+      "expression": "loadProj(\"proj_bible_page.png\");",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4354,
+      "expression": "// Kept proj_bible_page.png preload for fallback/audit; draw() now selects by trailAlpha.",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible_page.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4356,
+      "expression": "loadProj(\"proj_crash_bible_page.png\");",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_bible_page.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4814,
+      "expression": "// proj_*.png). The colored rect below is only the fallback",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_agunea.png",
+        "assets/subweapon_sprites/proj_agunea_lightning.png",
+        "assets/subweapon_sprites/proj_agunea_shot.png",
+        "assets/subweapon_sprites/proj_axe.png",
+        "assets/subweapon_sprites/proj_axe_purple.png",
+        "assets/subweapon_sprites/proj_axe_red.png",
+        "assets/subweapon_sprites/proj_bible.png",
+        "assets/subweapon_sprites/proj_bible_page.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_30.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_38.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_40.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_48.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_50.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_58.png",
+        "assets/subweapon_sprites/proj_bible_page_unk7e_60.png",
+        "assets/subweapon_sprites/proj_crash_axe.png",
+        "assets/subweapon_sprites/proj_crash_bible.png",
+        "assets/subweapon_sprites/proj_crash_bible_beam.png",
+        "assets/subweapon_sprites/proj_crash_bible_page.png",
+        "assets/subweapon_sprites/proj_crash_cross_beam.png",
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1ad.png",
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1ae.png",
+        "assets/subweapon_sprites/proj_crash_cross_beam_64x104_1af.png",
+        "assets/subweapon_sprites/proj_crash_cross_beam_tile.png",
+        "assets/subweapon_sprites/proj_crash_cross_column.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b0_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b1_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b2_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b3_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b4_1b0.png",
+        "assets/subweapon_sprites/proj_crash_cross_particle_b5_1b0.png",
+        "assets/subweapon_sprites/proj_crash_rebound.png",
+        "assets/subweapon_sprites/proj_crash_vibhuti_tiles.png",
+        "assets/subweapon_sprites/proj_cross.png",
+        "assets/subweapon_sprites/proj_cross_1b1.png",
+        "assets/subweapon_sprites/proj_cross_pose2.png",
+        "assets/subweapon_sprites/proj_cross_pose3.png",
+        "assets/subweapon_sprites/proj_cross_pose4.png",
+        "assets/subweapon_sprites/proj_cross_pose5.png",
+        "assets/subweapon_sprites/proj_cross_pose6.png",
+        "assets/subweapon_sprites/proj_cross_pose7.png",
+        "assets/subweapon_sprites/proj_cross_pose8.png",
+        "assets/subweapon_sprites/proj_cross_spark_b0_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b1_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b2_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b3_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b4_1b0.png",
+        "assets/subweapon_sprites/proj_cross_spark_b5_1b0.png",
+        "assets/subweapon_sprites/proj_cross_trail.png",
+        "assets/subweapon_sprites/proj_cross_trail_pose10.png",
+        "assets/subweapon_sprites/proj_cross_trail_pose11.png",
+        "assets/subweapon_sprites/proj_cross_trail_pose12.png",
+        "assets/subweapon_sprites/proj_dagger.png",
+        "assets/subweapon_sprites/proj_flame.png",
+        "assets/subweapon_sprites/proj_flame_1.png",
+        "assets/subweapon_sprites/proj_flame_2.png",
+        "assets/subweapon_sprites/proj_flame_3.png",
+        "assets/subweapon_sprites/proj_flame_4.png",
+        "assets/subweapon_sprites/proj_flame_5.png",
+        "assets/subweapon_sprites/proj_flame_6.png",
+        "assets/subweapon_sprites/proj_flame_7.png",
+        "assets/subweapon_sprites/proj_flash.png",
+        "assets/subweapon_sprites/proj_hydrostorm.png",
+        "assets/subweapon_sprites/proj_rebound.png",
+        "assets/subweapon_sprites/proj_sparkle.png",
+        "assets/subweapon_sprites/proj_stopwatch.png",
+        "assets/subweapon_sprites/proj_stopwatch_circle.png",
+        "assets/subweapon_sprites/proj_stopwatch_digits.png",
+        "assets/subweapon_sprites/proj_vial.png",
+        "assets/subweapon_sprites/proj_vibhuti.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f1.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f10.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f11.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f11_part1.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f12.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f13.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f3.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f4.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f5.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f6.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f7.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f8.png",
+        "assets/subweapon_sprites/proj_vibhuti_crash_cloud_f9.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4911,
+      "expression": "// step-4 left/right). NOT proj_crash_cross_beam.png, NOT clamped to",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_beam.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 4916,
+      "expression": "const im = projImgs[\"proj_crash_cross_column.png\"];",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_cross_column.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 5094,
+      "expression": "// never a baked proj_stopwatch_circle.png disc. y offsets by cameraY",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_stopwatch_circle.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 5164,
+      "expression": "const im = projImgs[\"proj_stopwatch.png\"];",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_stopwatch.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 5178,
+      "expression": "const dim = projImgs[\"proj_stopwatch_digits.png\"];",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_stopwatch_digits.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 5194,
+      "expression": "const pim = projImgs[\"proj_crash_bible_page.png\"];",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_bible_page.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 5217,
+      "expression": "// with NO texture/UV: never the 8x8 proj_crash_bible_beam.png. `continue`",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_crash_bible_beam.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    },
+    {
+      "line": 5636,
+      "expression": "const bim = projImgs[\"proj_bible.png\"];",
+      "kind": "literal",
+      "logicalId": "subweapon_sprite",
+      "pattern": "assets/subweapon_sprites/{name}",
+      "resolvedPaths": [
+        "assets/subweapon_sprites/proj_bible.png"
+      ],
+      "replacement": "__ASSET.subweapon_sprite(name)"
+    }
+  ]
+}
