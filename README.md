@@ -1,3 +1,5 @@
+AI (specifically Deepseek v4.1 Flash 1017 & 1214) assisted in this project.
+
 # Richter SMW Port
 
 Source-only, bring-your-own-media **Windows + Linux** kit that builds a playable Richter Belmont in *Super Mario World* port from your own copies of *Castlevania: Symphony of the Night* (USA, Track 1) and *Super Mario World* (USA).
