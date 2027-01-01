@@ -8,3 +8,6 @@
 *.lib binary
 *.a binary
 *.o binary
+# Kit trees are byte-identical to the release ZIP (manifest.json pins hashes;
+# never normalize line endings inside a kit folder). Keep this rule last.
+richter-smw-kit-*/** -text
