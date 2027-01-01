@@ -10,7 +10,7 @@ Source-only, bring-your-own-media **Windows + Linux** kit that builds a playable
 
 - **Release:** [Releases](https://github.com/Nijoja/richter_smw_port/releases/latest) — `richter-smw-kit-v1.1.3.zip`
 - **Direct ZIP in repo:** [`richter-smw-kit-v1.1.3.zip`](richter-smw-kit-v1.1.3.zip)
-- **SHA-256:** `b7e034bb651c29506c49405f960d1e4e582dc80f56e61844d1dca4791549e9bf` (4,434,595 bytes)
+- **SHA-256:** `dee6f3471cb5e8f57ae35c673b31b5aa22120d37644047f0ea4099d144487890` (4,434,632 bytes)
 - **Source tree:** [`richter-smw-kit-v1.1.3/`](richter-smw-kit-v1.1.3/) — same contents as the ZIP
 
 ## Quick start
@@ -55,7 +55,7 @@ v1.1.3 is a Linux extraction fix on top of v1.1.2. **No game-code changes; Windo
 
 ### Known limitations / pending
 
-- **Linux desktop runtime is newly added in v1.1.x** and still needs its first full playthrough on a real Linux desktop. Compile/link was verified against SDL2 2.0.14 and 2.26.5; v1.1.3's zlib-ng PNG byte difference was reproduced and passed in full Windows pipeline runs (both 241-file and all-363-PNG cases). The real Linux extraction/build/play run is still pending.
+- **Linux desktop runtime is newly added in v1.1.x.** With v1.1.3, SotN extraction (including the zlib-ng PNG pixel verification), generation, native build and `run/` promotion completed on a real Fedora desktop; compile/link was also verified against SDL2 2.0.14 and 2.26.5. A full playthrough on a real Linux desktop is still pending.
 - Inherited gameplay edge cases remain open/unretested: Grab Block layer-2 / screen-edge / boss-room / no-free-sprite-slot cases, several recent batch retests, and HUD re-extraction (not included).
 - No macOS or non-x86_64 build support.
 

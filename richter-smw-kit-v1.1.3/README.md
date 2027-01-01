@@ -201,12 +201,12 @@ the schema (phases `pre`/`with`/`post`, argv arrays, placeholders).
   `--strict`: `7ba32d74…b0ccf1`). Linux `smw` is built with your distro
   compiler and SDL2, so its ELF hash varies by toolchain and is recorded (not
   pinned) in `run/kit-build.json`.
-- Linux support is new in v1.1.x. The Linux build has been compile/link
-  verified against SDL2 2.0.14 and 2.26.5; v1.1.3 also simulates the
-  zlib-ng PNG byte difference in a full Windows pipeline run. A complete
-  playthrough on a real Linux desktop (including the full extraction and
-  build) is still pending. Please report what you hit through whichever
-  channel you received the kit from.
+- Linux support is new in v1.1.x. On a real Fedora desktop, v1.1.3
+  completed SotN extraction (including the zlib-ng PNG pixel verification),
+  generation, the native build and promotion of `run/`. The Linux build was
+  also compile/link verified against SDL2 2.0.14 and 2.26.5. A complete
+  playthrough on a real Linux desktop is still pending. Please report what
+  you hit through whichever channel you received the kit from.
 - No macOS or non-x86_64 support in this version.
 
 ## Legal / licensing

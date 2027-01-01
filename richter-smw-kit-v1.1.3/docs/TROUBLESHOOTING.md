@@ -110,7 +110,8 @@ does not use the bundled Windows TCC/SDL2.
   digest, or corrupt PNG still fails. The `PASS assets ...` line reports how
   many PNGs were pixel-identical instead of byte-identical.
 - `v1.1.2` had no fix for this; upgrading to v1.1.3 is required on such
-  distros. If you still see a PNG failure with v1.1.3, attach
+  distros. v1.1.3 extraction and build are confirmed working on a real
+  Fedora desktop. If you still see a PNG failure with v1.1.3, attach
   `work/logs/extract.log` and your distro/zlib version (`python3 -c
   "import zlib; print(zlib.ZLIB_VERSION, zlib.ZLIB_RUNTIME_VERSION)"`).
 
