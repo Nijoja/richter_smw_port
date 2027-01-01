@@ -1,6 +1,9 @@
 # Provenance — where everything comes from
 
-v1.1.1 is a **source-only, bring-your-own-media** kit for Windows and Linux.
+v1.1.2 is a **source-only, bring-your-own-media** kit for Windows and Linux.
+v1.1.2 changes only input detection/diagnostics (`tools/forge.py`) and docs;
+game sources, generated files, asset pins, and the Windows batch-33
+`smw.exe` pin are unchanged from v1.1.1.
 This page maps every artifact that appears after setup back to its source, so
 you can verify the boundary yourself.
 
@@ -25,7 +28,7 @@ you can verify the boundary yourself.
 
 | Artifact | Produced by | From |
 |---|---|---|
-| `work/sotn-pack/` (pack + `assets/`, `data/`) | `node tools/sotn-pack/tools/rebuild-assets.cjs --disc-only --no-bundle` | **Your** SotN USA Track 1 `.bin` (pinned SHA-256 in `tools/expected/artifacts.json`: `ce01203a…d8d7c`, 538,655,040 bytes; mismatch = warning) |
+| `work/sotn-pack/` (pack + `assets/`, `data/`) | `node tools/sotn-pack/tools/rebuild-assets.cjs --disc-only --no-bundle` | **Your** SotN USA disc dump: Track 1 `.bin` (or the Track 1 data track auto-selected from `.cue` + `.bin` files, or a cooked `.iso`). Pinned Track 1 SHA-256 in `tools/expected/artifacts.json`: `ce01203a…d8d7c`, 538,655,040 bytes; mismatch = warning |
 | 30 × `sfx_0x<ID>.wav` | Copied from `<pack>/assets/sfx_samples/` and validated per-file | Your extracted pack (`tools/expected/sfx_ids.json`) |
 | `rich_agunea_math_tables.h`, `gte_exact_tables.h` | `tools/gen/gen_engine_tables.py` (first — others depend on it) | Your pack + `tools/ref/hud-demo-engine.js` |
 | `richter_atlas.c/.h`, `richter_anim.c/.h`, `richter_combat.c/.h` | `build_atlas.py` / `build_anim.py` / `combat_emit.py` (unwrapped `.c`; pipeline wraps in `#ifdef RICHTER_PORT … #endif`, 47 bytes) | Your pack (+ engine for combat) |
@@ -35,7 +38,7 @@ you can verify the boundary yourself.
 | `rich_holy_extra_art.c/.h` | `gen_holy_extra_art.py` | Your pack |
 | `run-stage/smw.sfc` | Normalized copy of your ROM (512-byte copier header stripped if present) | Your SMW ROM (pinned: 524,288 bytes, SHA-1 `6b47bb75d16514b6a476aa0c73a683a2a4c18765`) |
 | `run-stage/smw_assets.dat` | `python assets/restool.py -r smw.sfc` (cwd = run-stage) | Your ROM (pinned SHA-256 `86274eb4…cc6b6e`) |
-| `run-stage/smw.exe` (Windows) | `build_port.bat port` (bundled TCC + SDL2) | Generated sources + `game/src` (v1.1.1 damage-rule fix in `game/src/smw_00.c`; pinned batch-33 SHA-256 `7ba32d74…b0ccf1`; `--strict` makes a mismatch fatal, default warns) |
+| `run-stage/smw.exe` (Windows) | `build_port.bat port` (bundled TCC + SDL2) | Generated sources + `game/src` (v1.1.1 damage-rule fix in `game/src/smw_00.c`, unchanged in v1.1.2; pinned batch-33 SHA-256 `7ba32d74…b0ccf1`; `--strict` makes a mismatch fatal, default warns) |
 | `run-stage/smw` (Linux) | `build_port.sh port` (system C compiler + system SDL2 >= 2.0.14) | Generated sources; ELF hash varies by distro/toolchain and is recorded in `run/kit-build.json` but not pinned |
 | `run/kit-build.json`, `run/SHA256SUMS.txt` | Written by `forge.py` at promote time | Build record for your `run/` (`platform`, `exe`, hashes) |
 

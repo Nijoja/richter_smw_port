@@ -85,25 +85,64 @@ does not use the bundled Windows TCC/SDL2.
   PipeWire/Pulse compatibility). Make sure the session is running and has an
   audio output device available.
 
-## Wrong ROM
+## Wrong ROM / "my ROM is a .cue" / PlayStation BIOS
 
-- Setup requires the **USA** SMW ROM. After stripping an optional 512-byte
-  copier header the image must be exactly 524,288 bytes with SHA-1
-  `6b47bb75d16514b6a476aa0c73a683a2a4c18765`. A hacked/translated/EU ROM or a
-  `.smc` with extra junk fails this check on purpose (`restool` would reject
-  it too). `--allow-any-rom` downgrades this to a warning for experiments.
-- Multiple ROMs in `inputs/`: only one `.sfc`/`.smc` is auto-detected; pass
-  `--rom PATH` explicitly.
+- The SMW ROM is a **Super Nintendo** file: `.sfc` or `.smc`. After
+  stripping an optional 512-byte copier header the image must be exactly
+  524,288 bytes with SHA-1 `6b47bb75d16514b6a476aa0c73a683a2a4c18765`. A
+  hacked/translated/EU ROM or a `.smc` with extra junk fails this check on
+  purpose (`restool` would reject it too). `--allow-any-rom` downgrades
+  size/hash mismatches to a warning for experiments.
+- A `.cue` or `.bin` is **not** a Super Mario World ROM. `.cue`/`.bin`
+  files belong to the PlayStation SotN disc side (`inputs/` or `--disc`).
+  `SCPH1001.BIN` (512 KiB) is a PlayStation BIOS and is **not needed by
+  this kit at all**. If setup says `no .sfc/.smc ROM found in inputs/`, it
+  now lists what it found in `inputs/` and labels those files. Typical
+  fixes:
+  - You downloaded the PlayStation SotN disc (e.g. a PS1 vault page) when
+    you also needed the SNES game: use your own Super Mario World (USA)
+    SNES ROM dump (`.sfc`/`.smc`), not another `.cue`/`.bin`.
+  - The ROM is still inside a `.zip`/`.7z`/`.rar` archive: extract it and
+    put the `.sfc`/`.smc` in `inputs/` (or pass `--rom PATH`). Setup does
+    not unpack archives.
+  - The ROM has an uppercase extension (`.SFC`/`.SMC`): supported since
+    v1.1.2.
+- Passing a `.cue`/`.bin` disc image or a PlayStation BIOS to `--rom` is
+  rejected immediately with a message naming the file-role mix-up.
+- Multiple `.sfc`/`.smc` files in `inputs/`: since v1.1.2 setup selects the
+  one matching the pinned US ROM and notes what it ignored; if none matches
+  it asks for `--rom PATH`.
 
-## Wrong disc / cooked images
+## Wrong disc / multi-track dumps (.cue + Track 1/Track 2 .bin)
 
-- Use the **USA Track 1** `.bin` (raw, 2352-byte sectors, single track).
-  Pinned SHA-256: `ce01203a…d8d7c` (538,655,040 bytes). A mismatch is a
-  warning, not an automatic failure — different dumps of the same track can
-  differ — but extraction failures afterwards usually mean a cooked (2048)
-  image, a multi-track/.cue-merged image, or the wrong region/track.
-  Re-dump as raw single-track Track 1.
-- Multiple `.bin` files in `inputs/`: pass `--disc PATH` explicitly.
+- The kit needs the SotN **USA** disc's ISO 9660 data track. Two common
+  layouts work:
+  - **Single Track 1 `.bin`** — raw 2352-byte sectors (538,655,040 bytes,
+    pinned SHA-256 `ce01203a…d8d7c`), or a cooked 2048-byte/sector `.iso`.
+    Raw Track 1 is what the pinned hash describes; cooked images are
+    supported by the extractor but carry a warning.
+  - **A full multi-track dump** — the `.cue` plus Track 1 data `.bin` and
+    Track 2 audio `.bin` (the common two-`.bin` dump layout). Since v1.1.2,
+    setup finds the data track by checking for the ISO 9660 `CD001` volume
+    descriptor at sector 16, ignores the audio track(s), and prints what
+    it selected and ignored. `--disc` also accepts the dump's `.cue` and
+    resolves its Track 01 image.
+- **PlayStation BIOS files (`SCPH1001.BIN` etc., 512 KiB) are not needed.**
+  They are ignored with a note if present in `inputs/`, and passing one as
+  `--disc` or `--rom` is an error explaining that no BIOS is used. You can
+  delete the BIOS from `inputs/`.
+- A single `.bin` that contains Track 1 with audio appended is also
+  recognized by its `CD001` signature; the SHA-256 pin warning is expected
+  because the file is larger than Track 1 alone. If extraction fails on
+  such a merged image, use separate Track 1 `.bin` or the `.cue` set.
+- A mismatched SHA-256 is a warning, not an automatic failure — different
+  dumps of the same track can differ — but extraction failures afterwards
+  usually mean a cooked image, a merged image the extractor cannot read, or
+  the wrong region/track. Re-dump as raw Track 1.
+- If several ISO 9660 data images are present in `inputs/`, setup asks for
+  `--disc PATH` (the Track 1 `.bin` or the `.cue` of the dump you want).
+- A `.cue` in `inputs/` is only a descriptor for the SotN disc; it is never
+  treated as the SMW ROM.
 
 ## Antivirus quarantined tcc.exe / smw.exe (Windows)
 

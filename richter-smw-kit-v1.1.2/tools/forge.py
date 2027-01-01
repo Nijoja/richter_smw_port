@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXPECTED_DIR = ROOT / "tools" / "expected"
 VERSION_FILE = ROOT / "VERSION"
-KIT_VERSION = VERSION_FILE.read_text(encoding="utf-8").strip() if VERSION_FILE.exists() else "1.1.1"
+KIT_VERSION = VERSION_FILE.read_text(encoding="utf-8").strip() if VERSION_FILE.exists() else "1.1.2"
 
 IS_WINDOWS = os.name == "nt"
 IS_LINUX = sys.platform.startswith("linux")
@@ -312,30 +312,324 @@ def terminate_pid(pid: int, grace: float = 3.0) -> None:
 
 
 # ---------------------------------------------------------------- inputs
+ROM_SUFFIXES = (".sfc", ".smc")
+DISC_IMAGE_SUFFIXES = (".bin", ".iso", ".img")
+ARCHIVE_SUFFIXES = (".zip", ".7z", ".rar")
+PSX_BIOS_BYTES = 512 * 1024
+PINNED_ROM_BYTES = 524288
+PINNED_ROM_SHA1 = "6b47bb75d16514b6a476aa0c73a683a2a4c18765"
+
+
+def _suffix(p: Path) -> str:
+    return p.suffix.lower()
+
+
+def _list_inputs(inputs: Path) -> list[Path]:
+    try:
+        return sorted((p for p in inputs.iterdir() if p.is_file()), key=lambda p: p.name.casefold())
+    except OSError:
+        return []
+
+
+def _looks_like_psx_bios(p: Path) -> bool:
+    """True for a 512 KiB PlayStation BIOS ROM (e.g. SCPH1001.BIN); never needed by this kit."""
+    try:
+        if p.stat().st_size != PSX_BIOS_BYTES:
+            return False
+        if re.match(r"^scph\d+", p.name, re.I):
+            return True
+        with p.open("rb") as f:
+            head = f.read(256)
+        return b"Sony Computer Entertainment" in head
+    except OSError:
+        return False
+
+
+def detect_disc_track(p: Path) -> str | None:
+    """Return 'raw2352' or 'cooked2048' if p has an ISO9660 PVD at sector 16, else None."""
+    try:
+        size = p.stat().st_size
+        if size < 17 * 2048:
+            return None
+        with p.open("rb") as f:
+            if size % 2352 == 0:
+                f.seek(16 * 2352 + 24)
+                pvd = f.read(2048)
+                if len(pvd) >= 6 and pvd[0] == 1 and pvd[1:6] == b"CD001":
+                    return "raw2352"
+            if size % 2048 == 0:
+                f.seek(16 * 2048)
+                pvd = f.read(2048)
+                if len(pvd) >= 6 and pvd[0] == 1 and pvd[1:6] == b"CD001":
+                    return "cooked2048"
+    except OSError:
+        return None
+    return None
+
+
+def parse_cue(cue: Path) -> dict:
+    """Parse a CDRWIN .cue enough to find the Track 01 image and referenced audio tracks.
+
+    Returns {"track1": Path|None, "track1_mode": str|None, "files": [(num, mode, Path)],
+    "audio": [Path]}. Referenced paths are resolved relative to the .cue directory.
+    """
+    out = {"track1": None, "track1_mode": None, "files": [], "audio": []}
+    try:
+        text = cue.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return out
+    current = None
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        m = re.match(r'^FILE\s+(?:"([^"]+)"|(\S+))(?:\s+(\S+))?', line, re.I)
+        if m:
+            name = m.group(1) or m.group(2)
+            current = cue.parent / name
+            continue
+        m = re.match(r'^TRACK\s+(\d+)\s+(\S+)', line, re.I)
+        if m and current is not None:
+            num = int(m.group(1))
+            mode = m.group(2).upper()
+            out["files"].append((num, mode, current))
+            if num == 1:
+                out["track1"] = current
+                out["track1_mode"] = mode
+            elif mode.startswith("AUDIO"):
+                out["audio"].append(current)
+    return out
+
+
+def _validate_rom_identity(p: Path) -> tuple[bool, str]:
+    """Return (matches pinned US SMW ROM, detail). Reads only 512 KiB-class files."""
+    try:
+        size = p.stat().st_size
+    except OSError as e:
+        return False, str(e)
+    if size not in (PINNED_ROM_BYTES, PINNED_ROM_BYTES + 512):
+        return False, f"{size} bytes"
+    try:
+        data = p.read_bytes()
+    except OSError as e:
+        return False, str(e)
+    norm, _stripped = normalize_rom_bytes(data)
+    sha1 = hashlib.sha1(norm).hexdigest()
+    return (len(norm) == PINNED_ROM_BYTES and sha1.lower() == PINNED_ROM_SHA1), sha1
+
+
+def _resolve_disc_arg(p: Path, notes: list[str]) -> tuple[Path | None, str | None]:
+    if not p.exists():
+        return p, None  # preflight reports the missing path
+    if _suffix(p) == ".cue":
+        cue = parse_cue(p)
+        t1 = cue.get("track1")
+        if t1 is None:
+            return None, (f"--disc {p} is a .cue file, but it declares no Track 01 image; "
+                          "pass the Track 1 .bin directly instead")
+        if not t1.exists():
+            return None, (f"--disc {p} points Track 01 at {t1}, which does not exist; keep the .cue and its "
+                          ".bin files together, or pass the Track 1 .bin directly instead")
+        notes.append(f"--disc {p.name}: using Track 01 image {t1.name}")
+        return t1.resolve(), None
+    return p, None
+
+
+def _auto_detect_disc(inputs: Path, notes: list[str]) -> tuple[Path | None, str | None]:
+    if not inputs.is_dir():
+        return None, (f"inputs/ folder not found at {inputs}; create it and drop your SotN disc dump there "
+                      "(Track 1 .bin, or the .cue + .bin set), or pass --disc PATH")
+    files = _list_inputs(inputs)
+    cues = [p for p in files if _suffix(p) == ".cue"]
+    imgs = [p for p in files if _suffix(p) in DISC_IMAGE_SUFFIXES]
+
+    cue_audio: set[Path] = set()
+    cue_t1s: list[tuple[Path, Path | None]] = []
+    for c in cues:
+        info = parse_cue(c)
+        cue_t1s.append((c, info["track1"]))
+        cue_audio.update(p.resolve() for p in info["audio"])
+
+    # Inspect image files in inputs/ and any Track 01 images referenced by a .cue (even in a subfolder).
+    candidates: list[Path] = []
+    seen: set[Path] = set()
+    for p in imgs:
+        rp = p.resolve()
+        if rp not in seen:
+            seen.add(rp)
+            candidates.append(p)
+    for _c, t1 in cue_t1s:
+        if t1 is not None and t1.exists():
+            rp = t1.resolve()
+            if rp not in seen:
+                seen.add(rp)
+                candidates.append(t1)
+
+    data: list[Path] = []
+    fmt_by_path: dict[Path, str] = {}
+    bios: list[Path] = []
+    other: list[Path] = []
+    for p in candidates:
+        fmt = detect_disc_track(p)
+        if fmt:
+            data.append(p)
+            fmt_by_path[p.resolve()] = fmt
+        elif _looks_like_psx_bios(p):
+            bios.append(p)
+        else:
+            other.append(p)
+
+    chosen: Path | None = None
+    if len(data) == 1:
+        chosen = data[0]
+    elif len(data) > 1:
+        # Multiple data images: a .cue naming exactly one of them as Track 01 disambiguates.
+        hits: set[Path] = set()
+        data_resolved = {p.resolve() for p in data}
+        for _c, t1 in cue_t1s:
+            if t1 is not None and t1.resolve() in data_resolved:
+                hits.add(t1.resolve())
+        if len(hits) == 1:
+            chosen = next(p for p in data if p.resolve() in hits)
+        else:
+            names = ", ".join(p.name for p in data)
+            return None, (f"multiple SotN data images found in inputs/ ({names}); pass --disc with the Track 1 .bin "
+                          "or the .cue from the dump you want to use")
+
+    if chosen is None:
+        if not candidates:
+            if cues:
+                names = ", ".join(c.name for c in cues)
+                return None, (f"found .cue file(s) in inputs/ ({names}) but no Track 1 image; copy the whole dump "
+                              "(the .cue and all .bin tracks; a subfolder also works) into inputs/, or pass --disc .cue")
+            return None, ("no SotN disc image found in inputs/ (drop the SotN USA disc dump there: the Track 1 .bin, "
+                          "or the .cue + .bin set, or pass --disc PATH)")
+        bits: list[str] = []
+        if bios:
+            bits.append("PlayStation BIOS " + ", ".join(f"{p.name} (not used by this kit; remove it)" for p in bios))
+        if other:
+            labels = []
+            for p in other:
+                try:
+                    sz = p.stat().st_size
+                except OSError:
+                    sz = 0
+                if p.resolve() in cue_audio:
+                    labels.append(f"{p.name} (audio track - ignored)")
+                elif sz % 2352 == 0 or sz % 2048 == 0:
+                    labels.append(f"{p.name} (audio/non-data track - ignored)")
+                else:
+                    labels.append(f"{p.name} (not a CD image)")
+            bits.append(", ".join(labels))
+        detail = ("; ".join(bits) + ". ") if bits else ""
+        return None, (detail + "no ISO9660 data track (CD001 signature at sector 16) was found in inputs/. "
+                      "You need the SotN (USA) disc dump: the Track 1 .bin (the largest .bin), or the .cue + Track 1 "
+                      "+ Track 2 .bin files from the same dump. A PlayStation BIOS (SCPH1001.BIN) is not needed.")
+
+    fmt = fmt_by_path.get(chosen.resolve(), "?")
+    notes.append(f"disc: using data track {chosen.name} ({fmt})")
+    ignored: list[str] = []
+    for p in other:
+        if p.resolve() == chosen.resolve():
+            continue
+        if p.resolve() in cue_audio:
+            ignored.append(f"{p.name} (audio track, ignored)")
+        else:
+            ignored.append(f"{p.name} (not a data track, ignored)")
+    for b in bios:
+        ignored.append(f"{b.name} (PlayStation BIOS - not used by this kit, ignored)")
+    if ignored:
+        notes.append("disc: ignoring " + "; ".join(ignored))
+    return chosen, None
+
+
+def _resolve_rom_arg(p: Path) -> tuple[Path | None, str | None]:
+    if not p.exists():
+        return p, None  # preflight reports the missing path
+    suf = _suffix(p)
+    if suf in ROM_SUFFIXES:
+        return p, None
+    if suf == ".cue":
+        return None, (f"--rom {p} is a .cue file (CD-image descriptor for the SotN PlayStation disc), not the Super "
+                      "Mario World ROM. The SMW ROM is a Super NES .sfc/.smc file (512 KiB); the .cue belongs with "
+                      "the SotN disc inputs (inputs/ or --disc), not --rom.")
+    if _looks_like_psx_bios(p):
+        return None, (f"--rom {p} is a 512 KiB PlayStation BIOS image (e.g. SCPH1001.BIN), not the SMW ROM. "
+                      "This kit does not need a PlayStation BIOS.")
+    if suf in (".bin", ".iso", ".img", ".chd", ".mdf", ".ccd"):
+        return None, (f"--rom {p} is a disc image, not a Super Mario World ROM. The SMW ROM is a Super NES "
+                      ".sfc/.smc file (512 KiB); SotN disc files go in inputs/ or --disc, not --rom.")
+    if suf in ARCHIVE_SUFFIXES:
+        return None, f"--rom {p} is an archive; extract it first and pass the .sfc/.smc inside."
+    return p, None
+
+
+def _auto_detect_rom(inputs: Path, notes: list[str]) -> tuple[Path | None, str | None]:
+    files = _list_inputs(inputs)
+    roms = [p for p in files if _suffix(p) in ROM_SUFFIXES]
+    if len(roms) == 1:
+        notes.append(f"ROM: using {roms[0].name}")
+        return roms[0], None
+    if len(roms) > 1:
+        matches = [p for p in roms if _validate_rom_identity(p)[0]]
+        if len(matches) == 1:
+            ignored = ", ".join(p.name for p in roms if p != matches[0])
+            notes.append(f"ROM: using {matches[0].name} (matches the pinned SMW USA ROM; ignoring {ignored})")
+            return matches[0], None
+        names = ", ".join(p.name for p in roms)
+        return None, (f"multiple .sfc/.smc ROMs found in inputs/ ({names}); pass --rom PATH with the Super Mario "
+                      "World (USA) ROM")
+
+    # Zero ROMs: name what is present so a disc image / BIOS in the ROM slot is obvious.
+    desc: list[str] = []
+    for p in files:
+        suf = _suffix(p)
+        low = p.name.casefold()
+        if low in ("readme.txt", "readme.md", "readme") or p.name.startswith("."):
+            continue
+        if suf == ".cue":
+            desc.append(f"{p.name} (SotN CD-image descriptor - not a SNES ROM)")
+        elif suf in DISC_IMAGE_SUFFIXES or suf in (".chd", ".mdf", ".ccd"):
+            if detect_disc_track(p):
+                desc.append(f"{p.name} (SotN disc data track)")
+            elif _looks_like_psx_bios(p):
+                desc.append(f"{p.name} (PlayStation BIOS - not used by this kit)")
+            else:
+                desc.append(f"{p.name} (CD/audio track - not a SNES ROM)")
+        elif suf in ARCHIVE_SUFFIXES:
+            desc.append(f"{p.name} (archive - extract it first)")
+        else:
+            desc.append(f"{p.name} (unrecognized file)")
+    msg = ("no .sfc/.smc ROM found in inputs/: the Super Mario World (USA) SNES ROM is required "
+           "(.sfc or .smc, 524,288 bytes; 524,800 with a 512-byte copier header). "
+           "PlayStation .cue/.bin disc files and SCPH1001.BIN (BIOS) are NOT the SMW ROM.")
+    if desc:
+        msg += "\n  inputs/ has: " + "; ".join(desc[:12]) + (" ..." if len(desc) > 12 else "")
+    msg += ("\n  Put the extracted Super Mario World (USA) .sfc/.smc in inputs/ "
+            "(or pass --rom PATH) and run setup again.")
+    return None, msg
+
+
 def auto_detect_inputs(root: Path, disc_arg, rom_arg):
-    """Return (disc, rom, error_str_or_None)."""
+    """Resolve disc + ROM paths. Returns (disc, rom, error_str_or_None, notes)."""
     inputs = root / "inputs"
-    disc = Path(disc_arg).resolve() if disc_arg else None
-    rom = Path(rom_arg).resolve() if rom_arg else None
-    if disc is None:
-        cand = sorted(inputs.glob("*.bin")) if inputs.is_dir() else []
-        if len(cand) == 1:
-            disc = cand[0]
-        elif len(cand) == 0:
-            return None, rom, "no .bin disc found in inputs/ (drop your SotN USA Track 1 .bin there, or pass --disc PATH)"
-        else:
-            return None, rom, "multiple .bin files in inputs/; pass --disc explicitly: " + ", ".join(str(c) for c in cand)
-    if rom is None:
-        cand = []
-        if inputs.is_dir():
-            cand = sorted(inputs.glob("*.sfc")) + sorted(inputs.glob("*.smc"))
-        if len(cand) == 1:
-            rom = cand[0]
-        elif len(cand) == 0:
-            return disc, None, "no .sfc/.smc ROM found in inputs/ (drop your own SMW USA .sfc/.smc there, or pass --rom PATH)"
-        else:
-            return disc, None, "multiple ROMs in inputs/; pass --rom explicitly: " + ", ".join(str(c) for c in cand)
-    return disc, rom, None
+    notes: list[str] = []
+    errs: list[str] = []
+    disc = None
+    rom = None
+    if disc_arg:
+        disc, e = _resolve_disc_arg(Path(disc_arg).resolve(), notes)
+    else:
+        disc, e = _auto_detect_disc(inputs, notes)
+    if e:
+        errs.append(e)
+    if rom_arg:
+        rom, e = _resolve_rom_arg(Path(rom_arg).resolve())
+    else:
+        rom, e = _auto_detect_rom(inputs, notes)
+    if e:
+        errs.append(e)
+    return disc, rom, ("\n".join(errs) if errs else None), notes
 
 
 def normalize_rom_bytes(data: bytes) -> tuple[bytes, bool]:
@@ -521,16 +815,36 @@ def preflight(root: Path, disc: Path | None, rom: Path | None,
             errors.append("no SotN disc selected (see inputs/ auto-detect)")
         elif not disc.exists():
             errors.append(f"disc not found: {disc}")
+        elif _looks_like_psx_bios(disc):
+            errors.append(f"{disc.name} is a 512 KiB PlayStation BIOS image, not the SotN game disc; this kit does "
+                          "not need a BIOS - use the Track 1 .bin or the .cue from the SotN dump")
         else:
             info["disc"] = str(disc)
-            info["disc_bytes"] = disc.stat().st_size
-            if disc.stat().st_size % 2352 != 0:
-                warnings.append("disc size is not a multiple of 2352 — a raw (2352) single-track .bin is recommended; "
-                                "cooked 2048 images may work for some extractors but the full pipeline requires raw")
-            if compute_disc_hash:
+            disc_size = disc.stat().st_size
+            info["disc_bytes"] = disc_size
+            fmt = detect_disc_track(disc)
+            if fmt is None:
+                errors.append(f"{disc.name} does not contain an ISO9660 data track (no CD001 signature at sector 16); "
+                              "it is not a usable SotN disc image (audio tracks and BIOS files cannot be used)")
+            else:
+                info["disc_format"] = fmt
+                if fmt == "cooked2048":
+                    warnings.append("disc is a cooked 2048-byte/sector image; extraction supports it, but the pinned "
+                                    "hash is for the raw 2352-byte Track 1 dump - if extraction fails, re-dump raw")
+            pinned = artifacts.get("sotn_disc") or {}
+            pinned_bytes = int(pinned.get("bytes") or 0)
+            if pinned_bytes and disc_size != pinned_bytes and fmt is not None:
+                if disc_size > pinned_bytes and disc_size % 2352 == 0:
+                    warnings.append(f"disc image is {disc_size:,} bytes vs {pinned_bytes:,} for Track 1 alone "
+                                    "(merged image with audio tracks appended?); extraction reads only the Track 1 "
+                                    "files, so this can still work")
+                else:
+                    warnings.append(f"disc image is {disc_size:,} bytes vs {pinned_bytes:,} for the pinned SotN USA "
+                                    "Track 1 dump")
+            if compute_disc_hash and fmt is not None:
                 got = sha256_file(disc)
                 info["disc_sha256"] = got
-                exp = (artifacts.get("sotn_disc") or {}).get("sha256", "")
+                exp = pinned.get("sha256", "")
                 if exp and got.lower() != exp.lower():
                     warnings.append("disc SHA-256 does not match the pinned SotN USA Track 1 image "
                                     f"(got {got}, pinned {exp}); extraction may still work if it is the same track dumped differently")
@@ -541,24 +855,42 @@ def preflight(root: Path, disc: Path | None, rom: Path | None,
         elif not rom.exists():
             errors.append(f"ROM not found: {rom}")
         else:
-            data = rom.read_bytes()
-            norm, stripped = normalize_rom_bytes(data)
+            rsize = rom.stat().st_size
+            rsuf = _suffix(rom)
             info["rom"] = str(rom)
-            info["rom_bytes"] = len(data)
-            info["rom_header_stripped"] = stripped
-            info["rom_normalized_bytes"] = len(norm)
-            sha1 = hashlib.sha1(norm).hexdigest()
-            info["rom_normalized_sha1"] = sha1
-            exp_sha1 = (artifacts.get("smw_rom_unheadered") or {}).get("sha1", "6b47bb75d16514b6a476aa0c73a683a2a4c18765")
-            if len(norm) != 524288:
-                msg = f"normalized ROM must be 524288 bytes, got {len(norm)} (headered input was {len(data)})"
-                (warnings if allow_any_rom else errors).append(msg)
-            elif sha1.lower() != exp_sha1.lower():
-                msg = (f"normalized ROM SHA-1 {sha1} != pinned US ROM {exp_sha1}; "
-                       "wrong region/dump or a hacked ROM — restool will reject it")
+            info["rom_bytes"] = rsize
+            exp_sha1 = (artifacts.get("smw_rom_unheadered") or {}).get("sha1", PINNED_ROM_SHA1)
+            if rsuf == ".cue":
+                errors.append(f"{rom.name} is a .cue CD-image descriptor (SotN disc), not a Super Mario World ROM; "
+                              "the SMW ROM is a Super NES .sfc/.smc file (512 KiB)")
+            elif _looks_like_psx_bios(rom):
+                errors.append(f"{rom.name} is a 512 KiB PlayStation BIOS image, not the SMW ROM; this kit does not "
+                              "need a BIOS")
+            elif rsuf in (".bin", ".iso", ".img", ".chd", ".mdf", ".ccd") and rsize > PINNED_ROM_BYTES + 512:
+                errors.append(f"{rom.name} is a disc image, not a Super Mario World ROM; the SMW ROM is a Super NES "
+                              ".sfc/.smc file (512 KiB)")
+            elif rsuf in ARCHIVE_SUFFIXES:
+                errors.append(f"{rom.name} is an archive; extract it and pass the .sfc/.smc inside")
+            elif rsize not in (PINNED_ROM_BYTES, PINNED_ROM_BYTES + 512):
+                msg = ("ROM must be 524288 bytes (.sfc) or 524800 bytes (.smc with 512-byte copier header); "
+                       f"got {rsize} bytes for {rom.name} - this is not a Super Mario World (USA) SNES ROM")
                 (warnings if allow_any_rom else errors).append(msg)
             else:
-                info["rom_pin"] = "MATCH"
+                data = rom.read_bytes()
+                norm, stripped = normalize_rom_bytes(data)
+                info["rom_header_stripped"] = stripped
+                info["rom_normalized_bytes"] = len(norm)
+                sha1 = hashlib.sha1(norm).hexdigest()
+                info["rom_normalized_sha1"] = sha1
+                if len(norm) != PINNED_ROM_BYTES:
+                    msg = f"normalized ROM must be 524288 bytes, got {len(norm)} (headered input was {len(data)})"
+                    (warnings if allow_any_rom else errors).append(msg)
+                elif sha1.lower() != exp_sha1.lower():
+                    msg = (f"normalized ROM SHA-1 {sha1} != pinned US ROM {exp_sha1}; "
+                           "wrong region/dump or a hacked ROM - restool will reject it")
+                    (warnings if allow_any_rom else errors).append(msg)
+                else:
+                    info["rom_pin"] = "MATCH"
 
     # refuse if this kit's built game is already running (by full image path)
     running = find_processes_for_exe(root / "run" / EXE_NAME)
@@ -612,7 +944,9 @@ def do_setup(args) -> int:
     work.mkdir(parents=True, exist_ok=True)
     work_logs.mkdir(parents=True, exist_ok=True)
 
-    disc, rom, derr = auto_detect_inputs(root, args.disc, args.rom)
+    disc, rom, derr, notes = auto_detect_inputs(root, args.disc, args.rom)
+    for n in notes:
+        rep(f"inputs: {n}")
     if derr:
         rep.err(derr)
         rep(f"see log: {log_dir / 'setup.log'}")
@@ -926,14 +1260,12 @@ def do_doctor(args) -> int:
     rep = Reporter()
     rep(f"Richter SMW kit v{KIT_VERSION} doctor")
     rep(f"package root: {root}")
-    disc = Path(args.disc).resolve() if args.disc else None
-    rom = Path(args.rom).resolve() if args.rom else None
-    data = (disc, rom)
-    if disc is None or rom is None:
-        d2, r2, err = auto_detect_inputs(root, args.disc, args.rom)
-        if err:
-            rep.warn(err)
-        disc, rom = (disc or d2), (rom or r2)
+    disc, rom, derr, notes = auto_detect_inputs(root, args.disc, args.rom)
+    for n in notes:
+        rep(f"inputs: {n}")
+    if derr:
+        for line in derr.splitlines():
+            rep.warn(line.strip())
     result = preflight(root, disc, rom, allow_any_rom=args.allow_any_rom, check_inputs=True,
                        compute_disc_hash=not args.skip_disc_hash)
     print_preflight(result, rep)
@@ -1300,7 +1632,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="command")
 
     ps = sub.add_parser("setup", help="build run/ from your own disc + ROM (default)")
-    ps.add_argument("--disc", help="path to SotN USA Track 1 .bin (default: auto-detect the single .bin in inputs/)")
+    ps.add_argument("--disc", help="path to SotN USA Track 1 .bin, or a .cue from the same dump (default: auto-detect the data track in inputs/)")
     ps.add_argument("--rom", help="path to SMW USA .sfc/.smc (default: auto-detect the single ROM in inputs/)")
     ps.add_argument("--engine", help="engine.js for combat/tables (default: tools/ref/hud-demo-engine.js)")
     ps.add_argument("--clean", action="store_true", help="delete work/ before starting")
@@ -1310,8 +1642,8 @@ def build_parser() -> argparse.ArgumentParser:
     ps.add_argument("--allow-any-rom", action="store_true", help="warn (instead of failing) on ROM size/SHA-1 mismatch")
 
     pd = sub.add_parser("doctor", help="preflight only")
-    pd.add_argument("--disc")
-    pd.add_argument("--rom")
+    pd.add_argument("--disc", help="path to SotN USA Track 1 .bin, or a .cue from the same dump")
+    pd.add_argument("--rom", help="path to SMW USA .sfc/.smc")
     pd.add_argument("--game-dir")
     pd.add_argument("--allow-any-rom", action="store_true")
     pd.add_argument("--skip-disc-hash", action="store_true", help="do not SHA-256 the ~540 MB disc")

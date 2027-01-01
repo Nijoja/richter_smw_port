@@ -1,4 +1,4 @@
-RICHTER SMW KIT v1.1.1 - START HERE
+RICHTER SMW KIT v1.1.2 - START HERE
 ====================================
 Source-only Windows + Linux kit: it builds the game from YOUR OWN copies.
 Nothing to play ships in the zip - setup generates everything, then you play.
@@ -7,7 +7,11 @@ YOU NEED
   Common:
     - Python 3.11+   (one-time: python3 -m pip install -r requirements.txt)
     - Node.js 20+    (no extra npm packages needed)
-    - Your own SotN (USA) Track 1 .bin  and  SMW (USA) .sfc/.smc
+    - Your own SotN (USA) disc dump: the Track 1 .bin, OR the whole dump
+      (.cue + Track 1 .bin + Track 2 audio .bin). Audio tracks and a
+      PlayStation BIOS (SCPH1001.BIN etc.) are ignored - NO BIOS is needed.
+    - Your own SMW (USA) SNES ROM: .sfc or .smc (512 KiB; NOT a PlayStation
+      .cue/.bin disc image - extract it from any .zip/.7z archive first).
 
   Windows 10/11 (64-bit):
     - Compiler (TCC) and SDL2 are already bundled. No other installs.
@@ -23,7 +27,8 @@ YOU NEED
       (use a venv if your distro blocks system pip installs)
 
 SETUP (a few minutes)
-  1. Copy your SotN Track 1 .bin and your SMW .sfc/.smc into the inputs/ folder.
+  1. Copy your SotN dump files and your extracted SMW .sfc/.smc into inputs/.
+     Setup prints what it selected (and what it ignored).
   2. Run setup:
        Windows:  double-click setup.cmd
        Linux:    ./setup.sh      (or: sh setup.sh)

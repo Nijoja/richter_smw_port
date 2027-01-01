@@ -1,4 +1,4 @@
-# Richter SMW Kit v1.1.1 — source-only, bring-your-own-media
+# Richter SMW Kit v1.1.2 — source-only, bring-your-own-media
 
 A source-only **Windows + Linux** kit that builds a playable Richter-in-SMW
 port (`smw.exe` on Windows, `smw` on Linux) **entirely from your own game
@@ -7,11 +7,22 @@ ROM, no prebuilt executable, no prebuilt asset pack, no extracted audio or
 art. Setup extracts and generates everything locally, verifies pinned hashes,
 and only then writes `run/`.
 
-v1.1.0 added native Linux x86_64 support. v1.1.1 adds the damage-rule fix:
+v1.1.0 added native Linux x86_64 support. v1.1.1 added the damage-rule fix:
 in every room (normal, water, and boss), a hit when Richter has a subweapon
 equipped drops that subweapon (recoverable) and leaves him alive, while a hit
-with no subweapon equipped kills him. The Windows `smw.exe` is rebuilt and
-pinned as batch 33 because the source changed.
+with no subweapon equipped kills him. The Windows `smw.exe` is pinned as
+batch 33 from that release.
+
+**v1.1.2 is an input-handling and diagnostics update on top of v1.1.1 — no
+game-code changes; Windows `smw.exe` remains the pinned batch-33 build.**
+Multi-track SotN dumps (`.cue` + Track 1 data `.bin` + Track 2 audio `.bin`)
+and PlayStation BIOS files (`SCPH1001.BIN`) no longer cause an ambiguous
+"multiple .bin files" failure: setup selects the data track, ignores audio
+tracks and BIOS files, and prints what it chose. It also gives specific
+errors when a `.cue`/`.bin` disc image or BIOS was supplied where the SNES
+`.sfc`/`.smc` ROM belongs. On Windows, `setup.cmd`, `play.cmd`, `doctor.cmd`
+and `launch.cmd` now propagate the real exit code (previously a failing
+command could still exit `0`).
 
 ## Quickstart
 
@@ -19,13 +30,24 @@ pinned as batch 33 because the source changed.
    (e.g. `C:\smw-kit\` or `/home/you/smw-kit/`) — some older Windows
    toolchain pieces dislike non-ASCII paths.
 2. Drop your own media into `inputs/`:
-   - **Castlevania: Symphony of the Night (USA), Track 1 `.bin`**
-     (raw 2352-byte sectors, single track — see Troubleshooting), and
-   - **Super Mario World (USA) `.sfc` or `.smc`** (a 512-byte copier header,
-     if present, is stripped automatically).
+   - **Castlevania: Symphony of the Night (USA) disc dump** — either the
+     raw Track 1 `.bin` on its own, or the whole dump: the `.cue` plus its
+     Track 1 data `.bin` and any Track 2 audio `.bin`. Setup finds the
+     ISO 9660 data track automatically and ignores audio tracks and a
+     PlayStation BIOS (`SCPH1001.BIN` etc. — **not needed**). You can also
+     pass `--disc PATH` with a `.bin` or the dump's `.cue` (resolved to its
+     Track 01 image).
+   - **Super Mario World (USA) SNES ROM** — `.sfc` or `.smc` (524,288 bytes,
+     or 524,800 with the 512-byte copier header, which is stripped
+     automatically). This is a **Super Nintendo** file, not a PlayStation
+     `.cue`/`.bin` disc image; if it is inside a `.zip`/`.7z` archive,
+     extract it first.
 
-   Exactly one of each in `inputs/` is auto-detected; otherwise pass
-   `--disc PATH` / `--rom PATH` to the setup command.
+   Extensions are matched case-insensitively. Setup prints what it selected
+   and what it ignored. If several ROMs are in `inputs/`, the one matching
+   the pinned US ROM is used; if several disc data images are present, pass
+   `--disc` (the `.cue` or Track 1 `.bin`). `--rom PATH` overrides ROM
+   auto-detection.
 3. Install the prerequisites for your OS (below).
 4. Run setup:
    - **Windows:** double-click **`setup.cmd`** (or run it from a terminal).
@@ -152,15 +174,16 @@ that the launcher starts/stops around the game. Default is empty
 (`"companions": []`); see `launch.example.json` and `docs/LAUNCHER.md` for
 the schema (phases `pre`/`with`/`post`, argv arrays, placeholders).
 
-## Known issues / v1.1.1 status
+## Known issues / v1.1.2 status
 
-- Playable v1.1.1; not a bug-free full-parity claim. Known inherited limits:
-  Grab Block layer-2 / screen-edge / boss-room / no-free-sprite-slot cases
-  are not player-retested; several recent batch fixes are still awaiting
-  confirmation; HUD re-extraction is not included.
-- Damage-rule fix (v1.1.1) is player-pending confirmation: with a subweapon
-  equipped a hit drops it and Richter lives; with no subweapon equipped a hit
-  kills, in normal, water, and boss rooms alike.
+- Playable v1.1.2 (same game build as v1.1.1); not a bug-free full-parity
+  claim. Known inherited limits: Grab Block layer-2 / screen-edge /
+  boss-room / no-free-sprite-slot cases are not player-retested; several
+  recent batch fixes are still awaiting confirmation; HUD re-extraction is
+  not included.
+- Damage-rule fix (v1.1.1, unchanged in v1.1.2): player-confirmed; with a
+  subweapon equipped a hit drops it and Richter lives; with no subweapon
+  equipped a hit kills, in normal, water, and boss rooms alike.
 - Windows `smw.exe` is the pinned batch-33 build (SHA-256 checked by
   `--strict`: `7ba32d74…b0ccf1`). Linux `smw` is built with your distro
   compiler and SDL2, so its ELF hash varies by toolchain and is recorded (not
@@ -196,7 +219,7 @@ both games. This is not legal advice; see `docs/LEGAL_BOUNDARY.md`.
 ## Development layout (what setup does)
 
 ```
-inputs/            your .bin + .sfc/.smc (never shipped)
+inputs/            your SotN dump (Track 1 .bin, or .cue + .bin set) + SMW .sfc/.smc (never shipped)
 work/sotn-pack/    SotN pack extracted by tools/sotn-pack (node)
 work/generated/    16 generated C/H files + 30 SFX wavs, hash-verified
 work/run-stage/    pristine game/ + generated files, built here first

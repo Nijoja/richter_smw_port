@@ -2,7 +2,7 @@
 
 ## What this kit is
 
-The Richter SMW kit v1.1.1 source is distributed under the
+The Richter SMW kit v1.1.2 source is distributed under the
 **GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later)** —
 see `LICENSE`. The combined port (SMW engine + Richter behavior port) is a
 derivative work, so the combined source is under AGPL-3.0-or-later. If you

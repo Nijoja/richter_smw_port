@@ -1,6 +1,6 @@
 {
-  "kit_version": "1.1.1",
-  "generated_utc": "2026-12-31T13:19:04.053344+00:00",
+  "kit_version": "1.1.2",
+  "generated_utc": "2027-01-01T22:51:52.678912+00:00",
   "note": "Regenerate with: python tools/forge.py manifest --write",
   "files": [
     {
@@ -11,22 +11,22 @@
     {
       "path": "docs/LEGAL_BOUNDARY.md",
       "bytes": 2238,
-      "sha256": "d8d7ab122eefd8b78c0bf9b4ff22005568c88653ae96922672a89fefe12b38ca"
+      "sha256": "5ca08211927930379348928cc22c3effe67f282517c421bad8f31b9416e95b8c"
     },
     {
       "path": "docs/PROVENANCE.md",
-      "bytes": 4754,
-      "sha256": "ec3d428d54c31e105c6a2a57fa134ae8c4074a7c81144bc5f0c0a9cd03720c19"
+      "bytes": 5068,
+      "sha256": "ccf6a7f5bd6899ab4d98668240933b66cae547ef4dc9eb1b77f9a543f2c38aef"
     },
     {
       "path": "docs/TROUBLESHOOTING.md",
-      "bytes": 6959,
-      "sha256": "9e1f4554d6d94325a749ee063fbaf1d11ffcd34e62bafa7a78bf121e8e803a05"
+      "bytes": 9491,
+      "sha256": "f40b118939ba95af1b33194bcb877f1f7d8c2574dfb330471c92b75cfe7d5f4d"
     },
     {
       "path": "doctor.cmd",
-      "bytes": 512,
-      "sha256": "a36d2bca9c22b1d4be78513ec97e1ea5cadc84ebcdef7f268e868915f924f5af"
+      "bytes": 567,
+      "sha256": "6be388252287190593503492eda4a2b5327301f6548b6823f5e7245c99efd172"
     },
     {
       "path": "doctor.sh",
@@ -1940,13 +1940,13 @@
     },
     {
       "path": "inputs/README.txt",
-      "bytes": 944,
-      "sha256": "c06af46f04bec2dd8df2ea401a84e6a1d443eae13b89f9991904d2ae2161b11a"
+      "bytes": 1915,
+      "sha256": "1f520ac7e81bc9a06531cf220f009a8fd6e75ca14202ca50132fd6ef2607d3e2"
     },
     {
       "path": "launch.cmd",
-      "bytes": 421,
-      "sha256": "0f94bc8e0a56debd9e905a1056c8ceb927c948c9fb845c865dc83fedbe63a733"
+      "bytes": 538,
+      "sha256": "7f72888f8a9fd080e467bd7ad43af66fc1f235a88aaa17f4c3dccb05acb23f3d"
     },
     {
       "path": "launch.example.json",
@@ -1976,7 +1976,7 @@
     {
       "path": "LICENSES/NOTICE.md",
       "bytes": 2282,
-      "sha256": "2d3bdb08f22b7cd36ac1ae713305dd6b98e82881543330a8917e07212009ab5a"
+      "sha256": "73c621588f7aedd89689ad91354adc061d4ab2e7d94f8b21d7aacb210e631ae8"
     },
     {
       "path": "LICENSES/SDL2-zlib.txt",
@@ -2000,8 +2000,8 @@
     },
     {
       "path": "play.cmd",
-      "bytes": 571,
-      "sha256": "6cd356da9b06d9953d2c8c277b619dd32eed81516d643c5ca17cf473245654ca"
+      "bytes": 637,
+      "sha256": "ce0139ac35c7ca04839a00538a2615a14caf4a8ef2643ee11235e206b623badf"
     },
     {
       "path": "play.sh",
@@ -2010,8 +2010,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9430,
-      "sha256": "2efed4c5fcae00c83d89d6e2d5efc808787595dd5bf9f09fdf3b3f99e2688bb8"
+      "bytes": 10910,
+      "sha256": "8392b8e03395c2f3b26c1b684b314231315a0125c2e3bc30a3c9e1c4a21fe8fe"
     },
     {
       "path": "requirements.txt",
@@ -2020,8 +2020,8 @@
     },
     {
       "path": "setup.cmd",
-      "bytes": 650,
-      "sha256": "439694bc6e5d7e8a882ab55308aa053a2a54c1092dc131e605b6fa6bd2340007"
+      "bytes": 707,
+      "sha256": "8fa6dfc88ccbd93fb95916afbe13b118e7bd0ec7518af2e388d2e918d7ba606e"
     },
     {
       "path": "setup.sh",
@@ -2030,8 +2030,8 @@
     },
     {
       "path": "START-HERE.txt",
-      "bytes": 2023,
-      "sha256": "9b52aee8e3f8fa7ec3a1a67953b6aa9db59457320d070b46da223f600d2458ce"
+      "bytes": 2381,
+      "sha256": "c1bd70bf3541facb734ce9bbc10b15ae8a1e58fabaaa556a612c699de79ff76f"
     },
     {
       "path": "tools/expected/artifacts.json",
@@ -2050,8 +2050,8 @@
     },
     {
       "path": "tools/forge.py",
-      "bytes": 57980,
-      "sha256": "ca6b0d3724f5fb59f1d37565a41c769184f83d7bfb0ca1080a78498482b86b48"
+      "bytes": 72794,
+      "sha256": "3b859fa263842d90772815407ed5ad8429f9483cf57d42498ffc5382eea24f8d"
     },
     {
       "path": "tools/gen/build_anim.py",
@@ -2320,8 +2320,8 @@
     },
     {
       "path": "VERSION",
-      "bytes": 7,
-      "sha256": "74c8dcd895e1272a4276c6ceba0b4a0a8d97ff7b1ac9119b8f7a78685e5c45b1"
+      "bytes": 6,
+      "sha256": "77123b8e4bdbd54505bf6e8021527ac60281602a06fe307564532c4dba39dbca"
     }
   ]
 }
