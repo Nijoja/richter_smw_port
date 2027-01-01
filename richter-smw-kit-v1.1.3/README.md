@@ -1,4 +1,4 @@
-# Richter SMW Kit v1.1.2 — source-only, bring-your-own-media
+# Richter SMW Kit v1.1.3 — source-only, bring-your-own-media
 
 A source-only **Windows + Linux** kit that builds a playable Richter-in-SMW
 port (`smw.exe` on Windows, `smw` on Linux) **entirely from your own game
@@ -13,16 +13,26 @@ equipped drops that subweapon (recoverable) and leaves him alive, while a hit
 with no subweapon equipped kills him. The Windows `smw.exe` is pinned as
 batch 33 from that release.
 
-**v1.1.2 is an input-handling and diagnostics update on top of v1.1.1 — no
-game-code changes; Windows `smw.exe` remains the pinned batch-33 build.**
-Multi-track SotN dumps (`.cue` + Track 1 data `.bin` + Track 2 audio `.bin`)
-and PlayStation BIOS files (`SCPH1001.BIN`) no longer cause an ambiguous
-"multiple .bin files" failure: setup selects the data track, ignores audio
-tracks and BIOS files, and prints what it chose. It also gives specific
-errors when a `.cue`/`.bin` disc image or BIOS was supplied where the SNES
-`.sfc`/`.smc` ROM belongs. On Windows, `setup.cmd`, `play.cmd`, `doctor.cmd`
-and `launch.cmd` now propagate the real exit code (previously a failing
-command could still exit `0`).
+**v1.1.2** was an input-handling and diagnostics update: multi-track SotN
+dumps (`.cue` + Track 1 data `.bin` + Track 2 audio `.bin`) and PlayStation
+BIOS files (`SCPH1001.BIN`) no longer cause an ambiguous "multiple .bin
+files" failure: setup selects the data track, ignores audio tracks and BIOS
+files, and prints what it chose. It also gives specific errors when a
+`.cue`/`.bin` disc image or BIOS was supplied where the SNES `.sfc`/`.smc`
+ROM belongs, and Windows `setup.cmd`/`play.cmd`/`doctor.cmd`/`launch.cmd`
+propagate the real exit code.
+
+**v1.1.3 is a Linux extraction fix on top of v1.1.2 — no game-code changes;
+Windows `smw.exe` remains the pinned batch-33 build.** On Linux distros
+whose system zlib is zlib-ng (Fedora 40+ and others), regenerating the 241
+pose/arm/whip PNGs produces valid PNGs with the same pixels but different
+DEFLATE bytes, so v1.1.1/v1.1.2's byte-exact asset check failed with
+`FAIL size mismatch` / `FAIL sha256 mismatch` on `assets/poses/pose_*.png`
+and aborted setup. v1.1.3 verifies PNGs by decoded RGBA8 pixels
+(`data/png_rgba.json`) when the bytes differ, while still requiring
+byte-exact files whenever the recorded bytes match (all assets on
+Windows/Debian/Ubuntu, and all WAVs/binaries everywhere). Generated C/H
+pins are unchanged and still enforced.
 
 ## Quickstart
 
@@ -174,24 +184,29 @@ that the launcher starts/stops around the game. Default is empty
 (`"companions": []`); see `launch.example.json` and `docs/LAUNCHER.md` for
 the schema (phases `pre`/`with`/`post`, argv arrays, placeholders).
 
-## Known issues / v1.1.2 status
+## Known issues / v1.1.3 status
 
-- Playable v1.1.2 (same game build as v1.1.1); not a bug-free full-parity
-  claim. Known inherited limits: Grab Block layer-2 / screen-edge /
-  boss-room / no-free-sprite-slot cases are not player-retested; several
-  recent batch fixes are still awaiting confirmation; HUD re-extraction is
-  not included.
-- Damage-rule fix (v1.1.1, unchanged in v1.1.2): player-confirmed; with a
+- Playable v1.1.3 (same game build as v1.1.1/v1.1.2); not a bug-free
+  full-parity claim. Known inherited limits: Grab Block layer-2 /
+  screen-edge / boss-room / no-free-sprite-slot cases are not player-retested;
+  several recent batch fixes are still awaiting confirmation; HUD
+  re-extraction is not included.
+- Damage-rule fix (v1.1.1, unchanged since): player-confirmed; with a
   subweapon equipped a hit drops it and Richter lives; with no subweapon
   equipped a hit kills, in normal, water, and boss rooms alike.
+- PNG assets are accepted as pixel-identical when only the DEFLATE stream
+  differs (zlib vs zlib-ng); WAVs, binaries and the 16 generated C/H files
+  remain byte-pinned.
 - Windows `smw.exe` is the pinned batch-33 build (SHA-256 checked by
   `--strict`: `7ba32d74…b0ccf1`). Linux `smw` is built with your distro
   compiler and SDL2, so its ELF hash varies by toolchain and is recorded (not
   pinned) in `run/kit-build.json`.
 - Linux support is new in v1.1.x. The Linux build has been compile/link
-  verified against SDL2 2.0.14 and 2.26.5, but has not yet had a full
-  playthrough on a real Linux desktop. Please report what you hit through
-  whichever channel you received the kit from.
+  verified against SDL2 2.0.14 and 2.26.5; v1.1.3 also simulates the
+  zlib-ng PNG byte difference in a full Windows pipeline run. A complete
+  playthrough on a real Linux desktop (including the full extraction and
+  build) is still pending. Please report what you hit through whichever
+  channel you received the kit from.
 - No macOS or non-x86_64 support in this version.
 
 ## Legal / licensing

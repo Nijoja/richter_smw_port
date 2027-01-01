@@ -85,6 +85,35 @@ does not use the bundled Windows TCC/SDL2.
   PipeWire/Pulse compatibility). Make sure the session is running and has an
   audio output device available.
 
+## Linux: `FAIL size mismatch` / `FAIL sha256 mismatch` on `assets/poses/*.png` (fixed in v1.1.3)
+
+- **Symptom (v1.1.2 and earlier on Linux, e.g. Fedora 40+):** extraction
+  aborts with hundreds of lines like
+  ```
+  FAIL size mismatch: assets/poses/pose_002_bodyonly.png (recorded 976, actual 974)
+  FAIL sha256 mismatch: assets/poses/pose_001_bodyonly.png (recorded ..., actual ...)
+  FAIL assets 241/482 verified, 241 problem(s)
+  ```
+  (only the 241 pose/arm/whip PNGs; WAVs and the other PNGs pass).
+- **Cause:** the PNG deflate stream depends on the zlib implementation.
+  Fedora 40+ (and other distros that switched) use **zlib-ng** as the system
+  zlib; Python's `zlib` module (used to write those PNGs) then produces a
+  different but equally valid IDAT stream. Decoded pixels are identical, so
+  the game and generated C/H files are unaffected — only the recorded PNG
+  byte sizes/sha256 differ. v1.1.1/v1.1.2 checked PNGs byte-for-byte and
+  rejected them.
+- **Fix:** use **v1.1.3 or newer**. Its `verify-assets.cjs` still accepts
+  byte-identical PNGs (all assets on Windows/Debian/Ubuntu), and when PNG
+  bytes differ it decodes the PNG (pure Node `zlib.inflateSync`) and compares
+  the 8-bit RGBA pixels against `work/sotn-pack/data/png_rgba.json`
+  (generated from the frozen pack; hash-only). Any pixel difference, missing
+  digest, or corrupt PNG still fails. The `PASS assets ...` line reports how
+  many PNGs were pixel-identical instead of byte-identical.
+- `v1.1.2` had no fix for this; upgrading to v1.1.3 is required on such
+  distros. If you still see a PNG failure with v1.1.3, attach
+  `work/logs/extract.log` and your distro/zlib version (`python3 -c
+  "import zlib; print(zlib.ZLIB_VERSION, zlib.ZLIB_RUNTIME_VERSION)"`).
+
 ## Wrong ROM / "my ROM is a .cue" / PlayStation BIOS
 
 - The SMW ROM is a **Super Nintendo** file: `.sfc` or `.smc`. After

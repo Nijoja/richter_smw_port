@@ -1,6 +1,6 @@
 # NOTICE — bundled third-party components
 
-This kit (Richter SMW Kit v1.1.2) is distributed under AGPL-3.0-or-later
+This kit (Richter SMW Kit v1.1.3) is distributed under AGPL-3.0-or-later
 (see `../LICENSE`), except for the third-party components below, which keep
 their own licenses. This file lists what is bundled and where to read its
 license; it is an index, not legal advice.

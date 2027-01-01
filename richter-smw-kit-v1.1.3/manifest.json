@@ -1,6 +1,6 @@
 {
-  "kit_version": "1.1.2",
-  "generated_utc": "2027-01-01T22:51:52.678912+00:00",
+  "kit_version": "1.1.3",
+  "generated_utc": "2027-01-01T23:13:23.932918+00:00",
   "note": "Regenerate with: python tools/forge.py manifest --write",
   "files": [
     {
@@ -11,17 +11,17 @@
     {
       "path": "docs/LEGAL_BOUNDARY.md",
       "bytes": 2238,
-      "sha256": "5ca08211927930379348928cc22c3effe67f282517c421bad8f31b9416e95b8c"
+      "sha256": "8d6563204e5d3a0feb7de48b793b5abd6f9d328e78f27876050f21eba15a46ec"
     },
     {
       "path": "docs/PROVENANCE.md",
-      "bytes": 5068,
-      "sha256": "ccf6a7f5bd6899ab4d98668240933b66cae547ef4dc9eb1b77f9a543f2c38aef"
+      "bytes": 5904,
+      "sha256": "a87406cf60443aaacdacb2f63132dee0ea5ad3d8e1dd1f4eb22dc143a67bd770"
     },
     {
       "path": "docs/TROUBLESHOOTING.md",
-      "bytes": 9491,
-      "sha256": "f40b118939ba95af1b33194bcb877f1f7d8c2574dfb330471c92b75cfe7d5f4d"
+      "bytes": 11244,
+      "sha256": "a5fe9a24d76658e647610def245bc87149378fe3f893581f4fe6be83ca9a5218"
     },
     {
       "path": "doctor.cmd",
@@ -1976,7 +1976,7 @@
     {
       "path": "LICENSES/NOTICE.md",
       "bytes": 2282,
-      "sha256": "73c621588f7aedd89689ad91354adc061d4ab2e7d94f8b21d7aacb210e631ae8"
+      "sha256": "d1d623c6537de4c132a6c80fa2caae89a1878c3c5de9030af8ef550950356fe8"
     },
     {
       "path": "LICENSES/SDL2-zlib.txt",
@@ -2010,8 +2010,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10910,
-      "sha256": "8392b8e03395c2f3b26c1b684b314231315a0125c2e3bc30a3c9e1c4a21fe8fe"
+      "bytes": 11814,
+      "sha256": "b42208da7b161d2dee50250f9f30ca55e05c03f1cad5ece2306784a199c1f8dd"
     },
     {
       "path": "requirements.txt",
@@ -2031,7 +2031,7 @@
     {
       "path": "START-HERE.txt",
       "bytes": 2381,
-      "sha256": "c1bd70bf3541facb734ce9bbc10b15ae8a1e58fabaaa556a612c699de79ff76f"
+      "sha256": "ed96029f4b2ff8266a9701e59a42963caa80749ae4bed45db3c1fe58e9894fae"
     },
     {
       "path": "tools/expected/artifacts.json",
@@ -2051,7 +2051,7 @@
     {
       "path": "tools/forge.py",
       "bytes": 72794,
-      "sha256": "3b859fa263842d90772815407ed5ad8429f9483cf57d42498ffc5382eea24f8d"
+      "sha256": "1ae068c919d35c333c3ea62ed11e2690b9ff4db0c46b8e59183ca210076389ec"
     },
     {
       "path": "tools/gen/build_anim.py",
@@ -2147,6 +2147,11 @@
       "path": "tools/sotn-pack/data/hitboxes.json",
       "bytes": 688,
       "sha256": "f18a35c8e7af45d1c719d17e1d31e8e710c6a2ba6eb94bae70cde06e7f919aad"
+    },
+    {
+      "path": "tools/sotn-pack/data/png_rgba.json",
+      "bytes": 41038,
+      "sha256": "012114a598c480937e4b8c17be4768fb5d7636f914432d70cf6a4a3d465dcd84"
     },
     {
       "path": "tools/sotn-pack/data/spriteframes.json",
@@ -2280,8 +2285,8 @@
     },
     {
       "path": "tools/sotn-pack/tools/png_canonical.py",
-      "bytes": 2450,
-      "sha256": "9e4b2a5dd97f7009e24e9d61d68d8f61a796728a4dbce71325e37adf9f5ac098"
+      "bytes": 3060,
+      "sha256": "2ee467ce228144bc62056e8597d7095c62034a7508d9dbf3b19b47cc481714ca"
     },
     {
       "path": "tools/sotn-pack/tools/psx_iso.py",
@@ -2295,8 +2300,8 @@
     },
     {
       "path": "tools/sotn-pack/tools/verify-assets.cjs",
-      "bytes": 5515,
-      "sha256": "e25d3bcb2b6d374cad7c50f9ee99f34207a11fd59a11606da900b1b3da0325e5"
+      "bytes": 12217,
+      "sha256": "22cb5c735d8f66ef93bbf0ef3cc6d5957469e5008d3e34a5a9b024257d034260"
     },
     {
       "path": "tools/sotn-pack/tools/verify-bundle.cjs",
@@ -2321,7 +2326,7 @@
     {
       "path": "VERSION",
       "bytes": 6,
-      "sha256": "77123b8e4bdbd54505bf6e8021527ac60281602a06fe307564532c4dba39dbca"
+      "sha256": "5dae0c0a5ed3cdaa78704e25bb38d72c31018311e933283d06ed4f93360bfc6c"
     }
   ]
 }

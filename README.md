@@ -8,10 +8,10 @@ Source-only, bring-your-own-media **Windows + Linux** kit that builds a playable
 
 ## Download
 
-- **Release:** [Releases](https://github.com/Nijoja/richter_smw_port/releases/latest) — `richter-smw-kit-v1.1.2.zip`
-- **Direct ZIP in repo:** [`richter-smw-kit-v1.1.2.zip`](richter-smw-kit-v1.1.2.zip)
-- **SHA-256:** `865ce0168210369c98d0e4f9d38a8f5c2b636fa51de55fc7ba6983c4510d6904` (4,416,977 bytes)
-- **Source tree:** [`richter-smw-kit-v1.1.2/`](richter-smw-kit-v1.1.2/) — same contents as the ZIP
+- **Release:** [Releases](https://github.com/Nijoja/richter_smw_port/releases/latest) — `richter-smw-kit-v1.1.3.zip`
+- **Direct ZIP in repo:** [`richter-smw-kit-v1.1.3.zip`](richter-smw-kit-v1.1.3.zip)
+- **SHA-256:** `b7e034bb651c29506c49405f960d1e4e582dc80f56e61844d1dca4791549e9bf` (4,434,595 bytes)
+- **Source tree:** [`richter-smw-kit-v1.1.3/`](richter-smw-kit-v1.1.3/) — same contents as the ZIP
 
 ## Quick start
 
@@ -27,7 +27,7 @@ Source-only, bring-your-own-media **Windows + Linux** kit that builds a playable
    - **Windows:** `play.cmd`
    - **Linux:** `./play.sh` (or `sh play.sh`)
 
-`doctor.cmd` / `./doctor.sh` checks prerequisites, inputs, hashes, and the package manifest. The full manual is in [`richter-smw-kit-v1.1.2/README.md`](richter-smw-kit-v1.1.2/README.md); platform-specific troubleshooting and launcher docs are under [`richter-smw-kit-v1.1.2/docs/`](richter-smw-kit-v1.1.2/docs/).
+`doctor.cmd` / `./doctor.sh` checks prerequisites, inputs, hashes, and the package manifest. The full manual is in [`richter-smw-kit-v1.1.3/README.md`](richter-smw-kit-v1.1.3/README.md); platform-specific troubleshooting and launcher docs are under [`richter-smw-kit-v1.1.3/docs/`](richter-smw-kit-v1.1.3/docs/).
 
 ## Requirements
 
@@ -39,17 +39,15 @@ Source-only, bring-your-own-media **Windows + Linux** kit that builds a playable
   - Arch: `sudo pacman -S base-devel pkgconf sdl2`
   - Then: `python3 -m pip install -r requirements.txt` (use a virtual environment if your distro blocks system pip installs).
 
-## What’s in v1.1.2
+## What’s in v1.1.3
 
-v1.1.2 is an input-handling and diagnostics update on top of v1.1.1. **No game-code changes; Windows `smw.exe` remains the pinned batch-33 build from v1.1.1.**
+v1.1.3 is a Linux extraction fix on top of v1.1.2. **No game-code changes; Windows `smw.exe` remains the pinned batch-33 build from v1.1.1.**
 
-- **Multi-track SotN dumps work out of the box:** `.cue` + Track 1 data `.bin` + Track 2 audio `.bin` no longer triggers a "multiple .bin files" error. Setup identifies the ISO 9660 data track by its `CD001` volume descriptor, ignores audio tracks and PlayStation BIOS files (`SCPH1001.BIN` etc. — never needed), prints what it used and ignored, and accepts `--disc dump.cue`.
-- **Clearer wrong-file errors:** a `.cue`/`.bin` disc image or a PlayStation BIOS placed where the SMW ROM belongs gets a specific message explaining the mix-up; the "no ROM found" message lists and labels what is in `inputs/` (disc track, audio track, `.cue`, BIOS, archive, etc.). Extensions are matched case-insensitively (`.SFC`/`.SMC` work). If a ROM is still archived (`.zip`/`.7z`/`.rar`), setup says to extract it.
-- **Smarter auto-detection:** with several ROMs in `inputs/`, the one matching the pinned US ROM is chosen; with several ISO 9660 data images, setup asks for `--disc`.
-- **Windows `.cmd` exit codes:** `setup.cmd`, `play.cmd`, `doctor.cmd`, and `launch.cmd` now return the real exit code from `forge.py` (previously a failing command could still exit `0`).
+- **Linux PNG asset check fixed (zlib-ng):** on distros whose system zlib is zlib-ng (Fedora 40+ and others), regenerating the 241 pose/arm/whip PNGs produces valid PNGs with the same pixels but different DEFLATE bytes. v1.1.1/v1.1.2 compared PNG files byte-for-byte and aborted with `FAIL size mismatch` / `FAIL sha256 mismatch` on `assets/poses/pose_*.png`. v1.1.3's `verify-assets.cjs` still accepts byte-identical PNGs, and when PNG bytes differ it decodes the PNG and compares the 8-bit RGBA pixels against the new hash-only `data/png_rgba.json` manifest. Any pixel difference, missing digest, or corrupt PNG still fails. WAVs, binaries, and the 16 generated C/H files remain byte-pinned.
+- **Carried from v1.1.2:** multi-track SotN dumps (`.cue` + Track 1 data `.bin` + Track 2 audio `.bin`) work out of the box; audio tracks and PlayStation BIOS files (`SCPH1001.BIN` etc.) are ignored; `--disc dump.cue` is accepted; wrong-ROM diagnostics list and label what is in `inputs/`; extensions are case-insensitive; auto-detection picks the pinned US ROM when several ROMs exist; Windows `setup.cmd`/`play.cmd`/`doctor.cmd`/`launch.cmd` return the real exit code.
 - **Inherited from v1.1.1:** Windows + Linux support, the all-rooms damage-rule fix (hit with a subweapon equipped → drop it and survive; hit with no subweapon → lethal), deterministic pipeline, and launcher.
 
-### Build pins (v1.1.2)
+### Build pins (v1.1.3)
 
 - Windows `smw.exe`: 2,506,240 bytes, SHA-256 `7BA32D748955091A6CF27C78B2437CBDB954A1C354A387A5AC744022EFB0CCF1` (batch 33, checked by `setup --strict`)
 - `smw_assets.dat`: 880,156 bytes, SHA-256 `86274EB42561664D68710B8912294DD6D3CC84C4E4A7CBE9D26A8CA6256CC6B6`
@@ -57,12 +55,12 @@ v1.1.2 is an input-handling and diagnostics update on top of v1.1.1. **No game-c
 
 ### Known limitations / pending
 
-- **Linux desktop runtime is newly added in v1.1.x** and still needs its first full playthrough on a real Linux desktop. Compile/link was verified against SDL2 2.0.14 and 2.26.5; v1.1.2's input-handling changes were tested on Windows only so far (the Python code is platform-neutral; the `.sh` wrappers are unchanged from v1.1.1).
+- **Linux desktop runtime is newly added in v1.1.x** and still needs its first full playthrough on a real Linux desktop. Compile/link was verified against SDL2 2.0.14 and 2.26.5; v1.1.3's zlib-ng PNG byte difference was reproduced and passed in full Windows pipeline runs (both 241-file and all-363-PNG cases). The real Linux extraction/build/play run is still pending.
 - Inherited gameplay edge cases remain open/unretested: Grab Block layer-2 / screen-edge / boss-room / no-free-sprite-slot cases, several recent batch retests, and HUD re-extraction (not included).
 - No macOS or non-x86_64 build support.
 
 ## Legal / licensing
 
-The combined port is distributed under **AGPL-3.0-or-later** (see [`LICENSE`](LICENSE) and `LICENSES/`). The SMW engine portion is snesrev’s SMW decompilation/recompilation (MIT + Opus); the Richter behavior port derives from the AGPL-3.0-or-later sotn-decomp project; bundled third-party components (TCC, SDL2, gl_core, stb) retain their own licenses — see [`richter-smw-kit-v1.1.2/LICENSES/NOTICE.md`](richter-smw-kit-v1.1.2/LICENSES/NOTICE.md).
+The combined port is distributed under **AGPL-3.0-or-later** (see [`LICENSE`](LICENSE) and `LICENSES/`). The SMW engine portion is snesrev’s SMW decompilation/recompilation (MIT + Opus); the Richter behavior port derives from the AGPL-3.0-or-later sotn-decomp project; bundled third-party components (TCC, SDL2, gl_core, stb) retain their own licenses — see [`richter-smw-kit-v1.1.3/LICENSES/NOTICE.md`](richter-smw-kit-v1.1.3/LICENSES/NOTICE.md).
 
 No Nintendo or Konami game data is included. You must own legitimate copies of both games. Do not share your `inputs/`, `work/`, or `run/` folders — they contain media derived from your own copies. This project is not affiliated with or endorsed by Nintendo or Konami. This is a plain-language summary, not legal advice; see `docs/LEGAL_BOUNDARY.md` inside the kit.

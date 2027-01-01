@@ -20,6 +20,15 @@ It does not touch pixels, palettes, or chunk metadata.  All other extractors
 use plain ``Image.save`` because their live files already match the current
 Pillow encoder byte-for-byte.
 
+Cross-platform note (v1.1.3): the DEFLATE stream produced in step 2 depends on
+the zlib implementation Python links against.  CPython on Windows and on
+Debian/Ubuntu uses stock zlib and reproduces the recorded bytes; distros that
+ship zlib-ng as the system zlib (e.g. Fedora 40+) emit a different (equally
+valid) IDAT stream, so the PNG file size/sha256 can differ even though the
+decoded RGBA pixels are identical.  ``verify-assets.cjs`` therefore falls back
+to comparing decoded RGBA8 pixels against ``data/png_rgba.json`` when the PNG
+bytes differ (the generators read pixels, never the compressed bytes).
+
 Requires Pillow (tested with 12.1.1) and Python's zlib.
 """
 import io
