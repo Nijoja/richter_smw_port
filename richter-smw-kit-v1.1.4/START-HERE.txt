@@ -1,4 +1,4 @@
-RICHTER SMW KIT v1.1.3 - START HERE
+RICHTER SMW KIT v1.1.4 - START HERE
 ====================================
 Source-only Windows + Linux kit: it builds the game from YOUR OWN copies.
 Nothing to play ships in the zip - setup generates everything, then you play.

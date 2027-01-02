@@ -1,4 +1,4 @@
-# Richter SMW Kit v1.1.3 — source-only, bring-your-own-media
+# Richter SMW Kit v1.1.4 — source-only, bring-your-own-media
 
 A source-only **Windows + Linux** kit that builds a playable Richter-in-SMW
 port (`smw.exe` on Windows, `smw` on Linux) **entirely from your own game
@@ -10,8 +10,8 @@ and only then writes `run/`.
 v1.1.0 added native Linux x86_64 support. v1.1.1 added the damage-rule fix:
 in every room (normal, water, and boss), a hit when Richter has a subweapon
 equipped drops that subweapon (recoverable) and leaves him alive, while a hit
-with no subweapon equipped kills him. The Windows `smw.exe` is pinned as
-batch 33 from that release.
+with no subweapon equipped kills him. The Windows `smw.exe` was pinned as
+batch 33 for v1.1.1–v1.1.3; v1.1.4 pins batch 34.
 
 **v1.1.2** was an input-handling and diagnostics update: multi-track SotN
 dumps (`.cue` + Track 1 data `.bin` + Track 2 audio `.bin`) and PlayStation
@@ -33,6 +33,32 @@ and aborted setup. v1.1.3 verifies PNGs by decoded RGBA8 pixels
 byte-exact files whenever the recorded bytes match (all assets on
 Windows/Debian/Ubuntu, and all WAVs/binaries everywhere). Generated C/H
 pins are unchanged and still enforced.
+
+**v1.1.4 is a gameplay-fix release on top of v1.1.3 — the first game-code
+changes since v1.1.1; Windows `smw.exe` is pinned as batch 34.** Extraction,
+generation, generated-file pins, asset pins and launchers are unchanged from
+v1.1.3. Two fixes (both player-confirmed):
+- **Crouch underwater (on a surface only):** holding Down while standing on
+  a surface in water (e.g. the floor of a water room) now enters the crouch
+  stance, and crouch-whip (Down + attack) and crouch subweapon
+  (Down + Up + attack) work there. While swimming freely in open water Down
+  stays stripped (no mid-water crouch). Vanilla swim motion/collision still
+  owns movement; slide/blade dash/high jump/crash still stay off in true
+  water.
+- **Item-crash invincibility frames:** item crashes now grant the native
+  SotN invincibility window. Every crash state refreshes 16 frames per tick
+  and the pinwheel crash flashes (Hydro Storm, Bible, Stopwatch, Rebound,
+  Vibhuti, Agunea) refresh 10 while Richter is flashing, so enemy contact
+  during a crash/flash is ignored — no hurt animation, no subweapon drop,
+  no death. The crash-state refresh covers all item crashes (Flame Whip,
+  Dagger, Axe, Grand Cross, Cross, Bible, Stopwatch, Rebound, Vibhuti,
+  Agunea, Hydro Storm); the pinwheel flashes (Hydro Storm, Bible, Stopwatch,
+  Rebound, Vibhuti, Agunea) additionally refresh 10 frames per tick for as
+  long as the flash is alive, which extends the invincibility while Richter
+  is flashing. The row-2 flashes (Dagger/Axe/Grand Cross) have no extra
+  blink refresh, as in SotN. After the crash/flash ends the remaining frames
+  count down (at most 15 ticks), then the normal damage rule applies again.
+  (Native High Jump's 4-frame refresh is not included.)
 
 ## Quickstart
 
@@ -184,27 +210,35 @@ that the launcher starts/stops around the game. Default is empty
 (`"companions": []`); see `launch.example.json` and `docs/LAUNCHER.md` for
 the schema (phases `pre`/`with`/`post`, argv arrays, placeholders).
 
-## Known issues / v1.1.3 status
+## Known issues / v1.1.4 status
 
-- Playable v1.1.3 (same game build as v1.1.1/v1.1.2); not a bug-free
-  full-parity claim. Known inherited limits: Grab Block layer-2 /
-  screen-edge / boss-room / no-free-sprite-slot cases are not player-retested;
-  several recent batch fixes are still awaiting confirmation; HUD
-  re-extraction is not included.
+- Playable v1.1.4 (game build batch 34); not a bug-free full-parity claim.
+  Known inherited limits: Grab Block layer-2 / screen-edge / boss-room /
+  no-free-sprite-slot cases are not player-retested; several recent batch
+  fixes are still awaiting confirmation; HUD re-extraction is not included.
+- v1.1.4 fixes (player-confirmed): crouch underwater on a surface only
+  (while standing on a floor/platform in water: hold Down → crouch pose;
+  Down + attack → crouch-whip; Down + Up + attack → crouch subweapon; Down
+  stays stripped while swimming freely); item-crash i-frames (all crash
+  states refresh 16 frames per tick; pinwheel
+  crash flashes refresh 10 while flashing; hits during a crash/flash are
+  ignored — no hurt, no subweapon drop, no death — then the remaining frames
+  count down). Native High Jump's 4-frame refresh is not included.
 - Damage-rule fix (v1.1.1, unchanged since): player-confirmed; with a
   subweapon equipped a hit drops it and Richter lives; with no subweapon
   equipped a hit kills, in normal, water, and boss rooms alike.
 - PNG assets are accepted as pixel-identical when only the DEFLATE stream
   differs (zlib vs zlib-ng); WAVs, binaries and the 16 generated C/H files
   remain byte-pinned.
-- Windows `smw.exe` is the pinned batch-33 build (SHA-256 checked by
-  `--strict`: `7ba32d74…b0ccf1`). Linux `smw` is built with your distro
+- Windows `smw.exe` is the pinned batch-34 build (SHA-256 checked by
+  `--strict`: `592aae9c…0aedb1`). Linux `smw` is built with your distro
   compiler and SDL2, so its ELF hash varies by toolchain and is recorded (not
   pinned) in `run/kit-build.json`.
 - Linux support is new in v1.1.x. On a real Fedora desktop, v1.1.3
   completed SotN extraction (including the zlib-ng PNG pixel verification),
-  generation, the native build and promotion of `run/`. The Linux build was
-  also compile/link verified against SDL2 2.0.14 and 2.26.5. A complete
+  generation, the native build and promotion of `run/`; v1.1.4 keeps that
+  extraction/verification code unchanged. The Linux build was also
+  compile/link verified against SDL2 2.0.14 and 2.26.5. A complete
   playthrough on a real Linux desktop is still pending. Please report what
   you hit through whichever channel you received the kit from.
 - No macOS or non-x86_64 support in this version.

@@ -1,12 +1,16 @@
 # Provenance — where everything comes from
 
-v1.1.3 is a **source-only, bring-your-own-media** kit for Windows and Linux.
-v1.1.3 keeps v1.1.2's input handling and adds a Linux extraction fix: PNG
-assets whose compressed DEFLATE bytes differ by zlib implementation (stock
-zlib vs zlib-ng on Fedora 40+) are accepted when their decoded RGBA8 pixels
-match `tools/sotn-pack/data/png_rgba.json`. Game sources, generated files,
-asset pins, and the Windows batch-33 `smw.exe` pin are unchanged from
-v1.1.2/v1.1.1.
+v1.1.4 is a **source-only, bring-your-own-media** kit for Windows and Linux.
+v1.1.4 is built on v1.1.3 (Linux zlib-ng PNG pixel verification: PNG assets
+whose compressed DEFLATE bytes differ by zlib implementation are accepted
+when their decoded RGBA8 pixels match `tools/sotn-pack/data/png_rgba.json`)
+and v1.1.2's input handling. v1.1.4 changes gameplay code only:
+surface-grounded underwater crouch (water input shaping in `game/src/richter_step.c`) and
+native item-crash invincibility frames (`PL_T_INVINCIBLE` mirror in
+`game/src/richter_step.c`, `game/src/rich_blink.c`, and the Richter hit gate
+in `game/src/smw_00.c`). Extraction, generators, generated files, asset pins
+and launchers are unchanged from v1.1.3; the Windows `smw.exe` pin is now
+batch 34.
 This page maps every artifact that appears after setup back to its source, so
 you can verify the boundary yourself.
 
@@ -41,7 +45,7 @@ you can verify the boundary yourself.
 | `rich_holy_extra_art.c/.h` | `gen_holy_extra_art.py` | Your pack |
 | `run-stage/smw.sfc` | Normalized copy of your ROM (512-byte copier header stripped if present) | Your SMW ROM (pinned: 524,288 bytes, SHA-1 `6b47bb75d16514b6a476aa0c73a683a2a4c18765`) |
 | `run-stage/smw_assets.dat` | `python assets/restool.py -r smw.sfc` (cwd = run-stage) | Your ROM (pinned SHA-256 `86274eb4…cc6b6e`) |
-| `run-stage/smw.exe` (Windows) | `build_port.bat port` (bundled TCC + SDL2) | Generated sources + `game/src` (v1.1.1 damage-rule fix in `game/src/smw_00.c`, unchanged since; pinned batch-33 SHA-256 `7ba32d74…b0ccf1`; `--strict` makes a mismatch fatal, default warns) |
+| `run-stage/smw.exe` (Windows) | `build_port.bat port` (bundled TCC + SDL2) | Generated sources + `game/src` (v1.1.1 damage rule in `smw_00.c`; v1.1.4 surface-grounded underwater crouch + item-crash i-frames in `richter_step.c`, `rich_blink.c`, `smw_00.c`; pinned batch-34 SHA-256 `592aae9c…0aedb1`; `--strict` makes a mismatch fatal, default warns) |
 | `run-stage/smw` (Linux) | `build_port.sh port` (system C compiler + system SDL2 >= 2.0.14) | Generated sources; ELF hash varies by distro/toolchain and is recorded in `run/kit-build.json` but not pinned |
 | `run/kit-build.json`, `run/SHA256SUMS.txt` | Written by `forge.py` at promote time | Build record for your `run/` (`platform`, `exe`, hashes) |
 

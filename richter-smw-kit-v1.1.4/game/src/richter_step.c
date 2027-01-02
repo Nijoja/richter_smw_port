@@ -42,6 +42,7 @@
 #include "rich_whip_bridge.h"
 #include "rich_vram_pager.h"
 #include "rich_subweapon.h"
+#include "rich_blink.h"    /* RichBlink_InvincibleRefresh (PL_T_INVINCIBLE mirror) */
 #include "rich_terrain_probe.h" /* RichTerrain_TileSolid (eject probe) */
 #include "funcs.h"        /* CollInfo + GetSpriteClippingA (smw_03.c helper) */
 #include "common_rtl.h"   /* types.h + g_ram */
@@ -121,6 +122,15 @@ static uint32_t s_bossRejectLogFrame; /* P0-lite throttle (rich_boss_reject_log)
  * is the current/last tick's overlay state (draw hooks read it the way they
  * read s_owns), s_wasWater the previous gated tick's (entry/exit seeding). */
 static uint8_t s_water, s_wasWater;
+
+/* Native PL_T_INVINCIBLE mirror (pl_utils.c:192 RicSetInvincibilityFrames;
+ * pl_main.c timers loop): ticks remaining.  Refreshed to 16 by the five
+ * crash states (pl_main.c:683-690: FLAME_WHIP / HYDROSTORM / THROW_DAGGERS
+ * / SUBWPN_CRASH fall through to STAND_IN_AIR) and to 10 while an E31
+ * pinwheel blink (rows 0/7) is flashing (pl_blueprints.c:2104-2106).
+ * Decremented once per gated tick; DamagePlayer_Hurt() ignores hits for
+ * Richter while rich_step_invincible() is 1. */
+static uint8_t s_invTimer;
 
 static uint8_t s_pose, s_clip, s_state;
 /* FSM x at the start of this tick's step (post-sync), for the publish-time
@@ -1878,6 +1888,7 @@ void rich_step_level_load(void) {
     s_box_plw = prev_box_plw;
   }
   RichSub_Reset();
+  s_invTimer = 0; /* fresh level/pipe/death load starts without i-frames */
   rich_fsm_set_position(&s_fsm, x, y);
   rich_fsm_set_flat_ground(&s_fsm,
       ((int32_t)(int16_t)player_ypos + 32) << 16);
@@ -2859,6 +2870,10 @@ void rich_step_tick(void) {
 
   if (!s_ready) rich_step_reset();
 
+  /* Native timer loop (pl_main.c:426-492): PL_T_INVINCIBLE decrements once
+   * per player tick, before the hit gate and the step refresh below. */
+  if (s_invTimer > 0) s_invTimer--;
+
   /* 1. sync from SMW every frame (read-only). Hearts come from the SMW coin
    * count (authoritative currency, capped 99); spent hearts are written back
    * after the FSM + subweapon steps below. Also correct on the reset path:
@@ -3061,21 +3076,30 @@ void rich_step_tick(void) {
   }
 
   /* 5b. Water input shaping: keep the real directions for whip/brandish aim
-   * (fin_aim), but the FSM only receives attack + Up.  Jump, Down/crouch,
-   * slide and crash inputs are stripped so the grounded sandbox can never
-   * start a special move or item crash.  Facing follows the held direction
-   * exactly like HandlePlayerPhysics_Swimming (right, or left+right -> right;
-   * left-only -> left; no direction keeps the vanilla facing) while no
-   * action lock is active.
+   * (fin_aim), but the FSM only receives attack, Up and Down.  Jump, Left,
+   * Right, slide and (in true water) crash inputs are stripped so the
+   * grounded sandbox can never start a special move (specials need the
+   * Left/Right + Jump combos) or a water item crash.  Facing follows the
+   * held direction exactly like HandlePlayerPhysics_Swimming (right, or
+   * left+right -> right; left-only -> left; no direction keeps the vanilla
+   * facing) while no action lock is active.
+   * Crouch (v1.1.4): Down reaches the FSM only while vanilla says Richter
+   * is standing on a surface (player_in_air_flag == 0, the same grounded
+   * test HandlePlayerPhysics_Swimming uses for its own ducking flag).  In
+   * true water that means crouch stance, crouch-whip and crouch subweapon
+   * work on the floor/platforms, while swimming freely in open water keeps
+   * Down stripped (no mid-water crouch pose; vanilla swim physics still
+   * owns motion and collision).  The existing rich_step_water_lock()
+   * CROUCH arm draws the FSM crouch pose.  In the 0x80 (Iggy/Larry)
+   * overlay the same gate keeps an airborne crouch pose from being drawn
+   * mid-jump on the tilting platform.  Jump and Left/Right stay stripped
+   * everywhere, so slide, blade dash and high jump remain unreachable
+   * (their combos require Jump or a forward direction).
    * Phase-1 boss exception: in the 0x80 (mode-11 Iggy/Larry) overlay ONLY,
    * crash_tapped is preserved so item crashes can start on the tilting
    * platform (position resyncs from vanilla each tick and publish stays
    * off, so crash velocity writes cannot leak into tilt physics).  True
-   * water/swim keeps stripping crash; all other stripping (dirs/jump/down,
-   * so specials stay off) is unchanged in every overlay.
-   * Phase-1 crouch exception: in the 0x80 overlay ONLY, Down is
-   * preserved on vanilla-grounded ticks (see preserve below); true water
-   * keeps stripping Down. */
+   * water/swim keeps stripping crash. */
   fin_aim = fin;
   if (water) {
     if (s_fsm.unk46 == 0) {
@@ -3087,15 +3111,10 @@ void rich_step_tick(void) {
     fin.right = 0;
     fin.left_tapped = 0;
     fin.right_tapped = 0;
-    /* Phase-1 crouch preserve (0x80 Iggy/Larry overlay ONLY, like crash
-     * below): Down reaches the FSM so crouch stance + crouch-whip work
-     * on the tilting platform.  Jump/Left/Right stay stripped, so
-     * specials (blade-dash/high-jump combos, slide) stay off; publish
-     * stays off and position resyncs from vanilla each tick, so FSM
-     * crouch velocity writes cannot leak into tilt physics.  The
-     * vanilla-grounded gate prevents an airborne crouch pose from the
-     * pinned-ground sandbox.  True water keeps stripping Down. */
-    if (misc_nmito_use_flag != 0x80 || player_in_air_flag != 0) {
+    /* Crouch only on a surface: strip Down while vanilla says airborne /
+     * swimming (player_in_air_flag != 0).  Same gate for true water and
+     * the 0x80 overlay. */
+    if (player_in_air_flag != 0) {
       fin.down = 0;
       fin.down_tapped = 0;
     }
@@ -3146,6 +3165,28 @@ void rich_step_tick(void) {
   else
     s_owns = 0;
   s_prevOwned = s_owns;
+
+  /* Native PL_T_INVINCIBLE (crash i-frames): every crash state refreshes
+   * 16 frames per tick (pl_main.c:683-690, where PL_S_FLAME_WHIP /
+   * PL_S_HYDROSTORM / PL_S_THROW_DAGGERS / PL_S_SUBWPN_CRASH fall through
+   * to PL_S_STAND_IN_AIR), and the pinwheel E31 blink rows 0/7 refresh 10
+   * while flashing (pl_blueprints.c:2104-2106; RichSub_Tick ->
+   * RichBlink_Tick reports it).  RicSetInvincibilityFrames semantics: set
+   * only when the current timer is <= the new value.  Only ticks whose
+   * crash is live (owned, or the 0x80/water combat overlay) refresh, so an
+   * invisible shadow-mode crash cannot hand out real i-frames.  The timer
+   * keeps counting down after the crash exits (native tail <= 15 ticks). */
+  if (s_owns || s_water) {
+    if (s_out.state == RICH_FSM_FLAME_WHIP ||
+        s_out.state == RICH_FSM_HYDROSTORM ||
+        s_out.state == RICH_FSM_THROW_DAGGERS ||
+        s_out.state == RICH_FSM_SUBWEAPON_CRASH ||
+        s_out.state == RICH_FSM_STAND_IN_AIR) {
+      if (s_invTimer <= 16) s_invTimer = 16;
+    }
+    if (RichBlink_InvincibleRefresh() && s_invTimer <= 10)
+      s_invTimer = 10;
+  }
 
   {
     static uint8_t s_lastOwn2 = 255;
@@ -3271,6 +3312,7 @@ uint8_t rich_step_owns(void) { return s_owns; }
 uint8_t rich_step_clip(void) { return s_clip; }
 uint8_t rich_step_state(void) { return s_state; }
 uint8_t rich_step_pose(void) { return s_pose; }
+uint8_t rich_step_invincible(void) { return (uint8_t)(s_invTimer != 0u); }
 uint8_t rich_step_water(void) { return s_water; }
 uint8_t rich_step_water_lock(void) {
   /* Action locks (whip/brandish/subweapon/crash) and the Phase-1 0x80

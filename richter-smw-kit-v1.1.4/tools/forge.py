@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXPECTED_DIR = ROOT / "tools" / "expected"
 VERSION_FILE = ROOT / "VERSION"
-KIT_VERSION = VERSION_FILE.read_text(encoding="utf-8").strip() if VERSION_FILE.exists() else "1.1.3"
+KIT_VERSION = VERSION_FILE.read_text(encoding="utf-8").strip() if VERSION_FILE.exists() else "1.1.4"
 
 IS_WINDOWS = os.name == "nt"
 IS_LINUX = sys.platform.startswith("linux")
@@ -1151,14 +1151,14 @@ def do_setup(args) -> int:
         if not exe.exists():
             raise RuntimeError(f"build did not produce {EXE_NAME}")
         if IS_WINDOWS:
-            exp_exe = artifacts.get("smw_exe_batch33") or {}
+            exp_exe = artifacts.get("smw_exe_batch34") or {}
             s = stamp(exe, exp_exe)
             if s == "OK":
                 rep(f"  smw.exe: OK ({exe.stat().st_size} bytes)")
             elif strict:
                 raise RuntimeError(f"smw.exe hash mismatch (strict): {s}")
             else:
-                rep.warn(f"smw.exe hash differs from pinned batch33 build: {s} "
+                rep.warn(f"smw.exe hash differs from pinned batch34 build: {s} "
                          "(continuing; pass --strict to fail on this)")
         else:
             if exe.read_bytes()[:4] != b"\x7fELF":
@@ -1638,7 +1638,7 @@ def build_parser() -> argparse.ArgumentParser:
     ps.add_argument("--clean", action="store_true", help="delete work/ before starting")
     ps.add_argument("--reuse-extract", action="store_true", help="reuse an existing validated work/sotn-pack instead of re-extracting")
     ps.add_argument("--no-pause", action="store_true", help="do not pause at end (shim behavior is separate)")
-    ps.add_argument("--strict", action="store_true", help="Windows: fail if smw.exe differs from the pinned batch33 build (Linux: generated/asset pins are always strict)")
+    ps.add_argument("--strict", action="store_true", help="Windows: fail if smw.exe differs from the pinned batch34 build (Linux: generated/asset pins are always strict)")
     ps.add_argument("--allow-any-rom", action="store_true", help="warn (instead of failing) on ROM size/SHA-1 mismatch")
 
     pd = sub.add_parser("doctor", help="preflight only")

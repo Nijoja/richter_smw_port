@@ -6974,6 +6974,13 @@ void DamagePlayer_Hurt() {  // 00f5b7
      * normal rooms for the 16x32 collision probe, which sent every hit into
      * the vanilla powered branch below and made normal rooms a god mode. */
     if (player_current_character == 0) {
+      /* Native PL_T_INVINCIBLE (crash i-frames): while an item crash is
+       * running the crash state refreshes 16 frames per tick, and the
+       * pinwheel crash blink rows 0/7 refresh 10 while Richter is flashing
+       * (pl_main.c:683-690, pl_blueprints.c:2104-2106).  The US hit gate
+       * ignores hits while that timer is set (pl_main.c:540-541), so the
+       * hit is skipped entirely: no hurt, no subweapon drop, no death. */
+      if (rich_step_invincible()) return;
       if (player_current_item_box == 5) {
         io_sound_ch1 = 4;
         DropReservedItem();

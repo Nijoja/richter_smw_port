@@ -51,6 +51,14 @@ void RichStep_PlatNoteSnapRect(uint8_t k, int32_t clip_x, int32_t clip_w);
 uint8_t rich_step_clip(void);
 uint8_t rich_step_state(void);
 uint8_t rich_step_pose(void);
+/* 1 while the native PL_T_INVINCIBLE timer is running (crash i-frames).
+ * The five crash states (FLAME_WHIP / HYDROSTORM / THROW_DAGGERS /
+ * SUBWEAPON_CRASH / STAND_IN_AIR) refresh it to 16 frames per tick
+ * (pl_main.c:683-690) and the pinwheel crash blink rows 0/7 refresh 10
+ * while flashing (pl_blueprints.c:2104-2106).  DamagePlayer_Hurt() ignores
+ * hits for Richter while this returns 1 (no hurt, no subweapon drop, no
+ * death). */
+uint8_t rich_step_invincible(void);
 
 /* ---- water / swim overlay ------------------------------------------------
  * In water levels / while swimming, vanilla SMW keeps owning the player's

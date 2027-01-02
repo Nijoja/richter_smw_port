@@ -1,6 +1,6 @@
 {
-  "kit_version": "1.1.3",
-  "generated_utc": "2027-01-01T23:21:23.610001+00:00",
+  "kit_version": "1.1.4",
+  "generated_utc": "2027-01-02T01:17:09.326654+00:00",
   "note": "Regenerate with: python tools/forge.py manifest --write",
   "files": [
     {
@@ -11,17 +11,17 @@
     {
       "path": "docs/LEGAL_BOUNDARY.md",
       "bytes": 2238,
-      "sha256": "8d6563204e5d3a0feb7de48b793b5abd6f9d328e78f27876050f21eba15a46ec"
+      "sha256": "f3675208135ec31ac0d73786f9219e2e694eba3ec35760c23b8f4f57db0250a4"
     },
     {
       "path": "docs/PROVENANCE.md",
-      "bytes": 5904,
-      "sha256": "a87406cf60443aaacdacb2f63132dee0ea5ad3d8e1dd1f4eb22dc143a67bd770"
+      "bytes": 6288,
+      "sha256": "6306018d3c061a6f88ff58227137a95165aed6723de1fad1225ae4225c880d95"
     },
     {
       "path": "docs/TROUBLESHOOTING.md",
-      "bytes": 11322,
-      "sha256": "458ae8b5c73123659fb856f5fc9b27c23a9d1888464a480338e83634a88d10b5"
+      "bytes": 11395,
+      "sha256": "26bd8b480361c1449b3f21c78ffd221231ce03770e6a2512ec232390f648f438"
     },
     {
       "path": "doctor.cmd",
@@ -345,13 +345,13 @@
     },
     {
       "path": "game/src/rich_blink.c",
-      "bytes": 5182,
-      "sha256": "d108985af8fd4a292ee7beff22691a73bf374d6979c777ecb85a95e6b7779dbb"
+      "bytes": 5852,
+      "sha256": "ae218569667365f9dbc840f861addced358d0df3aeafd098ea418d0df3718b57"
     },
     {
       "path": "game/src/rich_blink.h",
-      "bytes": 982,
-      "sha256": "ca5a5343981fc48cd8f6a15fb80b83cb9294c6a912ae276fab2f46805950dbd8"
+      "bytes": 1399,
+      "sha256": "f3b4b68480cb52e88974c86f31fa237e5f3b0358d69cedab07b92b6b3aa16dc4"
     },
     {
       "path": "game/src/rich_cross_crash.c",
@@ -620,13 +620,13 @@
     },
     {
       "path": "game/src/richter_step.c",
-      "bytes": 136205,
-      "sha256": "0b348a3762dcf35eb9012ebd133f1dbef9e95c6e0a4d54ccf6d5b9a2d85d15ca"
+      "bytes": 138594,
+      "sha256": "77cf10103a8929b52ac3e5240bf78e067f2a4b8c138453ac31791477bbaa4e94"
     },
     {
       "path": "game/src/richter_step.h",
-      "bytes": 11712,
-      "sha256": "cbee8e86616c68f41568c80f192fa70f100045893c344893be5283b0cf6d1376"
+      "bytes": 12192,
+      "sha256": "43138fbb5594da20522a60fe849388677d135c6e8e60069b17464494e288c73a"
     },
     {
       "path": "game/src/rng_exact.c",
@@ -640,8 +640,8 @@
     },
     {
       "path": "game/src/smw_00.c",
-      "bytes": 290071,
-      "sha256": "29fa0e259acfda98f211b13df1912dcca19ea244e86c7b1dd3d0a5218a2d9bf6"
+      "bytes": 290563,
+      "sha256": "ee9ae1a3abe4a5cb8ae5492f1f221131893966369b21b0aec8b08306b418ff4c"
     },
     {
       "path": "game/src/smw_01.c",
@@ -1976,7 +1976,7 @@
     {
       "path": "LICENSES/NOTICE.md",
       "bytes": 2282,
-      "sha256": "d1d623c6537de4c132a6c80fa2caae89a1878c3c5de9030af8ef550950356fe8"
+      "sha256": "a7480a3ef95d546bd07218232aae00e434fb1a214871d0eb42d12e5cf8d7d0b8"
     },
     {
       "path": "LICENSES/SDL2-zlib.txt",
@@ -2010,8 +2010,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11847,
-      "sha256": "b5565db917e2c3f468abb2465a9a6a4292e9c89ffe68d1e51d489c7de6e79747"
+      "bytes": 14230,
+      "sha256": "b9bdb88db7d6367f0da0edf3317825c83dcfebea7b16ee720584b4122def24cf"
     },
     {
       "path": "requirements.txt",
@@ -2031,12 +2031,12 @@
     {
       "path": "START-HERE.txt",
       "bytes": 2381,
-      "sha256": "ed96029f4b2ff8266a9701e59a42963caa80749ae4bed45db3c1fe58e9894fae"
+      "sha256": "804f0eec2aa0663073934db0278d180b3509ecccb5de45eb5a89ae41b9fe8715"
     },
     {
       "path": "tools/expected/artifacts.json",
       "bytes": 687,
-      "sha256": "a6f87effca75000e414174b8d824211d4d6cfa5da4643a99a0f1d1bf9f90b250"
+      "sha256": "82c18497648d920a6986238c14ce271ccd39f3666a665871bf254fd55f7e9de7"
     },
     {
       "path": "tools/expected/generated.sha256.json",
@@ -2051,7 +2051,7 @@
     {
       "path": "tools/forge.py",
       "bytes": 72794,
-      "sha256": "1ae068c919d35c333c3ea62ed11e2690b9ff4db0c46b8e59183ca210076389ec"
+      "sha256": "475df85a6151b02b890d2f9e3133fc13ad3f891b7e61664b98da1df50dcea52e"
     },
     {
       "path": "tools/gen/build_anim.py",
@@ -2326,7 +2326,7 @@
     {
       "path": "VERSION",
       "bytes": 6,
-      "sha256": "5dae0c0a5ed3cdaa78704e25bb38d72c31018311e933283d06ed4f93360bfc6c"
+      "sha256": "2bde3ae39f59ee21201f87089cf7d215cf58ea437711e3d8e3e65fbc3078c798"
     }
   ]
 }

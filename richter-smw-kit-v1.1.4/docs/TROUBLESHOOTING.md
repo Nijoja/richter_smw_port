@@ -111,7 +111,8 @@ does not use the bundled Windows TCC/SDL2.
   many PNGs were pixel-identical instead of byte-identical.
 - `v1.1.2` had no fix for this; upgrading to v1.1.3 is required on such
   distros. v1.1.3 extraction and build are confirmed working on a real
-  Fedora desktop. If you still see a PNG failure with v1.1.3, attach
+  Fedora desktop, and v1.1.4 keeps this extraction/verification code
+  unchanged. If you still see a PNG failure with v1.1.3 or newer, attach
   `work/logs/extract.log` and your distro/zlib version (`python3 -c
   "import zlib; print(zlib.ZLIB_VERSION, zlib.ZLIB_RUNTIME_VERSION)"`).
 

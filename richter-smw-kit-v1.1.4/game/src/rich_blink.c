@@ -1,5 +1,8 @@
 /* rich_blink.c - crash-only E31 blink envelope (session19 engine.js:5213-5271
- * restricted to crash rows 2/0/7). Visual only; no invincibility. */
+ * restricted to crash rows 2/0/7).  Rows 0/7 report the native
+ * RicSetInvincibilityFrames(1,10) refresh each tick they blink
+ * (pl_blueprints.c:2104-2106); the player-family i-frame timer itself lives
+ * in richter_step.c (rich_step_invincible).  Row 2 has no refresh. */
 #include "rich_blink.h"
 
 #ifdef RICHTER_PORT
@@ -16,6 +19,7 @@ typedef struct {
 } RichBlinkInst;
 
 static RichBlinkInst s_inst[3]; /* slot0=row2 slice, slot1=row0, slot2=row7 */
+static uint8_t s_invRefresh;    /* a row 0/7 instance blinked alive this tick */
 static uint8_t s_oct[8];        /* D_80154F7C octant indices (angle/512 mod 8) */
 static const uint8_t kOctBase[8] = {64, 109, 128, 109, 64, 18, 0, 18}; /* ((rsinF(oct*512)+0x1000)>>6) */
 static const struct { uint8_t pinwheel; uint16_t hold, divR, divB, divG; } kRow[3] = {
@@ -27,6 +31,7 @@ static const struct { uint8_t pinwheel; uint16_t hold, divR, divB, divG; } kRow[
 void RichBlink_Reset(void) {
   int i;
   memset(s_inst, 0, sizeof(s_inst));
+  s_invRefresh = 0;
   for (i = 0; i < 8; i++) s_oct[i] = (uint8_t)i;
 }
 
@@ -68,6 +73,7 @@ void RichBlink_OnCrashEvent(uint8_t crashId) {
 
 void RichBlink_Tick(void) {
   int slot, i, ch;
+  s_invRefresh = 0;
   if (rich_step_water()) { /* C8: cancel, never draw a frozen tint over the swim pose */
     for (slot = 0; slot < 3; slot++) s_inst[slot].active = 0;
     return;
@@ -89,6 +95,10 @@ void RichBlink_Tick(void) {
       in->active = 0;
       continue;
     }
+    /* Native draw of row 0/7 (pl_blueprints.c:2104-2106): every tick the
+     * pinwheel blink is alive it calls RicSetInvincibilityFrames(1, 10).
+     * The death tick above returns before the call (engine.js:5269). */
+    if (slot == 1 || slot == 2) s_invRefresh = 1;
     /* Channels stored R,G,B; G takes divG (col 6), B takes divB (col 5)
      * (engine.js:5245-5246). */
     divv[0] = kRow[slot].divR;
@@ -125,6 +135,8 @@ int RichBlink_AnyPinwheel(void) {
     if (s_inst[s].active && kRow[s].pinwheel) return 1;
   return 0;
 }
+
+int RichBlink_InvincibleRefresh(void) { return s_invRefresh ? 1 : 0; }
 
 void RichBlink_EntryAdd(int band, int sector, uint16_t addRGB[3]) {
   uint32_t sum[3];
